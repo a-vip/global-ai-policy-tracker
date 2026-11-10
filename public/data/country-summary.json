@@ -1,1383 +1,3301 @@
 {
   "Indonesia": {
-    "count": 3,
+    "country": "Indonesia",
+    "region": "Asia-Pacific",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
     "statusCounts": {
       "In effect": 1,
-      "Policy": 2
+      "Policy": 1
     },
-    "overallStance": "In Effect"
+    "sectorCounts": {
+      "Other": 1,
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Other",
+    "maturityScore": 36
   },
   "Australia": {
-    "count": 9,
-    "statusCounts": {
-      "In effect": 2,
-      "Policy": 7
-    },
-    "overallStance": "In Effect"
-  },
-  "Vietnam": {
-    "count": 5,
-    "statusCounts": {
-      "In effect": 1,
-      "Proposed": 2,
-      "Policy": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "United Arab Emirates": {
-    "count": 4,
-    "statusCounts": {
-      "In effect": 2,
-      "Policy": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "Malaysia": {
-    "count": 5,
-    "statusCounts": {
-      "In effect": 1,
-      "Proposed": 1,
-      "Policy": 3
-    },
-    "overallStance": "In Effect"
-  },
-  "British Columbia": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "China": {
-    "count": 28,
-    "statusCounts": {
-      "In effect": 8,
-      "Passed": 1,
-      "Proposed": 5,
-      "Policy": 14
-    },
-    "overallStance": "In Effect"
-  },
-  "Virginia": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Colorado": {
-    "count": 5,
-    "statusCounts": {
-      "In effect": 2,
-      "Proposed": 3
-    },
-    "overallStance": "In Effect"
-  },
-  "Mississippi": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "New Jersey": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "California": {
-    "count": 16,
-    "statusCounts": {
-      "In effect": 14,
-      "Proposed": 1,
-      "Passed": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Pakistan": {
-    "count": 4,
-    "statusCounts": {
-      "In effect": 1,
-      "Policy": 3
-    },
-    "overallStance": "In Effect"
-  },
-  "Louisiana": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "UT": {
-    "count": 3,
-    "statusCounts": {
-      "In effect": 3
-    },
-    "overallStance": "In Effect"
-  },
-  "African Union Resolution on the need to undertake a Study on human and peoples’ rights and artificial intelligence (AI), robotics and other new and emerging technologies in Africa": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "South Korea": {
-    "count": 6,
-    "statusCounts": {
-      "In effect": 2,
-      "Policy": 3,
-      "Enacted": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "TX": {
-    "count": 5,
-    "statusCounts": {
-      "In effect": 2,
-      "Proposed": 3
-    },
-    "overallStance": "In Effect"
-  },
-  "Albuquerque": {
-    "count": 3,
-    "statusCounts": {
-      "In effect": 3
-    },
-    "overallStance": "In Effect"
-  },
-  "Taiwan": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "City of Pittsburgh": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "CO": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "Utah S.B. 149": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "EU": {
-    "count": 3,
-    "statusCounts": {
-      "Passed": 1,
-      "Policy": 1,
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "US": {
-    "count": 7,
-    "statusCounts": {
-      "Proposed": 3,
-      "In effect": 2,
-      "Passed": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "ND": {
-    "count": 1,
-    "statusCounts": {
-      "Passed": 1
-    },
-    "overallStance": "Passed"
-  },
-  "Argentina": {
-    "count": 10,
-    "statusCounts": {
-      "Proposed": 6,
-      "Policy": 4
-    },
-    "overallStance": "Proposed"
-  },
-  "Mexico": {
-    "count": 3,
-    "statusCounts": {
-      "Proposed": 2,
-      "Policy": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "United States": {
-    "count": 168,
-    "statusCounts": {
-      "Proposed": 37,
-      "In effect": 1,
-      "Policy": 117,
-      "Banned": 1,
-      "Enacted": 12
-    },
-    "overallStance": "Banned"
-  },
-  "Chile": {
-    "count": 4,
-    "statusCounts": {
-      "Proposed": 1,
-      "Policy": 3
-    },
-    "overallStance": "Proposed"
-  },
-  "Kazakhstan": {
-    "count": 2,
-    "statusCounts": {
-      "Proposed": 2
-    },
-    "overallStance": "Proposed"
-  },
-  "CT Senate Bill 2 (SB 2)": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Luxembourg": {
-    "count": 3,
-    "statusCounts": {
-      "Proposed": 1,
-      "Policy": 2
-    },
-    "overallStance": "Proposed"
-  },
-  "CA": {
-    "count": 13,
-    "statusCounts": {
-      "Proposed": 10,
-      "In effect": 3
-    },
-    "overallStance": "In Effect"
-  },
-  "US S.4769": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "UK": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "DC": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "NJ": {
-    "count": 7,
-    "statusCounts": {
-      "Proposed": 6,
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "IL": {
-    "count": 4,
-    "statusCounts": {
-      "Proposed": 4
-    },
-    "overallStance": "Proposed"
-  },
-  "MD": {
-    "count": 5,
-    "statusCounts": {
-      "Proposed": 3,
-      "In effect": 1,
-      "Passed": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "NV": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "NM": {
-    "count": 2,
-    "statusCounts": {
-      "Proposed": 2
-    },
-    "overallStance": "Proposed"
-  },
-  "NY": {
-    "count": 11,
-    "statusCounts": {
-      "Proposed": 9,
-      "In effect": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "NYC": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "NC": {
-    "count": 3,
-    "statusCounts": {
-      "Proposed": 3
-    },
-    "overallStance": "Proposed"
-  },
-  "PA": {
-    "count": 6,
-    "statusCounts": {
-      "Proposed": 6
-    },
-    "overallStance": "Proposed"
-  },
-  "Updated": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "India": {
+    "country": "Australia",
+    "region": "Asia-Pacific",
     "count": 8,
-    "statusCounts": {
-      "Policy": 5,
-      "In effect": 1,
-      "Proposed": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "New York State": {
-    "count": 3,
-    "statusCounts": {
-      "Policy": 3
-    },
-    "overallStance": "Policy"
-  },
-  "South Africa": {
-    "count": 5,
-    "statusCounts": {
-      "Policy": 3,
-      "Proposed": 2
-    },
-    "overallStance": "Proposed"
-  },
-  "Oman": {
-    "count": 3,
-    "statusCounts": {
-      "Policy": 3
-    },
-    "overallStance": "Policy"
-  },
-  "Nigeria": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "France For a Meaningful Artificial Intelligence": {
-    "count": 2,
-    "statusCounts": {
-      "Policy": 2
-    },
-    "overallStance": "Policy"
-  },
-  "Slovakia Action plan for the digital transformation for 2019": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Austria": {
-    "count": 2,
-    "statusCounts": {
-      "Proposed": 1,
-      "Policy": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Illinois": {
-    "count": 4,
-    "statusCounts": {
-      "In effect": 2,
-      "Proposed": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "Singapore": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "New Hampshire": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Maine": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Oregon": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "Peru": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Denmark": {
-    "count": 3,
-    "statusCounts": {
-      "In effect": 1,
-      "Policy": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "Utah": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 2
-    },
-    "overallStance": "In Effect"
-  },
-  "New York": {
-    "count": 4,
+    "inEffect": 3,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 5,
+    "banned": 0,
     "statusCounts": {
       "In effect": 3,
-      "Passed": 1
+      "Policy": 5
     },
-    "overallStance": "In Effect"
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 3,
+      "General": 3,
+      "Government and Military": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 38,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 71
   },
-  "U.S.": {
-    "count": 5,
+  "Vietnam": {
+    "country": "Vietnam",
+    "region": "Asia-Pacific",
+    "count": 4,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 2,
+    "banned": 0,
     "statusCounts": {
       "In effect": 1,
-      "Proposed": 4
+      "Proposed": 1,
+      "Policy": 2
     },
-    "overallStance": "In Effect"
-  },
-  "East Pennsylvania School District": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
+    "sectorCounts": {
+      "General": 4
     },
-    "overallStance": "In Effect"
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 25,
+    "topSector": "General",
+    "maturityScore": 37
   },
-  "Washington": {
+  "United Arab Emirates": {
+    "country": "United Arab Emirates",
+    "region": "Middle East & North Africa",
     "count": 4,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
     "statusCounts": {
-      "In effect": 4
+      "In effect": 2,
+      "Policy": 2
     },
-    "overallStance": "In Effect"
+    "sectorCounts": {
+      "General": 2,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 52
   },
-  "Arizona": {
-    "count": 2,
+  "Malaysia": {
+    "country": "Malaysia",
+    "region": "Asia-Pacific",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 1,
+    "proposed": 1,
+    "policy": 2,
+    "banned": 0,
     "statusCounts": {
+      "In effect": 1,
+      "Policy": 2,
       "Passed": 1,
       "Proposed": 1
     },
-    "overallStance": "Passed"
-  },
-  "Pennsylvania": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
+    "sectorCounts": {
+      "General": 4,
+      "Generative AI": 1
     },
-    "overallStance": "Proposed"
-  },
-  "Maryland": {
-    "count": 2,
-    "statusCounts": {
-      "Proposed": 1,
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Idaho": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Iowa": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Hawaii": {
-    "count": 2,
-    "statusCounts": {
-      "Proposed": 2
-    },
-    "overallStance": "Proposed"
-  },
-  "Georgia": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Minnesota": {
-    "count": 3,
-    "statusCounts": {
-      "Proposed": 3
-    },
-    "overallStance": "Proposed"
-  },
-  "Oklahoma": {
-    "count": 3,
-    "statusCounts": {
-      "Proposed": 3
-    },
-    "overallStance": "Proposed"
-  },
-  "European Union": {
-    "count": 7,
-    "statusCounts": {
-      "Proposed": 2,
-      "Policy": 4,
-      "Enacted": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "VT": {
-    "count": 3,
-    "statusCounts": {
-      "Proposed": 2,
-      "Passed": 1
-    },
-    "overallStance": "Passed"
-  },
-  "Philippines HB 10567": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "USA": {
-    "count": 2,
-    "statusCounts": {
-      "Proposed": 2
-    },
-    "overallStance": "Proposed"
-  },
-  "USA H.R.5586": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "USA H.R.3106": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "RI": {
-    "count": 6,
-    "statusCounts": {
-      "Proposed": 6
-    },
-    "overallStance": "Proposed"
-  },
-  "Saudi Arabia": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Uzbekistan": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "KY": {
-    "count": 2,
-    "statusCounts": {
-      "In effect": 1,
-      "Passed": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "NE": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Bermuda": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Vermont": {
-    "count": 1,
-    "statusCounts": {
-      "Passed": 1
-    },
-    "overallStance": "Passed"
-  },
-  "Florida HB 3": {
-    "count": 1,
-    "statusCounts": {
-      "Passed": 1
-    },
-    "overallStance": "Passed"
-  },
-  "Connecticut": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Wisconsin": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Florida": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 40,
+    "topSector": "General",
+    "maturityScore": 49
   },
   "Canada": {
-    "count": 4,
+    "country": "Canada",
+    "region": "North America",
+    "count": 16,
+    "inEffect": 2,
+    "passed": 1,
+    "proposed": 9,
+    "policy": 4,
+    "banned": 0,
     "statusCounts": {
-      "Proposed": 3,
-      "Policy": 1
+      "In effect": 2,
+      "Proposed": 9,
+      "Policy": 4,
+      "Passed": 1
     },
-    "overallStance": "Proposed"
-  },
-  "Ohio": {
-    "count": 2,
-    "statusCounts": {
-      "Proposed": 2
+    "sectorCounts": {
+      "Other": 2,
+      "Data, Internet, Privacy, and Advertising": 10,
+      "General": 2,
+      "Employment": 2
     },
-    "overallStance": "Proposed"
-  },
-  "CA AB 1337": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
+    "subJurisdictions": {
+      "British Columbia": 1,
+      "Quebec": 4,
+      "Ontario": 4
     },
-    "overallStance": "Proposed"
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 19,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 75
   },
-  "SC": {
-    "count": 1,
+  "China": {
+    "country": "China",
+    "region": "Asia-Pacific",
+    "count": 21,
+    "inEffect": 13,
+    "passed": 1,
+    "proposed": 3,
+    "policy": 4,
+    "banned": 0,
     "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Ontario": {
-    "count": 2,
-    "statusCounts": {
-      "Proposed": 1,
-      "Policy": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "MA": {
-    "count": 3,
-    "statusCounts": {
+      "In effect": 13,
+      "Passed": 1,
+      "Policy": 4,
       "Proposed": 3
     },
-    "overallStance": "Proposed"
+    "sectorCounts": {
+      "General": 4,
+      "Data, Internet, Privacy, and Advertising": 5,
+      "Generative AI": 8,
+      "Health": 2,
+      "Financial and Insurance": 1,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {
+      "China": 4
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 67,
+    "topSector": "Generative AI",
+    "maturityScore": 96
   },
-  "The Office of Management and Budget": {
+  "United States": {
+    "country": "United States",
+    "region": "North America",
+    "count": 332,
+    "inEffect": 94,
+    "passed": 21,
+    "proposed": 182,
+    "policy": 34,
+    "banned": 1,
+    "statusCounts": {
+      "In effect": 94,
+      "Proposed": 182,
+      "Passed": 21,
+      "Policy": 34,
+      "Banned": 1
+    },
+    "sectorCounts": {
+      "General": 53,
+      "Data, Internet, Privacy, and Advertising": 110,
+      "Government and Military": 38,
+      "Generative AI": 73,
+      "Employment": 14,
+      "Health": 18,
+      "Financial and Insurance": 13,
+      "Other": 13
+    },
+    "subJurisdictions": {
+      "Virginia": 5,
+      "Colorado": 12,
+      "Mississippi": 2,
+      "New Jersey": 10,
+      "California": 71,
+      "Louisiana": 1,
+      "Utah": 8,
+      "Federal / US": 71,
+      "Texas": 12,
+      "New Mexico (Albuquerque)": 3,
+      "Pennsylvania (Pittsburgh)": 1,
+      "North Dakota": 1,
+      "Connecticut": 6,
+      "District of Columbia": 1,
+      "New York": 20,
+      "Illinois": 10,
+      "Maryland": 8,
+      "Nevada": 1,
+      "New Mexico": 2,
+      "New York (NYC)": 2,
+      "North Carolina": 2,
+      "Pennsylvania": 9,
+      "New Hampshire": 2,
+      "Maine": 4,
+      "Oregon": 3,
+      "Washington": 6,
+      "Arizona": 6,
+      "Idaho": 1,
+      "Iowa": 1,
+      "Hawaii": 3,
+      "Georgia": 1,
+      "Minnesota": 5,
+      "Oklahoma": 3,
+      "Vermont": 4,
+      "Massachusetts": 5,
+      "Rhode Island": 7,
+      "Montana": 1,
+      "Kentucky": 3,
+      "Nebraska": 1,
+      "Florida": 3,
+      "Delaware": 3,
+      "Indiana": 1,
+      "Tennessee": 1,
+      "Wisconsin": 3,
+      "Ohio": 2,
+      "South Carolina": 1,
+      "Missouri": 1,
+      "Alabama": 1,
+      "Michigan": 2
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 35,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 99
+  },
+  "Pakistan": {
+    "country": "Pakistan",
+    "region": "Asia-Pacific",
     "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
     "statusCounts": {
       "In effect": 1,
       "Policy": 1
     },
-    "overallStance": "In Effect"
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 33
   },
-  "Italy": {
+  "Japan": {
+    "country": "Japan",
+    "region": "Asia-Pacific",
+    "count": 5,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 2,
+      "Policy": 3
+    },
+    "sectorCounts": {
+      "General": 3,
+      "Government and Military": 1,
+      "Other": 1
+    },
+    "subJurisdictions": {
+      "Japan": 1
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 40,
+    "topSector": "General",
+    "maturityScore": 56
+  },
+  "European Union": {
+    "country": "European Union",
+    "region": "Europe",
+    "count": 20,
+    "inEffect": 10,
+    "passed": 2,
+    "proposed": 4,
+    "policy": 4,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 10,
+      "Passed": 2,
+      "Proposed": 4,
+      "Policy": 4
+    },
+    "sectorCounts": {
+      "General": 7,
+      "Data, Internet, Privacy, and Advertising": 9,
+      "Generative AI": 1,
+      "Other": 3
+    },
+    "subJurisdictions": {
+      "Council of Europe": 2,
+      "European Union": 5
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 60,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 90
+  },
+  "Global": {
+    "country": "Global",
+    "region": "International & Multilateral",
+    "count": 15,
+    "inEffect": 9,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 6,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 9,
+      "Policy": 6
+    },
+    "sectorCounts": {
+      "General": 3,
+      "Data, Internet, Privacy, and Advertising": 1,
+      "Government and Military": 10,
+      "Generative AI": 1
+    },
+    "subJurisdictions": {
+      "International / UN": 1,
+      "United Nations": 2,
+      "International (Hague Conventions)": 1,
+      "International (Geneva Conventions)": 1,
+      "International Civil Society": 1,
+      "United Nations (CCW)": 3,
+      "OECD (Intergovernmental)": 1,
+      "G7 / International": 1,
+      "United Nations (UNGA)": 2,
+      "United Nations (UNIDIR)": 1
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 60,
+    "topSector": "Government and Military",
+    "maturityScore": 88
+  },
+  "India": {
+    "country": "India",
+    "region": "Asia-Pacific",
+    "count": 14,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 4,
+    "policy": 8,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 2,
+      "Proposed": 4,
+      "Policy": 8
+    },
+    "sectorCounts": {
+      "General": 9,
+      "Data, Internet, Privacy, and Advertising": 3,
+      "Generative AI": 1,
+      "Financial and Insurance": 1
+    },
+    "subJurisdictions": {
+      "India": 1,
+      "France / India / Multilateral": 1
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 14,
+    "topSector": "General",
+    "maturityScore": 66
+  },
+  "Argentina": {
+    "country": "Argentina",
+    "region": "Latin America & Caribbean",
+    "count": 13,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 6,
+    "policy": 5,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 2,
+      "Proposed": 6,
+      "Policy": 5
+    },
+    "sectorCounts": {
+      "General": 11,
+      "Data, Internet, Privacy, and Advertising": 1,
+      "Financial and Insurance": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 15,
+    "topSector": "General",
+    "maturityScore": 63
+  },
+  "African Union": {
+    "country": "African Union",
+    "region": "Sub-Saharan Africa",
+    "count": 4,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 2,
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 3,
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 52
+  },
+  "Uzbekistan": {
+    "country": "Uzbekistan",
+    "region": "Asia-Pacific",
     "count": 2,
-    "statusCounts": {
-      "In effect": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "WI": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "MO": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "WA": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "AZ": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Alabama": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "MI": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "ME": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Hong Kong": {
-    "count": 2,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
     "statusCounts": {
       "In effect": 2
     },
-    "overallStance": "In Effect"
+    "sectorCounts": {
+      "General": 1,
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 42
   },
-  "Colorado SB21-169": {
-    "count": 2,
+  "Colombia": {
+    "country": "Colombia",
+    "region": "Latin America & Caribbean",
+    "count": 4,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 2,
+    "banned": 0,
     "statusCounts": {
       "In effect": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "US SR 11-7": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "UK CP6/22": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "DE": {
-    "count": 1,
-    "statusCounts": {
-      "In effect": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "ON": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Brussels": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "United Nations": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Nebraska": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Japan": {
-    "count": 2,
-    "statusCounts": {
-      "Enacted": 1,
-      "Policy": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "U.S. -Executive Order Advancing Artificial Intelligence Education for American Youth": {
-    "count": 1,
-    "statusCounts": {
-      "Enacted": 1
-    },
-    "overallStance": "In Effect"
-  },
-  "Arizona's 2000PR": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Arizona's P2000": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "United Kingdom": {
-    "count": 4,
-    "statusCounts": {
-      "Proposed": 3,
-      "Policy": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "University of Virginia": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Türkiye": {
-    "count": 3,
-    "statusCounts": {
       "Proposed": 1,
       "Policy": 2
     },
-    "overallStance": "Proposed"
+    "sectorCounts": {
+      "General": 4
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 25,
+    "topSector": "General",
+    "maturityScore": 37
   },
-  "African Union": {
-    "count": 2,
+  "South Korea": {
+    "country": "South Korea",
+    "region": "Asia-Pacific",
+    "count": 10,
+    "inEffect": 5,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 5,
+    "banned": 0,
     "statusCounts": {
+      "In effect": 5,
+      "Policy": 5
+    },
+    "sectorCounts": {
+      "General": 4,
+      "Generative AI": 2,
+      "Data, Internet, Privacy, and Advertising": 1,
+      "Other": 2,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {
+      "South Korea": 3,
+      "South Korea / Multilateral": 1
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 88
+  },
+  "Taiwan": {
+    "country": "Taiwan",
+    "region": "Asia-Pacific",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 24
+  },
+  "Mexico": {
+    "country": "Mexico",
+    "region": "North America",
+    "count": 5,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 4,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 1,
+      "Policy": 4
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2,
+      "General": 2,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 32
+  },
+  "Chile": {
+    "country": "Chile",
+    "region": "Latin America & Caribbean",
+    "count": 4,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 2,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 2,
       "Policy": 2
     },
-    "overallStance": "Policy"
-  },
-  "Rhode Island Data Transparency and Privacy Protection Act": {
-    "count": 1,
-    "statusCounts": {
-      "Enacted": 1
+    "sectorCounts": {
+      "General": 4
     },
-    "overallStance": "In Effect"
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 25
   },
-  "California Assembly Bill 1814": {
+  "Kazakhstan": {
+    "country": "Kazakhstan",
+    "region": "Asia-Pacific",
     "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 0,
+    "banned": 0,
     "statusCounts": {
       "Proposed": 1
     },
-    "overallStance": "Proposed"
-  },
-  "Italy Senate Act n. 1146": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
+    "sectorCounts": {
+      "General": 1
     },
-    "overallStance": "Policy"
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 18
   },
-  "USA's H.R.5586": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "USA's H.R.3106": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Jamaica": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Rwanda": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Tunisia": {
+  "Luxembourg": {
+    "country": "Luxembourg",
+    "region": "Europe",
     "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 1,
+    "banned": 0,
     "statusCounts": {
-      "Policy": 2
-    },
-    "overallStance": "Policy"
-  },
-  "Tanzania": {
-    "count": 1,
-    "statusCounts": {
+      "Proposed": 1,
       "Policy": 1
     },
-    "overallStance": "Policy"
-  },
-  "Uganda": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
+    "sectorCounts": {
+      "General": 2
     },
-    "overallStance": "Policy"
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
   },
-  "Zambia": {
-    "count": 1,
+  "Turkey": {
+    "country": "Turkey",
+    "region": "Middle East & North Africa",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 3,
+    "banned": 0,
     "statusCounts": {
-      "Policy": 1
+      "Proposed": 1,
+      "Policy": 3,
+      "In effect": 1
     },
-    "overallStance": "Policy"
-  },
-  "Benin": {
-    "count": 2,
-    "statusCounts": {
-      "Policy": 2
+    "sectorCounts": {
+      "General": 3,
+      "Data, Internet, Privacy, and Advertising": 2
     },
-    "overallStance": "Policy"
-  },
-  "Botswana": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Egypt": {
-    "count": 2,
-    "statusCounts": {
-      "Policy": 2
-    },
-    "overallStance": "Policy"
-  },
-  "Ghana": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Ethiopia": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Morocco": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Algeria": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Mauritania": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Chad": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Niger": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Mali": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Togo": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Cote D'Ivoire": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Guinea": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Cabo Verde": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Sao Tome": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Equatorial Guinea": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Angola": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Mauritius": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Madagascar": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Zimbabwe": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Lesotho": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Eswatini": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Seychelles": {
-    "count": 1,
-    "statusCounts": {
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "African Union Resolution on the need to undertake a Study on human and peoples’ rights and artificial intelligence (AI), robotics and other new and emerging technologies in Africa": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Thailand": {
-    "count": 2,
-    "statusCounts": {
-      "Policy": 1,
-      "Proposed": 1
-    },
-    "overallStance": "Proposed"
-  },
-  "Philippines": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Qatar": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Jordan": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Lebanon": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Bangladesh": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Serbia": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Slovakia": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Hungary": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Poland": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Ukraine": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Czech Republic": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Germany": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Russia": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Lithuania": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Estonia": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Norway": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Spain": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Portugal": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Belgium": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Netherlands": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Ireland": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Sweden": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
-  },
-  "Uruguay": {
-    "count": 1,
-    "statusCounts": {
-      "Policy": 1
-    },
-    "overallStance": "Policy"
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 20,
+    "topSector": "General",
+    "maturityScore": 41
   },
   "Brazil": {
+    "country": "Brazil",
+    "region": "Latin America & Caribbean",
+    "count": 8,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 5,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 5,
+      "Policy": 3
+    },
+    "sectorCounts": {
+      "General": 6,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {
+      "Brazil": 2
+    },
+    "isEUMember": false,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 32
+  },
+  "Kenya": {
+    "country": "Kenya",
+    "region": "Sub-Saharan Africa",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 2,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 2,
+      "Policy": 2,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Employment": 1,
+      "General": 2,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 20,
+    "topSector": "General",
+    "maturityScore": 44
+  },
+  "United Kingdom": {
+    "country": "United Kingdom",
+    "region": "Europe",
+    "count": 9,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 2,
+    "policy": 5,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 2,
+      "Policy": 5,
+      "In effect": 2
+    },
+    "sectorCounts": {
+      "General": 4,
+      "Generative AI": 1,
+      "Data, Internet, Privacy, and Advertising": 2,
+      "Financial and Insurance": 1,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {
+      "United Kingdom": 1,
+      "South Korea / United Kingdom": 1
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 22,
+    "topSector": "General",
+    "maturityScore": 66
+  },
+  "Tunisia": {
+    "country": "Tunisia",
+    "region": "Middle East & North Africa",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 1,
+      "Policy": 3,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 3,
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 20,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 41
+  },
+  "Ireland": {
+    "country": "Ireland",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Sri Lanka": {
+    "country": "Sri Lanka",
+    "region": "Asia-Pacific",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 18
+  },
+  "South Africa": {
+    "country": "South Africa",
+    "region": "Sub-Saharan Africa",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 3,
+      "Proposed": 1,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 2,
+      "Generative AI": 1,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 20,
+    "topSector": "General",
+    "maturityScore": 44
+  },
+  "Oman": {
+    "country": "Oman",
+    "region": "Middle East & North Africa",
     "count": 3,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 3
+    },
+    "sectorCounts": {
+      "General": 3
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 23
+  },
+  "Nigeria": {
+    "country": "Nigeria",
+    "region": "Sub-Saharan Africa",
+    "count": 3,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 1,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 33,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 38
+  },
+  "Uruguay": {
+    "country": "Uruguay",
+    "region": "Latin America & Caribbean",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "Government and Military": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "Government and Military",
+    "maturityScore": 21
+  },
+  "France": {
+    "country": "France",
+    "region": "Europe",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 46
+  },
+  "Sweden": {
+    "country": "Sweden",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Netherlands": {
+    "country": "Netherlands",
+    "region": "Europe",
+    "count": 3,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 3
+    },
+    "sectorCounts": {
+      "General": 1,
+      "Government and Military": 2
+    },
+    "subJurisdictions": {
+      "Netherlands / Multilateral": 1
+    },
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "Government and Military",
+    "maturityScore": 54
+  },
+  "Belgium": {
+    "country": "Belgium",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Portugal": {
+    "country": "Portugal",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Spain": {
+    "country": "Spain",
+    "region": "Europe",
+    "count": 3,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 3
+    },
+    "sectorCounts": {
+      "General": 3
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 51
+  },
+  "Denmark": {
+    "country": "Denmark",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 1,
+      "Generative AI": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 64
+  },
+  "Finland": {
+    "country": "Finland",
+    "region": "Europe",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 46
+  },
+  "Estonia": {
+    "country": "Estonia",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Lithuania": {
+    "country": "Lithuania",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Poland": {
+    "country": "Poland",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Russia": {
+    "country": "Russia",
+    "region": "Europe",
+    "count": 6,
+    "inEffect": 3,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2,
+      "In effect": 3,
+      "Proposed": 1
+    },
+    "sectorCounts": {
+      "General": 2,
+      "Government and Military": 1,
+      "Health": 1,
+      "Financial and Insurance": 1,
+      "Other": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 76
+  },
+  "Czech Republic": {
+    "country": "Czech Republic",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Ukraine": {
+    "country": "Ukraine",
+    "region": "Europe",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 18
+  },
+  "Italy": {
+    "country": "Italy",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 1,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 64
+  },
+  "Austria": {
+    "country": "Austria",
+    "region": "Europe",
+    "count": 3,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2,
+      "Proposed": 1
+    },
+    "sectorCounts": {
+      "General": 3
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 51
+  },
+  "Hungary": {
+    "country": "Hungary",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Slovakia": {
+    "country": "Slovakia",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 49
+  },
+  "Serbia": {
+    "country": "Serbia",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 21
+  },
+  "Bulgaria": {
+    "country": "Bulgaria",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 46
+  },
+  "Bangladesh": {
+    "country": "Bangladesh",
+    "region": "Asia-Pacific",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 21
+  },
+  "Qatar": {
+    "country": "Qatar",
+    "region": "Middle East & North Africa",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 18
+  },
+  "Thailand": {
+    "country": "Thailand",
+    "region": "Asia-Pacific",
+    "count": 5,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 3,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2,
+      "Proposed": 3
+    },
+    "sectorCounts": {
+      "General": 3,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 29
+  },
+  "Philippines": {
+    "country": "Philippines",
+    "region": "Asia-Pacific",
+    "count": 3,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 2,
+    "policy": 1,
+    "banned": 0,
     "statusCounts": {
       "Policy": 1,
       "Proposed": 2
     },
-    "overallStance": "Proposed"
-  },
-  "Colombia": {
-    "count": 2,
-    "statusCounts": {
-      "Policy": 1,
-      "Proposed": 1
+    "sectorCounts": {
+      "General": 1,
+      "Generative AI": 2
     },
-    "overallStance": "Proposed"
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "Generative AI",
+    "maturityScore": 26
+  },
+  "Egypt": {
+    "country": "Egypt",
+    "region": "Middle East & North Africa",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 4,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 4,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 4,
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 20,
+    "topSector": "General",
+    "maturityScore": 41
+  },
+  "Benin": {
+    "country": "Benin",
+    "region": "Sub-Saharan Africa",
+    "count": 4,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 3,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 2,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 25,
+    "topSector": "General",
+    "maturityScore": 40
+  },
+  "Rwanda": {
+    "country": "Rwanda",
+    "region": "Sub-Saharan Africa",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 4,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 4,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 2,
+      "Data, Internet, Privacy, and Advertising": 2,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {
+      "Rwanda": 2
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 20,
+    "topSector": "General",
+    "maturityScore": 44
   },
   "Liechtenstein": {
+    "country": "Liechtenstein",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "Generative AI": 1,
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "Generative AI",
+    "maturityScore": 24
+  },
+  "Namibia": {
+    "country": "Namibia",
+    "region": "Sub-Saharan Africa",
     "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
     "statusCounts": {
       "Policy": 1
     },
-    "overallStance": "Policy"
+    "sectorCounts": {
+      "Employment": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "Employment",
+    "maturityScore": 18
+  },
+  "Israel": {
+    "country": "Israel",
+    "region": "Middle East & North Africa",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 18
+  },
+  "Mauritius": {
+    "country": "Mauritius",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 1,
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 36
+  },
+  "Lebanon": {
+    "country": "Lebanon",
+    "region": "Middle East & North Africa",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 21
+  },
+  "Singapore": {
+    "country": "Singapore",
+    "region": "Asia-Pacific",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Generative AI": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Generative AI",
+    "maturityScore": 24
+  },
+  "Peru": {
+    "country": "Peru",
+    "region": "Latin America & Caribbean",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Generative AI": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Generative AI",
+    "maturityScore": 24
+  },
+  "Saudi Arabia": {
+    "country": "Saudi Arabia",
+    "region": "Middle East & North Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Generative AI": 1,
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Generative AI",
+    "maturityScore": 36
+  },
+  "Seychelles": {
+    "country": "Seychelles",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Eswatini": {
+    "country": "Eswatini",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Lesotho": {
+    "country": "Lesotho",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Zimbabwe": {
+    "country": "Zimbabwe",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Madagascar": {
+    "country": "Madagascar",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Angola": {
+    "country": "Angola",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Equatorial Guinea": {
+    "country": "Equatorial Guinea",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Republic of the Congo": {
+    "country": "Republic of the Congo",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Gabon": {
+    "country": "Gabon",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Cabo Verde": {
+    "country": "Cabo Verde",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Senegal": {
+    "country": "Senegal",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Guinea": {
+    "country": "Guinea",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Ivory Coast": {
+    "country": "Ivory Coast",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Togo": {
+    "country": "Togo",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Burkina Faso": {
+    "country": "Burkina Faso",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Mali": {
+    "country": "Mali",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Niger": {
+    "country": "Niger",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Chad": {
+    "country": "Chad",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Mauritania": {
+    "country": "Mauritania",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Algeria": {
+    "country": "Algeria",
+    "region": "Middle East & North Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Morocco": {
+    "country": "Morocco",
+    "region": "Middle East & North Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Ghana": {
+    "country": "Ghana",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Botswana": {
+    "country": "Botswana",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Zambia": {
+    "country": "Zambia",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Uganda": {
+    "country": "Uganda",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Tanzania": {
+    "country": "Tanzania",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "Jamaica": {
+    "country": "Jamaica",
+    "region": "Latin America & Caribbean",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33
+  },
+  "New Zealand": {
+    "country": "New Zealand",
+    "region": "Asia-Pacific",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Switzerland": {
+    "country": "Switzerland",
+    "region": "Europe",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Bermuda": {
+    "country": "Bermuda",
+    "region": "North America",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24
+  },
+  "Ethiopia": {
+    "country": "Ethiopia",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 2,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 2
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Proposed",
+    "enactmentRate": 0,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 18
+  },
+  "Hong Kong": {
+    "country": "Hong Kong",
+    "region": "Asia-Pacific",
+    "count": 3,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1,
+      "In effect": 2
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1,
+      "Financial and Insurance": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 67,
+    "topSector": "Financial and Insurance",
+    "maturityScore": 50
+  },
+  "Sao Tome and Principe": {
+    "country": "Sao Tome and Principe",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 18
+  },
+  "Jordan": {
+    "country": "Jordan",
+    "region": "Middle East & North Africa",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 18
+  },
+  "Germany": {
+    "country": "Germany",
+    "region": "Europe",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Government and Military": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 0,
+    "topSector": "Government and Military",
+    "maturityScore": 46
+  },
+  "Norway": {
+    "country": "Norway",
+    "region": "Europe",
+    "count": 1,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "General": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 18
+  },
+  "Greece": {
+    "country": "Greece",
+    "region": "Europe",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {},
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 55
+  },
+  "Romania": {
+    "country": "Romania",
+    "region": "Europe",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {},
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 55
+  },
+  "Croatia": {
+    "country": "Croatia",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {},
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 55
+  },
+  "Cyprus": {
+    "country": "Cyprus",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {},
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 55
+  },
+  "Latvia": {
+    "country": "Latvia",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {},
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 55
+  },
+  "Malta": {
+    "country": "Malta",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {},
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 55
+  },
+  "Slovenia": {
+    "country": "Slovenia",
+    "region": "International & Multilateral",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {},
+    "subJurisdictions": {},
+    "isEUMember": true,
+    "euSupranationalCount": 20,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "General",
+    "maturityScore": 55
+  },
+  "United States of America": {
+    "country": "United States",
+    "region": "North America",
+    "count": 332,
+    "inEffect": 94,
+    "passed": 21,
+    "proposed": 182,
+    "policy": 34,
+    "banned": 1,
+    "statusCounts": {
+      "In effect": 94,
+      "Proposed": 182,
+      "Passed": 21,
+      "Policy": 34,
+      "Banned": 1
+    },
+    "sectorCounts": {
+      "General": 53,
+      "Data, Internet, Privacy, and Advertising": 110,
+      "Government and Military": 38,
+      "Generative AI": 73,
+      "Employment": 14,
+      "Health": 18,
+      "Financial and Insurance": 13,
+      "Other": 13
+    },
+    "subJurisdictions": {
+      "Virginia": 5,
+      "Colorado": 12,
+      "Mississippi": 2,
+      "New Jersey": 10,
+      "California": 71,
+      "Louisiana": 1,
+      "Utah": 8,
+      "Federal / US": 71,
+      "Texas": 12,
+      "New Mexico (Albuquerque)": 3,
+      "Pennsylvania (Pittsburgh)": 1,
+      "North Dakota": 1,
+      "Connecticut": 6,
+      "District of Columbia": 1,
+      "New York": 20,
+      "Illinois": 10,
+      "Maryland": 8,
+      "Nevada": 1,
+      "New Mexico": 2,
+      "New York (NYC)": 2,
+      "North Carolina": 2,
+      "Pennsylvania": 9,
+      "New Hampshire": 2,
+      "Maine": 4,
+      "Oregon": 3,
+      "Washington": 6,
+      "Arizona": 6,
+      "Idaho": 1,
+      "Iowa": 1,
+      "Hawaii": 3,
+      "Georgia": 1,
+      "Minnesota": 5,
+      "Oklahoma": 3,
+      "Vermont": 4,
+      "Massachusetts": 5,
+      "Rhode Island": 7,
+      "Montana": 1,
+      "Kentucky": 3,
+      "Nebraska": 1,
+      "Florida": 3,
+      "Delaware": 3,
+      "Indiana": 1,
+      "Tennessee": 1,
+      "Wisconsin": 3,
+      "Ohio": 2,
+      "South Carolina": 1,
+      "Missouri": 1,
+      "Alabama": 1,
+      "Michigan": 2
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 35,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 99,
+    "isAlias": true,
+    "canonicalCountry": "United States"
+  },
+  "USA": {
+    "country": "United States",
+    "region": "North America",
+    "count": 332,
+    "inEffect": 94,
+    "passed": 21,
+    "proposed": 182,
+    "policy": 34,
+    "banned": 1,
+    "statusCounts": {
+      "In effect": 94,
+      "Proposed": 182,
+      "Passed": 21,
+      "Policy": 34,
+      "Banned": 1
+    },
+    "sectorCounts": {
+      "General": 53,
+      "Data, Internet, Privacy, and Advertising": 110,
+      "Government and Military": 38,
+      "Generative AI": 73,
+      "Employment": 14,
+      "Health": 18,
+      "Financial and Insurance": 13,
+      "Other": 13
+    },
+    "subJurisdictions": {
+      "Virginia": 5,
+      "Colorado": 12,
+      "Mississippi": 2,
+      "New Jersey": 10,
+      "California": 71,
+      "Louisiana": 1,
+      "Utah": 8,
+      "Federal / US": 71,
+      "Texas": 12,
+      "New Mexico (Albuquerque)": 3,
+      "Pennsylvania (Pittsburgh)": 1,
+      "North Dakota": 1,
+      "Connecticut": 6,
+      "District of Columbia": 1,
+      "New York": 20,
+      "Illinois": 10,
+      "Maryland": 8,
+      "Nevada": 1,
+      "New Mexico": 2,
+      "New York (NYC)": 2,
+      "North Carolina": 2,
+      "Pennsylvania": 9,
+      "New Hampshire": 2,
+      "Maine": 4,
+      "Oregon": 3,
+      "Washington": 6,
+      "Arizona": 6,
+      "Idaho": 1,
+      "Iowa": 1,
+      "Hawaii": 3,
+      "Georgia": 1,
+      "Minnesota": 5,
+      "Oklahoma": 3,
+      "Vermont": 4,
+      "Massachusetts": 5,
+      "Rhode Island": 7,
+      "Montana": 1,
+      "Kentucky": 3,
+      "Nebraska": 1,
+      "Florida": 3,
+      "Delaware": 3,
+      "Indiana": 1,
+      "Tennessee": 1,
+      "Wisconsin": 3,
+      "Ohio": 2,
+      "South Carolina": 1,
+      "Missouri": 1,
+      "Alabama": 1,
+      "Michigan": 2
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 35,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 99,
+    "isAlias": true,
+    "canonicalCountry": "United States"
+  },
+  "Republic of Serbia": {
+    "country": "Serbia",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 21,
+    "isAlias": true,
+    "canonicalCountry": "Serbia"
+  },
+  "SRB": {
+    "country": "Serbia",
+    "region": "Europe",
+    "count": 2,
+    "inEffect": 0,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "Policy",
+    "enactmentRate": 0,
+    "topSector": "General",
+    "maturityScore": 21,
+    "isAlias": true,
+    "canonicalCountry": "Serbia"
+  },
+  "United Republic of Tanzania": {
+    "country": "Tanzania",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33,
+    "isAlias": true,
+    "canonicalCountry": "Tanzania"
+  },
+  "TZA": {
+    "country": "Tanzania",
+    "region": "Sub-Saharan Africa",
+    "count": 2,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 1,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1,
+      "Policy": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 33,
+    "isAlias": true,
+    "canonicalCountry": "Tanzania"
+  },
+  "Cote D'Ivoire": {
+    "country": "Ivory Coast",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24,
+    "isAlias": true,
+    "canonicalCountry": "Ivory Coast"
+  },
+  "CIV": {
+    "country": "Ivory Coast",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24,
+    "isAlias": true,
+    "canonicalCountry": "Ivory Coast"
+  },
+  "Swaziland": {
+    "country": "Eswatini",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24,
+    "isAlias": true,
+    "canonicalCountry": "Eswatini"
+  },
+  "SWZ": {
+    "country": "Eswatini",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24,
+    "isAlias": true,
+    "canonicalCountry": "Eswatini"
+  },
+  "Türkiye": {
+    "country": "Turkey",
+    "region": "Middle East & North Africa",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 1,
+      "Policy": 3,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 3,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 20,
+    "topSector": "General",
+    "maturityScore": 41,
+    "isAlias": true,
+    "canonicalCountry": "Turkey"
+  },
+  "TUR": {
+    "country": "Turkey",
+    "region": "Middle East & North Africa",
+    "count": 5,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 1,
+    "policy": 3,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 1,
+      "Policy": 3,
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "General": 3,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 20,
+    "topSector": "General",
+    "maturityScore": 41,
+    "isAlias": true,
+    "canonicalCountry": "Turkey"
+  },
+  "COG": {
+    "country": "Republic of the Congo",
+    "region": "Sub-Saharan Africa",
+    "count": 1,
+    "inEffect": 1,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 0,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 1
+    },
+    "sectorCounts": {
+      "Data, Internet, Privacy, and Advertising": 1
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 100,
+    "topSector": "Data, Internet, Privacy, and Advertising",
+    "maturityScore": 24,
+    "isAlias": true,
+    "canonicalCountry": "Republic of the Congo"
+  },
+  "GBR": {
+    "country": "United Kingdom",
+    "region": "Europe",
+    "count": 9,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 2,
+    "policy": 5,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 2,
+      "Policy": 5,
+      "In effect": 2
+    },
+    "sectorCounts": {
+      "General": 4,
+      "Generative AI": 1,
+      "Data, Internet, Privacy, and Advertising": 2,
+      "Financial and Insurance": 1,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {
+      "United Kingdom": 1,
+      "South Korea / United Kingdom": 1
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 22,
+    "topSector": "General",
+    "maturityScore": 66,
+    "isAlias": true,
+    "canonicalCountry": "United Kingdom"
+  },
+  "UK": {
+    "country": "United Kingdom",
+    "region": "Europe",
+    "count": 9,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 2,
+    "policy": 5,
+    "banned": 0,
+    "statusCounts": {
+      "Proposed": 2,
+      "Policy": 5,
+      "In effect": 2
+    },
+    "sectorCounts": {
+      "General": 4,
+      "Generative AI": 1,
+      "Data, Internet, Privacy, and Advertising": 2,
+      "Financial and Insurance": 1,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {
+      "United Kingdom": 1,
+      "South Korea / United Kingdom": 1
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 22,
+    "topSector": "General",
+    "maturityScore": 66,
+    "isAlias": true,
+    "canonicalCountry": "United Kingdom"
+  },
+  "KOR": {
+    "country": "South Korea",
+    "region": "Asia-Pacific",
+    "count": 10,
+    "inEffect": 5,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 5,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 5,
+      "Policy": 5
+    },
+    "sectorCounts": {
+      "General": 4,
+      "Generative AI": 2,
+      "Data, Internet, Privacy, and Advertising": 1,
+      "Other": 2,
+      "Government and Military": 1
+    },
+    "subJurisdictions": {
+      "South Korea": 3,
+      "South Korea / Multilateral": 1
+    },
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 88,
+    "isAlias": true,
+    "canonicalCountry": "South Korea"
+  },
+  "ARE": {
+    "country": "United Arab Emirates",
+    "region": "Middle East & North Africa",
+    "count": 4,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 2,
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 52,
+    "isAlias": true,
+    "canonicalCountry": "United Arab Emirates"
+  },
+  "UAE": {
+    "country": "United Arab Emirates",
+    "region": "Middle East & North Africa",
+    "count": 4,
+    "inEffect": 2,
+    "passed": 0,
+    "proposed": 0,
+    "policy": 2,
+    "banned": 0,
+    "statusCounts": {
+      "In effect": 2,
+      "Policy": 2
+    },
+    "sectorCounts": {
+      "General": 2,
+      "Data, Internet, Privacy, and Advertising": 2
+    },
+    "subJurisdictions": {},
+    "isEUMember": false,
+    "overallStance": "In Effect",
+    "enactmentRate": 50,
+    "topSector": "General",
+    "maturityScore": 52,
+    "isAlias": true,
+    "canonicalCountry": "United Arab Emirates"
   }
 }

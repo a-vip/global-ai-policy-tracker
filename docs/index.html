@@ -2,66 +2,111 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Global AI Policy Tracker | Avi Perera</title>
+    <title>Global AI Policy Tracker | International AI Legislation & Governance Intelligence | Avi Perera</title>
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script type="module" crossorigin src="/global-ai-policy-tracker/assets/index-DXVole43.js"></script>
-    <link rel="stylesheet" crossorigin href="/global-ai-policy-tracker/assets/index-Dtx68_Ze.css">
+    <script type="module" crossorigin src="/global-ai-policy-tracker/assets/index-BNxhvYfO.js"></script>
+    <link rel="stylesheet" crossorigin href="/global-ai-policy-tracker/assets/index-DaeG-hLX.css">
   </head>
   <body>
-    
     <div id="app-container">
+      <!-- Top Glassmorphic Command Header -->
       <header class="glass-header">
-        <div class="logo">
-          <div style="margin-bottom: 8px;">
-            <a href="https://aviperera.com" target="_top" style="color: var(--color-passed); font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-              <i class="fas fa-arrow-left"></i> Return to Main Site
+        <div class="logo-area">
+          <div class="top-nav-links">
+            <a href="https://aviperera.com" target="_top" class="top-nav-pill">
+              <i class="fas fa-arrow-left"></i> <span>Main Site</span>
+            </a>
+            <a href="https://aviperera.com/ai-policy-timeline/" target="_top" class="top-nav-pill timeline-link">
+              <i class="fas fa-stream"></i> <span>AI Policy Timeline (1899–2030)</span>
             </a>
           </div>
-          <h1>Global AI Policy Tracker</h1>
-          <span class="subtitle">Comprehensive AI Legislation Database</span>
-        </div>
-        
-        <div class="header-controls">
-          <div class="search-box">
-            <i class="fas fa-search"></i>
-            <input type="text" id="search-input" placeholder="Search countries, bills, topics..." autocomplete="off">
-            <button id="clear-search-btn" class="clear-search-btn hidden" title="Clear search">&times;</button>
-            <div id="search-dropdown" class="search-dropdown hidden"></div>
+          <div class="title-row">
+            <h1>Global AI Policy Tracker</h1>
+            <span class="live-pulse-badge"><span class="live-dot"></span> LIVE INTELLIGENCE</span>
           </div>
-          
-          <div class="controls-row">
+          <div class="hud-mini-stats" id="hud-mini-stats">
+            <span><strong id="hud-stat-policies">674</strong> Tracked Policies</span>
+            <span class="hud-sep">&bull;</span>
+            <span><strong id="hud-stat-countries">111</strong> Jurisdictions</span>
+            <span class="hud-sep">&bull;</span>
+            <span><strong id="hud-stat-enacted" style="color: var(--color-in-effect);">231</strong> Enacted / Passed</span>
+            <span class="hud-sep">&bull;</span>
+            <span><strong id="hud-stat-defense" style="color: #f43f5e;">63</strong> Defense &amp; LAWS</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="controls-top-row">
+            <!-- Deep Search Box -->
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="search-input" placeholder="Search 111 countries, US states, bills, treaties, topics..." autocomplete="off">
+              <button id="clear-search-btn" class="clear-search-btn hidden" title="Clear search">&times;</button>
+              <div id="search-dropdown" class="search-dropdown hidden"></div>
+            </div>
+
+            <!-- Sector Filter -->
             <div class="sector-filter-wrap">
               <i class="fas fa-layer-group sector-icon"></i>
               <select id="sector-filter-select" class="sector-select" aria-label="Filter by Sector">
                 <option value="all">All Sectors (Global)</option>
-                <option value="Generative AI">Generative AI & LLMs</option>
-                <option value="Data, Internet, Privacy, and Advertising">Data, Privacy & Cyber</option>
-                <option value="Government and Military">Gov, Defense & Security</option>
-                <option value="Employment">Employment & Labor</option>
-                <option value="Financial and Insurance">Financial & Insurance</option>
-                <option value="Health">Health & Bio</option>
-                <option value="General">General & Governance</option>
-                <option value="Other">Other Key Sectors</option>
+                <option value="Generative AI">Generative AI &amp; LLMs</option>
+                <option value="Data, Internet, Privacy, and Advertising">Data, Privacy &amp; Cyber</option>
+                <option value="Government and Military">Gov, Defense &amp; LAWS</option>
+                <option value="Employment">Employment &amp; Labor</option>
+                <option value="Financial and Insurance">Financial &amp; Insurance</option>
+                <option value="Health">Health &amp; Bio-AI</option>
+                <option value="General">Omnibus &amp; National Strategy</option>
+                <option value="Other">Education, Energy &amp; Infra</option>
               </select>
             </div>
 
-            <div class="legend" style="align-items: center;">
-              <div class="legend-item"><span class="dot in-effect"></span> In Effect</div>
-              <div class="legend-item"><span class="dot passed"></span> Passed</div>
-              <div class="legend-item"><span class="dot proposed"></span> Proposed</div>
-              <div class="legend-item"><span class="dot policy"></span> Policy</div>
-              <div class="legend-item"><span class="dot banned"></span> Banned</div>
-              <div class="legend-item"><span class="dot unregulated"></span> Unregulated</div>
-              <button id="stats-btn" class="stats-btn-header" title="Open Global Analytics & Statistics"><i class="fas fa-chart-pie" style="margin-right: 6px;"></i> Statistics</button>
+            <!-- Map Mode Toggle -->
+            <div class="map-mode-toggle" role="group" aria-label="Map Visualization Mode">
+              <button class="map-mode-btn active" data-map-mode="stance" title="Color countries by highest enacted regulatory status">
+                <i class="fas fa-shield-alt"></i> Stance
+              </button>
+              <button class="map-mode-btn" data-map-mode="density" title="Color countries by volume of tracked AI legislation">
+                <i class="fas fa-fire"></i> Heatmap
+              </button>
+            </div>
+
+            <!-- Executive Analytics Modal Trigger -->
+            <button id="stats-btn" class="stats-btn-header" title="Open Global AI Governance Analytics, Rankings, Comparator & Database">
+              <i class="fas fa-chart-pie"></i> <span>Analytics &amp; Rankings</span>
+            </button>
+          </div>
+
+          <!-- Interactive Status Filter Legend -->
+          <div class="controls-bottom-row">
+            <div class="legend" id="interactive-legend" role="group" aria-label="Filter map by status">
+              <button class="legend-item active" data-status-filter="all" title="Show all regulatory statuses">
+                <span>All Statuses</span>
+              </button>
+              <button class="legend-item" data-status-filter="in-effect" title="Filter to laws currently In Effect">
+                <span class="dot in-effect"></span> <span>In Effect</span> <small id="leg-count-ineffect"></small>
+              </button>
+              <button class="legend-item" data-status-filter="passed" title="Filter to Passed statutes awaiting full effect">
+                <span class="dot passed"></span> <span>Passed</span> <small id="leg-count-passed"></small>
+              </button>
+              <button class="legend-item" data-status-filter="proposed" title="Filter to Proposed bills & draft legislation">
+                <span class="dot proposed"></span> <span>Proposed</span> <small id="leg-count-proposed"></small>
+              </button>
+              <button class="legend-item" data-status-filter="policy" title="Filter to National Strategies, Executive Policies & Soft Law">
+                <span class="dot policy"></span> <span>Strategy / Policy</span> <small id="leg-count-policy"></small>
+              </button>
+              <button class="legend-item" data-status-filter="banned" title="Filter to Moratoriums & Bans">
+                <span class="dot banned"></span> <span>Banned</span>
+              </button>
             </div>
           </div>
         </div>
@@ -70,10 +115,27 @@
       <main>
         <div id="map"></div>
 
+        <!-- Floating Supranational & Multilateral Quick-Access Dock -->
+        <div class="supranational-dock" id="supranational-dock">
+          <span class="dock-label"><i class="fas fa-globe"></i> Multilateral Hubs:</span>
+          <button class="dock-pill" data-hub="European Union" title="View European Union Supranational Laws (EU AI Act, GDPR, Cyber Resilience Act)">
+            🇪🇺 European Union
+          </button>
+          <button class="dock-pill" data-hub="Global" title="View UN Resolutions, CoE Treaty, OECD, G7 & Global Frameworks">
+            🇺🇳 UN &amp; Treaties
+          </button>
+          <button class="dock-pill" data-hub="African Union" title="View African Union Continental AI Strategy & Resolutions">
+            🌍 African Union
+          </button>
+          <button class="dock-pill" data-hub="United States" title="View United States Federal & 50-State AI Legislation">
+            🇺🇸 US Federal &amp; States
+          </button>
+        </div>
+
         <!-- Floating Timeline Scrubber -->
         <div id="timeline-scrubber" class="timeline-bar">
           <div class="timeline-header">
-            <span class="timeline-label"><i class="fas fa-calendar-alt"></i> Timeline:</span>
+            <span class="timeline-label"><i class="fas fa-calendar-alt"></i> Year:</span>
             <span class="timeline-active-badge" id="timeline-active-badge">All Time</span>
           </div>
           <div class="timeline-buttons">
@@ -86,7 +148,8 @@
             <button class="timeline-btn" data-year="pre-2022">&le; 2021</button>
           </div>
         </div>
-        
+
+        <!-- Side Jurisdiction Dossier Panel -->
         <aside id="info-panel" class="glass-panel hidden">
           <!-- Mobile Drag Handle -->
           <div class="panel-drag-handle" id="panel-drag-handle">
@@ -94,30 +157,76 @@
           </div>
 
           <button id="close-panel" class="close-btn" title="Close Panel">&times;</button>
+
           <div class="panel-header">
-            <h2 id="panel-title">Select a Region</h2>
-            <div id="overall-status" class="badge">Status</div>
-            
-            <div class="stats-row">
-              <div class="stat-box">
-                <span class="stat-value" id="stat-total">0</span>
-                <span class="stat-label">Regulations</span>
+            <div class="panel-eyebrow-row">
+              <span id="panel-region-tag" class="panel-region-tag">Region</span>
+              <span id="panel-maturity-badge" class="panel-maturity-badge" title="AI Governance Maturity Score (0-100)">Maturity: --/100</span>
+            </div>
+            <h2 id="panel-title">Select a Jurisdiction</h2>
+            <div class="panel-badges-row">
+              <div id="overall-status" class="badge">Status</div>
+              <span id="panel-top-sector" class="panel-sector-pill"></span>
+            </div>
+
+            <!-- 4-Box Jurisdiction Mini-KPI Grid -->
+            <div class="panel-kpi-grid">
+              <div class="panel-kpi-box">
+                <span class="panel-kpi-val" id="stat-total">0</span>
+                <span class="panel-kpi-lbl">Tracked</span>
+              </div>
+              <div class="panel-kpi-box">
+                <span class="panel-kpi-val" id="stat-enacted-panel" style="color: var(--color-in-effect);">0</span>
+                <span class="panel-kpi-lbl">Enacted</span>
+              </div>
+              <div class="panel-kpi-box">
+                <span class="panel-kpi-val" id="stat-proposed-panel" style="color: var(--color-proposed);">0</span>
+                <span class="panel-kpi-lbl">Proposed</span>
+              </div>
+              <div class="panel-kpi-box">
+                <span class="panel-kpi-val" id="stat-rate-panel" style="color: #38bdf8;">0%</span>
+                <span class="panel-kpi-lbl">Enact Rate</span>
+              </div>
+            </div>
+
+            <!-- EU Supranational Applicability Banner (Shown for EU Member States) -->
+            <div id="eu-member-banner" class="eu-member-banner hidden">
+              <label class="eu-toggle-label">
+                <input type="checkbox" id="include-eu-laws-checkbox" checked />
+                <span>🇪🇺 Include directly applicable <strong>EU Supranational Laws</strong> (EU AI Act, GDPR, PLD)</span>
+              </label>
+            </div>
+
+            <!-- Sub-Jurisdiction & In-Panel Search Controls -->
+            <div class="panel-subfilters-row">
+              <div id="subjurisdiction-wrap" class="subjurisdiction-wrap hidden">
+                <select id="subjurisdiction-select" class="subjurisdiction-select" aria-label="Filter by State or Sub-Jurisdiction">
+                  <option value="all">All Sub-Jurisdictions</option>
+                </select>
+              </div>
+              <div class="panel-search-wrap">
+                <i class="fas fa-filter"></i>
+                <input type="text" id="panel-search-input" placeholder="Filter laws in this jurisdiction..." autocomplete="off" />
               </div>
             </div>
 
             <!-- Panel Actions Toolbar -->
             <div class="panel-actions-toolbar">
-              <button id="share-region-btn" class="panel-action-btn" title="Copy shareable link to this region">
+              <button id="share-region-btn" class="panel-action-btn" title="Copy shareable link to this jurisdiction">
                 <i class="fas fa-share-alt"></i> Share
               </button>
-              <button id="export-region-csv-btn" class="panel-action-btn" title="Export this region's policies to CSV">
+              <button id="export-region-xls-btn" class="panel-action-btn" title="Export this jurisdiction's policies to Excel (.XLS)">
+                <i class="fas fa-file-excel"></i> Excel
+              </button>
+              <button id="export-region-csv-btn" class="panel-action-btn" title="Export this jurisdiction's policies to CSV">
                 <i class="fas fa-file-csv"></i> CSV
               </button>
-              <button id="export-region-json-btn" class="panel-action-btn" title="Export this region's policies to JSON">
+              <button id="export-region-json-btn" class="panel-action-btn" title="Export this jurisdiction's policies to JSON">
                 <i class="fas fa-file-code"></i> JSON
               </button>
             </div>
           </div>
+
           <div class="panel-content">
             <div class="filter-tabs">
               <button class="tab-btn active" data-filter="all">All</button>
@@ -127,10 +236,9 @@
               <button class="tab-btn" data-filter="policy">Policy</button>
             </div>
             <div id="regulations-list" class="regulations-list">
-              <!-- Dynamically populated -->
               <div class="empty-state">
                 <i class="fas fa-globe-americas"></i>
-                <p>Click on a highlighted country or marker to view AI legislation and policies.</p>
+                <p>Click on any country, marker, or multilateral hub to inspect its AI legislation, regulatory maturity, and primary sources.</p>
               </div>
             </div>
           </div>
@@ -144,91 +252,319 @@
       </div>
 
       <footer class="glass-footer">
-        <p>Curated by <a href="https://aviperera.com" target="_top">Avi Perera</a> &copy; 2026. Built for transparency in international AI Policy.</p>
+        <p>Curated by <a href="https://aviperera.com" target="_top">Avi Perera</a> &copy; 2026 &bull; <a href="https://aviperera.com/ai-policy-timeline/" target="_top">Explore Historical Timeline (1899–2030) ↗</a></p>
       </footer>
     </div>
-    
-    <!-- Statistics Modal -->
+
+    <!-- =====================================================================
+         EXECUTIVE GLOBAL AI GOVERNANCE ANALYTICS & INTELLIGENCE SUITE MODAL
+         ===================================================================== -->
     <div id="stats-modal" class="modal-overlay">
-      <div class="modal-content">
+      <div class="modal-content analytics-suite-modal">
+        <!-- Sticky Suite Header -->
         <div class="modal-header">
-          <h2>AI Regulations Statistics & Analytics</h2>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <button id="export-all-csv-btn" class="panel-action-btn" title="Export Entire Global Dataset as CSV"><i class="fas fa-file-csv"></i> Export CSV</button>
-            <button id="export-all-json-btn" class="panel-action-btn" title="Export Entire Global Dataset as JSON"><i class="fas fa-file-code"></i> Export JSON</button>
-            <button id="close-modal" class="modal-close">&times;</button>
+          <div class="modal-title-group">
+            <div class="modal-eyebrow"><i class="fas fa-satellite-dish"></i> GLOBAL AI GOVERNANCE INTELLIGENCE SUITE</div>
+            <h2>AI Legislation Statistics, Rankings &amp; Comparative Analytics</h2>
+          </div>
+          <div class="modal-header-actions">
+            <button id="export-all-xls-btn" class="panel-action-btn accent-xls" title="Export Entire Global Dataset as Microsoft Excel (.XLS)">
+              <i class="fas fa-file-excel"></i> Export Excel (.XLS)
+            </button>
+            <button id="export-all-csv-btn" class="panel-action-btn" title="Export Entire Global Dataset as CSV">
+              <i class="fas fa-file-csv"></i> CSV
+            </button>
+            <button id="export-all-json-btn" class="panel-action-btn" title="Export Entire Global Dataset as JSON">
+              <i class="fas fa-file-code"></i> JSON
+            </button>
+            <button id="close-modal" class="modal-close" title="Close Analytics Suite">&times;</button>
           </div>
         </div>
-        <div class="modal-body" style="padding-bottom: 40px;">
-          
-          <h3 style="margin-bottom: 16px; font-size: 1.1rem; color: #fff; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;">Global Overview</h3>
-          <div class="premium-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px;">
-            <div class="stat-box" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
-              <span class="stat-value" id="global-total-stat">0</span>
-              <span class="stat-label">Total Tracked Policies</span>
-            </div>
-            <div class="stat-box" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
-              <span class="stat-value" id="global-coverage-stat">0</span>
-              <span class="stat-label">Unique Jurisdictions</span>
-            </div>
-            <div class="stat-box" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
-              <span class="stat-value" id="global-enactment-rate" style="color: var(--color-in-effect);">0%</span>
-              <span class="stat-label">Enactment Rate</span>
-            </div>
-            <div class="stat-box" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
-              <span class="stat-value" id="global-active-sectors">0</span>
-              <span class="stat-label">Active Policy Sectors</span>
-            </div>
-            <div class="stat-box" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
-              <span class="stat-value" id="global-top-sector" style="font-size: 1.1rem; display: flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-policy);">General</span>
-              <span class="stat-label">Most Regulated Sector</span>
-            </div>
-            <div class="stat-box" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
-              <span class="stat-value" id="global-treaties-stat">0</span>
-              <span class="stat-label">Supranational Treaties</span>
-            </div>
-          </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 32px;">
-            <!-- International Frameworks -->
-            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 12px; padding: 20px;">
-              <h3 style="margin-bottom: 16px; font-size: 1.1rem; color: #fff; display: flex; align-items: center; gap: 8px;"><i class="fas fa-globe"></i> Major International Frameworks</h3>
-              <div id="international-frameworks-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 250px; overflow-y: auto; padding-right: 8px;">
-                <!-- Filled dynamically -->
+        <!-- Suite Navigation Tabs -->
+        <div class="analytics-tabs-bar" role="tablist">
+          <button class="analytics-tab-btn active" data-analytics-tab="overview" role="tab" aria-selected="true">
+            <i class="fas fa-chart-line"></i> Executive Overview &amp; Trends
+          </button>
+          <button class="analytics-tab-btn" data-analytics-tab="leaderboard" role="tab" aria-selected="false">
+            <i class="fas fa-trophy"></i> Country Rankings &amp; Maturity Index
+          </button>
+          <button class="analytics-tab-btn" data-analytics-tab="sectors" role="tab" aria-selected="false">
+            <i class="fas fa-bullseye"></i> Sectors &amp; Risk Domains
+          </button>
+          <button class="analytics-tab-btn" data-analytics-tab="compare" role="tab" aria-selected="false">
+            <i class="fas fa-balance-scale"></i> Compare Jurisdictions
+          </button>
+          <button class="analytics-tab-btn" data-analytics-tab="database" role="tab" aria-selected="false">
+            <i class="fas fa-table"></i> Master Database Explorer
+          </button>
+        </div>
+
+        <!-- Suite Body -->
+        <div class="modal-body">
+
+          <!-- TAB 1: EXECUTIVE OVERVIEW & TRENDS -->
+          <section class="analytics-tab-pane active" id="tab-pane-overview">
+            <div class="premium-stats-grid">
+              <div class="stat-box kpi-card">
+                <div class="kpi-top"><span class="stat-label">Total Tracked Policies</span><i class="fas fa-layer-group kpi-icon"></i></div>
+                <span class="stat-value" id="global-total-stat">0</span>
+                <span class="kpi-sub">Laws, bills, decrees &amp; strategies</span>
+              </div>
+              <div class="stat-box kpi-card">
+                <div class="kpi-top"><span class="stat-label">Sovereign Jurisdictions</span><i class="fas fa-globe-americas kpi-icon"></i></div>
+                <span class="stat-value" id="global-coverage-stat">0</span>
+                <span class="kpi-sub" id="global-subjurisdictions-sub">+ 45 US States &amp; Provinces</span>
+              </div>
+              <div class="stat-box kpi-card">
+                <div class="kpi-top"><span class="stat-label">Enacted &amp; Passed Laws</span><i class="fas fa-gavel kpi-icon" style="color: var(--color-in-effect);"></i></div>
+                <span class="stat-value" id="global-enacted-count" style="color: var(--color-in-effect);">0</span>
+                <span class="kpi-sub"><strong id="global-enactment-rate">0%</strong> global enactment rate</span>
+              </div>
+              <div class="stat-box kpi-card">
+                <div class="kpi-top"><span class="stat-label">Active Proposed Bills</span><i class="fas fa-file-signature kpi-icon" style="color: var(--color-proposed);"></i></div>
+                <span class="stat-value" id="global-proposed-count" style="color: var(--color-proposed);">0</span>
+                <span class="kpi-sub">In legislative pipeline</span>
+              </div>
+              <div class="stat-box kpi-card">
+                <div class="kpi-top"><span class="stat-label">Generative AI &amp; LLMs</span><i class="fas fa-brain kpi-icon" style="color: #c084fc;"></i></div>
+                <span class="stat-value" id="global-genai-count" style="color: #c084fc;">0</span>
+                <span class="kpi-sub">Foundation models &amp; deepfakes</span>
+              </div>
+              <div class="stat-box kpi-card">
+                <div class="kpi-top"><span class="stat-label">Defense, Military &amp; LAWS</span><i class="fas fa-shield-alt kpi-icon" style="color: #f43f5e;"></i></div>
+                <span class="stat-value" id="global-military-count" style="color: #f43f5e;">0</span>
+                <span class="kpi-sub">Autonomous weapons &amp; gov AI</span>
+              </div>
+              <div class="stat-box kpi-card">
+                <div class="kpi-top"><span class="stat-label">Supranational &amp; Treaties</span><i class="fas fa-handshake kpi-icon" style="color: #38bdf8;"></i></div>
+                <span class="stat-value" id="global-treaties-stat" style="color: #38bdf8;">0</span>
+                <span class="kpi-sub">UN, EU, CoE, AU &amp; G7 accords</span>
+              </div>
+              <div class="stat-box kpi-card">
+                <div class="kpi-top"><span class="stat-label">Most Regulated Sector</span><i class="fas fa-award kpi-icon" style="color: #fbbf24;"></i></div>
+                <span class="stat-value" id="global-top-sector" style="font-size: 1.05rem; color: #fbbf24;">Data &amp; Privacy</span>
+                <span class="kpi-sub" id="global-active-sectors">8 Active Policy Sectors</span>
               </div>
             </div>
 
-            <!-- Sector Spotlights -->
-            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 12px; padding: 20px;">
-              <h3 style="margin-bottom: 16px; font-size: 1.1rem; color: #fff; display: flex; align-items: center; gap: 8px;"><i class="fas fa-bullseye"></i> Critical Sector Spotlights</h3>
-              <div id="sector-spotlights-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 250px; overflow-y: auto; padding-right: 8px;">
-                <!-- Filled dynamically -->
+            <!-- 3-Chart Executive Visual Row -->
+            <div class="charts-grid-3">
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3><i class="fas fa-chart-bar"></i> Global AI Regulatory Velocity by Year</h3>
+                  <span class="chart-subtitle">Annual acceleration from national strategies to binding statutes</span>
+                </div>
+                <div class="chart-canvas-wrap">
+                  <canvas id="timeline-velocity-chart"></canvas>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3><i class="fas fa-chart-pie"></i> Legal Status Distribution</h3>
+                  <span class="chart-subtitle">Proportion of enacted laws vs. bills &amp; soft law</span>
+                </div>
+                <div class="chart-canvas-wrap">
+                  <canvas id="status-doughnut-chart"></canvas>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3><i class="fas fa-globe"></i> Regional Governance Breakdown</h3>
+                  <span class="chart-subtitle">Policy volume &amp; enactment across global macro-regions</span>
+                </div>
+                <div class="chart-canvas-wrap">
+                  <canvas id="regional-bar-chart"></canvas>
+                </div>
               </div>
             </div>
-          </div>
 
-          <h3 style="margin-bottom: 16px; font-size: 1.1rem; color: #fff; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;">Policy Breakdown by Impact Area</h3>
-          <div class="stats-chart-container" style="height: 300px; margin-bottom: 24px;">
-            <canvas id="stats-chart"></canvas>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="stats-table" id="dynamic-stats-table">
-              <thead>
-                <tr>
-                  <th data-sort="area" style="cursor: pointer;">Area <i class="fas fa-sort"></i></th>
-                  <th data-sort="inEffect" class="col-green" style="cursor: pointer;">In Effect <i class="fas fa-sort"></i></th>
-                  <th data-sort="passed" class="col-blue" style="cursor: pointer;">Passed <i class="fas fa-sort"></i></th>
-                  <th data-sort="proposed" class="col-yellow" style="cursor: pointer;">Proposed <i class="fas fa-sort"></i></th>
-                  <th data-sort="policy" class="col-purple" style="cursor: pointer;">Policy <i class="fas fa-sort"></i></th>
-                  <th data-sort="banned" style="background: var(--color-banned); color: #fff; cursor: pointer;">Banned <i class="fas fa-sort"></i></th>
-                  <th data-sort="total" style="background: rgba(255,255,255,0.1); cursor: pointer;">Total <i class="fas fa-sort"></i></th>
-                </tr>
-              </thead>
-              <tbody>
-                <!-- Dynamically populated -->
-              </tbody>
-            </table>
-          </div>
+            <!-- Spotlights Row -->
+            <div class="spotlights-grid-2">
+              <div class="spotlight-panel">
+                <h3><i class="fas fa-globe"></i> Major International Treaties &amp; Supranational Frameworks</h3>
+                <div id="international-frameworks-list" class="spotlight-list"></div>
+              </div>
+              <div class="spotlight-panel">
+                <h3><i class="fas fa-shield-alt"></i> Frontier AI, Defense &amp; Autonomous Weapons Spotlights</h3>
+                <div id="sector-spotlights-list" class="spotlight-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: COUNTRY RANKINGS & MATURITY INDEX -->
+          <section class="analytics-tab-pane" id="tab-pane-leaderboard">
+            <div class="leaderboard-controls">
+              <div class="leaderboard-search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="leaderboard-search" placeholder="Search country or region..." autocomplete="off" />
+              </div>
+              <select id="leaderboard-region-filter" class="sector-select">
+                <option value="all">All Global Regions (111 Jurisdictions)</option>
+                <option value="Europe">Europe (EU, UK, CoE)</option>
+                <option value="North America">North America (US, Canada, Mexico)</option>
+                <option value="Asia-Pacific">Asia-Pacific (CN, KR, JP, IN, SG, AU)</option>
+                <option value="Middle East & North Africa">Middle East &amp; North Africa</option>
+                <option value="Latin America & Caribbean">Latin America &amp; Caribbean</option>
+                <option value="Sub-Saharan Africa">Sub-Saharan Africa</option>
+                <option value="International & Multilateral">International &amp; Multilateral</option>
+              </select>
+            </div>
+
+            <div class="table-responsive-wrap">
+              <table class="stats-table leaderboard-table" id="country-leaderboard-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th data-lb-sort="country" style="cursor:pointer;">Jurisdiction <i class="fas fa-sort"></i></th>
+                    <th data-lb-sort="region" style="cursor:pointer;">Macro-Region <i class="fas fa-sort"></i></th>
+                    <th data-lb-sort="maturityScore" style="cursor:pointer;">AI Maturity Index <i class="fas fa-sort-down"></i></th>
+                    <th data-lb-sort="inEffect" class="col-green" style="cursor:pointer;">In Effect <i class="fas fa-sort"></i></th>
+                    <th data-lb-sort="passed" class="col-blue" style="cursor:pointer;">Passed <i class="fas fa-sort"></i></th>
+                    <th data-lb-sort="proposed" class="col-yellow" style="cursor:pointer;">Proposed <i class="fas fa-sort"></i></th>
+                    <th data-lb-sort="policy" class="col-purple" style="cursor:pointer;">Policy <i class="fas fa-sort"></i></th>
+                    <th data-lb-sort="count" style="cursor:pointer;">Total <i class="fas fa-sort"></i></th>
+                    <th data-lb-sort="enactmentRate" style="cursor:pointer;">Enact % <i class="fas fa-sort"></i></th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="country-leaderboard-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- US State-Level AI Legislation Breakdown -->
+            <div class="us-states-section">
+              <div class="section-header-row">
+                <h3><i class="fas fa-flag-usa"></i> United States Sub-National State AI Legislation Leaderboard</h3>
+                <span class="chart-subtitle">Click any state card to fly to the US and filter directly to that state's bills &amp; enacted laws</span>
+              </div>
+              <div id="us-states-grid" class="us-states-grid"></div>
+            </div>
+          </section>
+
+          <!-- TAB 3: SECTORS & RISK DOMAINS -->
+          <section class="analytics-tab-pane" id="tab-pane-sectors">
+            <div class="section-header-row">
+              <h3><i class="fas fa-exclamation-triangle"></i> Substantive AI Risk &amp; Governance Domains</h3>
+              <span class="chart-subtitle">Click any risk domain to filter the interactive map and inspect matching global instruments</span>
+            </div>
+            <div id="risk-domains-grid" class="risk-domains-grid"></div>
+
+            <div class="section-header-row" style="margin-top: 28px;">
+              <h3><i class="fas fa-chart-bar"></i> Policy Breakdown by Impact Sector</h3>
+              <span class="chart-subtitle">Stacked comparison of legislative maturity across all 8 regulatory sectors</span>
+            </div>
+            <div class="stats-chart-container" style="height: 310px; margin-bottom: 24px;">
+              <canvas id="stats-chart"></canvas>
+            </div>
+
+            <div class="table-responsive-wrap">
+              <table class="stats-table" id="dynamic-stats-table">
+                <thead>
+                  <tr>
+                    <th data-sort="area" style="cursor: pointer;">Impact Sector <i class="fas fa-sort"></i></th>
+                    <th data-sort="inEffect" class="col-green" style="cursor: pointer;">In Effect <i class="fas fa-sort"></i></th>
+                    <th data-sort="passed" class="col-blue" style="cursor: pointer;">Passed <i class="fas fa-sort"></i></th>
+                    <th data-sort="proposed" class="col-yellow" style="cursor: pointer;">Proposed <i class="fas fa-sort"></i></th>
+                    <th data-sort="policy" class="col-purple" style="cursor: pointer;">Policy <i class="fas fa-sort"></i></th>
+                    <th data-sort="banned" style="background: var(--color-banned); color: #fff; cursor: pointer;">Banned <i class="fas fa-sort"></i></th>
+                    <th data-sort="total" style="background: rgba(255,255,255,0.1); cursor: pointer;">Total <i class="fas fa-sort"></i></th>
+                    <th>Enactment Rate</th>
+                    <th>Map Filter</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- TAB 4: COMPARE JURISDICTIONS -->
+          <section class="analytics-tab-pane" id="tab-pane-compare">
+            <div class="compare-controls-bar">
+              <div class="compare-selectors">
+                <div class="compare-select-group">
+                  <label>Jurisdiction A</label>
+                  <select id="compare-select-a" class="sector-select"></select>
+                </div>
+                <div class="compare-vs">VS</div>
+                <div class="compare-select-group">
+                  <label>Jurisdiction B</label>
+                  <select id="compare-select-b" class="sector-select"></select>
+                </div>
+                <div class="compare-vs">VS</div>
+                <div class="compare-select-group">
+                  <label>Jurisdiction C</label>
+                  <select id="compare-select-c" class="sector-select"></select>
+                </div>
+              </div>
+              <div class="compare-presets">
+                <span class="preset-label">Quick Presets:</span>
+                <button class="preset-btn" data-preset="United States,European Union,China">🇺🇸 US vs 🇪🇺 EU vs 🇨🇳 China</button>
+                <button class="preset-btn" data-preset="United Kingdom,South Korea,Singapore">🇬🇧 UK vs 🇰🇷 Korea vs 🇸🇬 Singapore</button>
+                <button class="preset-btn" data-preset="Canada,Australia,Japan">🇨🇦 Canada vs 🇦🇺 Australia vs 🇯🇵 Japan</button>
+                <button class="preset-btn" data-preset="Brazil,India,United Arab Emirates">🇧🇷 Brazil vs 🇮🇳 India vs 🇦🇪 UAE</button>
+              </div>
+            </div>
+
+            <div id="compare-cards-container" class="compare-cards-grid"></div>
+
+            <div class="chart-card" style="margin-top: 22px;">
+              <div class="chart-card-header">
+                <h3><i class="fas fa-chart-bar"></i> Sectoral Focus Comparison Across Selected Jurisdictions</h3>
+                <span class="chart-subtitle">Side-by-side policy volume across key regulatory sectors</span>
+              </div>
+              <div class="chart-canvas-wrap" style="height: 280px;">
+                <canvas id="compare-sector-chart"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 5: MASTER DATABASE EXPLORER -->
+          <section class="analytics-tab-pane" id="tab-pane-database">
+            <div class="db-explorer-controls">
+              <div class="leaderboard-search-wrap" style="flex: 2;">
+                <i class="fas fa-search"></i>
+                <input type="text" id="db-search-input" placeholder="Search all 674 laws by title, country, state, bill number, or keyword..." autocomplete="off" />
+              </div>
+              <select id="db-status-filter" class="sector-select">
+                <option value="all">All Statuses</option>
+                <option value="in-effect">In Effect</option>
+                <option value="passed">Passed</option>
+                <option value="proposed">Proposed</option>
+                <option value="policy">Strategy / Policy</option>
+                <option value="banned">Banned</option>
+              </select>
+              <select id="db-force-filter" class="sector-select">
+                <option value="all">All Legal Instruments</option>
+                <option value="Binding Statute / Hard Law">Binding Statute / Hard Law</option>
+                <option value="Executive Order / Decree">Executive Order / Decree</option>
+                <option value="International Treaty / Accord">International Treaty / Accord</option>
+                <option value="Proposed Bill / Draft">Proposed Bill / Draft</option>
+                <option value="National Strategy / Framework">National Strategy / Framework</option>
+              </select>
+              <span id="db-results-count" class="db-results-count">674 records</span>
+            </div>
+
+            <div class="table-responsive-wrap" style="max-height: 540px; overflow-y: auto;">
+              <table class="stats-table db-master-table">
+                <thead>
+                  <tr>
+                    <th>Jurisdiction</th>
+                    <th>Instrument / Law Title</th>
+                    <th>Status</th>
+                    <th>Legal Force</th>
+                    <th>Sector</th>
+                    <th>Date</th>
+                    <th>Source &amp; Map</th>
+                  </tr>
+                </thead>
+                <tbody id="db-master-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
         </div>
       </div>
     </div>

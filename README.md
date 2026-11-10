@@ -1,6 +1,15 @@
 # Global AI Policy Tracker 🌍🤖
 
-A comprehensive, real-time geographic visualization of global AI legislation, Lethal Autonomous Weapon Systems (LAWS) regulations, and sovereign algorithmic policies. Curated for the open-source community to provide maximum transparency on the stat![alt text](image.png)nation state to open a detailed dossier containing the laws, the dates they were proposed/enacted, and direct links to the official sources.
+![Global AI Policy Tracker Screenshot](screenshot.jpg)
+
+**Live Demo:** [https://aviperera.com/ai-policy-tracker/](https://aviperera.com/ai-policy-tracker/)
+
+An interactive, responsive, and performance-optimized mapping tool that tracks AI regulations across the globe in real time. Designed for researchers, policymakers, and the public.
+
+A comprehensive, real-time geographic visualization of global AI legislation, Lethal Autonomous Weapon Systems (LAWS) regulations, and sovereign algorithmic policies. Curated for the open-source community to provide maximum transparency on the status of autonomous systems policy.
+
+## ✨ Features
+- **Live Interactive Map:** Fully integrated with Leaflet.js and dynamic GeoJSON mapping. Click on any nation state to open a detailed dossier containing the laws, the dates they were proposed/enacted, and direct links to the official sources.
 - **Search & Filter Engine:** Instantly search for nations or filter the map's state to only display specific regulatory statuses.
 - **Premium UI:** Custom-built with advanced CSS glassmorphism and micro-animations, designed to be deeply immersive and highly responsive.
 

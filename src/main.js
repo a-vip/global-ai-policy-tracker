@@ -4,9 +4,21 @@ import './style.css';
 const infoPanel = document.getElementById('info-panel');
 const closePanelBtn = document.getElementById('close-panel');
 const panelTitleEl = document.getElementById('panel-title');
+const panelRegionTagEl = document.getElementById('panel-region-tag');
+const panelMaturityBadgeEl = document.getElementById('panel-maturity-badge');
+const panelTopSectorEl = document.getElementById('panel-top-sector');
 const overallStatusEl = document.getElementById('overall-status');
 const statTotalEl = document.getElementById('stat-total');
+const statEnactedPanelEl = document.getElementById('stat-enacted-panel');
+const statProposedPanelEl = document.getElementById('stat-proposed-panel');
+const statRatePanelEl = document.getElementById('stat-rate-panel');
+const euMemberBannerEl = document.getElementById('eu-member-banner');
+const includeEuCheckbox = document.getElementById('include-eu-laws-checkbox');
+const subjurisdictionWrapEl = document.getElementById('subjurisdiction-wrap');
+const subjurisdictionSelectEl = document.getElementById('subjurisdiction-select');
+const panelSearchInputEl = document.getElementById('panel-search-input');
 const regulationsListEl = document.getElementById('regulations-list');
+
 const searchInput = document.getElementById('search-input');
 const clearSearchBtn = document.getElementById('clear-search-btn');
 const searchDropdown = document.getElementById('search-dropdown');
@@ -14,70 +26,95 @@ const sectorFilterSelect = document.getElementById('sector-filter-select');
 const tabBtns = document.querySelectorAll('.tab-btn');
 const timelineBtns = document.querySelectorAll('.timeline-btn');
 const timelineActiveBadge = document.getElementById('timeline-active-badge');
+const legendBtns = document.querySelectorAll('#interactive-legend .legend-item');
+const mapModeBtns = document.querySelectorAll('.map-mode-btn');
+const dockPills = document.querySelectorAll('.dock-pill');
+
 const shareRegionBtn = document.getElementById('share-region-btn');
+const exportRegionXlsBtn = document.getElementById('export-region-xls-btn');
 const exportRegionCsvBtn = document.getElementById('export-region-csv-btn');
 const exportRegionJsonBtn = document.getElementById('export-region-json-btn');
+const exportAllXlsBtn = document.getElementById('export-all-xls-btn');
 const exportAllCsvBtn = document.getElementById('export-all-csv-btn');
 const exportAllJsonBtn = document.getElementById('export-all-json-btn');
 const panelDragHandle = document.getElementById('panel-drag-handle');
 
 // Map Initialization
 const map = L.map('map', {
-  center: [20, 0],
-  zoom: 3,
+  center: [22, 10],
+  zoom: 2.5,
   minZoom: 2,
   maxBounds: [
-    [-90, -180],
-    [90, 180]
+    [-85, -180],
+    [85, 180]
   ],
   maxBoundsViscosity: 1.0,
   zoomControl: false,
   attributionControl: false
 });
 
-// CartoDB Dark Matter Base Map with Basemaps API Key
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_2lpu_1_f2c6edda75611222b49c9464', {
   subdomains: 'abcd',
-  maxZoom: 20
+  maxZoom: 19
 }).addTo(map);
 
-L.control.zoom({
-  position: 'bottomleft'
-}).addTo(map);
+L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
-// Design Tokens (Matching CSS)
 const colors = {
   Banned: '#ef4444',
   Proposed: '#eab308',
   Policy: '#a855f7',
   Passed: '#3b82f6',
   InEffect: '#10b981',
-  Unregulated: '#64748b',
-  Default: 'rgba(255,255,255,0.05)',
-  Hover: '#ffffff',
-  Border: '#2a3655'
+  Unregulated: '#475569',
+  Default: 'rgba(255,255,255,0.04)'
 };
 
 // Global App State
 let regulationsData = [];
 let countrySummary = {};
-let geojsonLayer;
+let geojsonLayer = null;
 let countryLayersMap = {};
 let markersLayer = L.layerGroup().addTo(map);
-let currentFilter = 'all';        // Status: all, in-effect, passed, proposed, policy
-let currentSectorFilter = 'all';  // Sector filter
-let currentYearFilter = 'all';    // Timeline year filter
+
+let currentFilter = 'all';            // Panel status tab
+let currentGlobalStatusFilter = 'all'; // Map legend status filter
+let currentSectorFilter = 'all';      // Sector dropdown
+let currentYearFilter = 'all';        // Timeline year scrubber
+let currentRiskFilter = 'all';        // Substantive risk domain filter
+let currentMapMode = 'stance';        // 'stance' | 'density'
+
 let selectedRegion = null;
 let currentSpecificReg = null;
+let currentSubJurisdiction = 'all';
+let currentPanelSearch = '';
+let includeEuLaws = true;
 
-// Stats Data
+// Analytics State
 let areaStats = {};
 let currentSortColumn = 'total';
 let currentSortOrder = -1;
+let lbSortColumn = 'maturityScore';
+let lbSortOrder = -1;
+
+// Chart.js Instances
+let ChartLib = null;
 let statsChartInstance = null;
+let velocityChartInstance = null;
+let statusDoughnutInstance = null;
+let regionalBarInstance = null;
+let compareChartInstance = null;
+
+async function getChartJS() {
+  if (!ChartLib) {
+    const mod = await import('chart.js/auto');
+    ChartLib = mod.default;
+  }
+  return ChartLib;
+}
 
 // Toast Utility
-function showToast(message, icon = 'fa-check-circle', duration = 2800) {
+function showToast(message, icon = 'fa-check-circle', duration = 2600) {
   const toast = document.getElementById('toast-notification');
   const toastMsg = document.getElementById('toast-msg');
   if (!toast || !toastMsg) return;
@@ -86,57 +123,36 @@ function showToast(message, icon = 'fa-check-circle', duration = 2800) {
   if (iconEl) iconEl.className = `fas ${icon} toast-icon`;
   toast.classList.remove('hidden');
   clearTimeout(toast._timeout);
-  toast._timeout = setTimeout(() => {
-    toast.classList.add('hidden');
-  }, duration);
+  toast._timeout = setTimeout(() => toast.classList.add('hidden'), duration);
 }
 
-// Bulletproof Clipboard Copy (Supports cross-origin iframes, Safari, mobile)
+// Bulletproof Clipboard Copy
 async function copyToClipboard(text) {
   if (!text) return false;
-
-  // 1. Try modern clipboard API if permitted
   if (navigator.clipboard && window.isSecureContext) {
     try {
       await navigator.clipboard.writeText(text);
       return true;
-    } catch (err) {
-      console.warn('Modern clipboard write failed, using textarea fallback:', err);
+    } catch {
+      // fallback below
     }
   }
-
-  // 2. Reliable cross-browser textarea fallback
   try {
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    textArea.style.position = 'fixed';
-    textArea.style.top = '0';
-    textArea.style.left = '0';
-    textArea.style.width = '2em';
-    textArea.style.height = '2em';
-    textArea.style.padding = '0';
-    textArea.style.border = 'none';
-    textArea.style.outline = 'none';
-    textArea.style.boxShadow = 'none';
-    textArea.style.background = 'transparent';
-    textArea.style.opacity = '0';
-    textArea.setAttribute('readonly', '');
-    
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    textArea.setSelectionRange(0, 99999);
-    
-    const successful = document.execCommand('copy');
-    document.body.removeChild(textArea);
-    return successful;
-  } catch (err) {
-    console.error('Fallback copy failed:', err);
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
     return false;
   }
 }
 
-// Helper: Escape HTML string
 function escapeHtml(str) {
   if (!str) return '';
   return String(str)
@@ -147,65 +163,26 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-// Helper: Highlight matching query in text
 function highlightQuery(text, query) {
   if (!text || !query) return escapeHtml(text);
   const regex = new RegExp(`(${query.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&')})`, 'gi');
-  return escapeHtml(text).replace(regex, '<span style="color: #60a5fa; font-weight: 700; text-decoration: underline;">$1</span>');
+  return escapeHtml(text).replace(regex, '<span style="color: #38bdf8; font-weight: 700; text-decoration: underline;">$1</span>');
 }
 
-// Shareable URL Generator (Defaults to aviperera.com if embedded)
 function getShareableUrl(params = {}) {
   const isCustomDomain = window.location.hostname.includes('aviperera.com');
-  const baseUrl = isCustomDomain 
-    ? 'https://aviperera.com/ai-policy-tracker/' 
+  const baseUrl = isCustomDomain
+    ? 'https://aviperera.com/ai-policy-tracker/'
     : window.location.origin + window.location.pathname;
-  
   const url = new URL(baseUrl);
   Object.keys(params).forEach(k => {
-    if (params[k] && params[k] !== 'all') {
-      url.searchParams.set(k, params[k]);
-    }
+    if (params[k] && params[k] !== 'all') url.searchParams.set(k, params[k]);
   });
   return url.toString();
 }
 
-// Initialize App
-async function init() {
-  try {
-    const [regRes, sumRes, geoRes] = await Promise.all([
-      fetch('./data/unified-regulations.json'),
-      fetch('./data/country-summary.json'),
-      fetch('./data/countries.geo.json')
-    ]);
-    
-    regulationsData = await regRes.json();
-    countrySummary = await sumRes.json();
-    const geoData = await geoRes.json();
-
-    // Index and add GeoJSON to Map
-    geojsonLayer = L.geoJSON(geoData, {
-      style: getFeatureStyle,
-      onEachFeature: onEachFeature
-    }).addTo(map);
-
-    // Add Regulation Markers
-    renderMarkers();
-
-    // Compute stats
-    computeAreaStats();
-    renderStatsModal(false);
-
-    // Parse URL query parameters if present (deep link)
-    parseUrlParamsOnLoad();
-
-  } catch (err) {
-    console.error("Failed to load map data:", err);
-  }
-}
-
 function getStatusColor(statusStr) {
-  const s = statusStr ? statusStr.toLowerCase() : '';
+  const s = (statusStr || '').toLowerCase();
   if (s.includes('ban')) return colors.Banned;
   if (s.includes('pass')) return colors.Passed;
   if (s.includes('effect') || s.includes('enact') || s.includes('regulat') || s.includes('adopt')) return colors.InEffect;
@@ -215,7 +192,7 @@ function getStatusColor(statusStr) {
 }
 
 function getStatusClass(statusStr) {
-  const s = statusStr ? statusStr.toLowerCase() : '';
+  const s = (statusStr || '').toLowerCase();
   if (s.includes('ban')) return 'banned';
   if (s.includes('pass')) return 'passed';
   if (s.includes('effect') || s.includes('enact') || s.includes('regulat') || s.includes('adopt')) return 'in-effect';
@@ -224,52 +201,163 @@ function getStatusClass(statusStr) {
   return 'unregulated';
 }
 
-// Styling features based on policy status
+// Resolve GeoJSON feature name to canonical country name
+function resolveCanonicalCountry(nameOrAlias) {
+  if (!nameOrAlias) return 'Global';
+  const entry = countrySummary[nameOrAlias];
+  if (entry) {
+    return entry.canonicalCountry || entry.country || nameOrAlias;
+  }
+  const low = nameOrAlias.toLowerCase();
+  if (low === 'united states of america' || low === 'usa' || low === 'us') return 'United States';
+  if (low === 'republic of serbia') return 'Serbia';
+  if (low === 'united republic of tanzania') return 'Tanzania';
+  if (low === 'swaziland') return 'Eswatini';
+  if (low === 'türkiye') return 'Turkey';
+  if (low === 'uk' || low === 'great britain') return 'United Kingdom';
+  if (low === 'eu') return 'European Union';
+  if (low === 'uae') return 'United Arab Emirates';
+  return nameOrAlias;
+}
+
+// Density Heatmap Color Scale
+function getDensityColor(count) {
+  if (!count || count <= 0) return 'rgba(255,255,255,0.03)';
+  if (count >= 50) return '#ec4899';
+  if (count >= 15) return '#a855f7';
+  if (count >= 6) return '#6366f1';
+  if (count >= 3) return '#3b82f6';
+  return '#0ea5e9';
+}
+
+// Styling features based on policy status or density mode
 function getFeatureStyle(feature) {
   const countryName = feature.properties.name;
   const summary = countrySummary[countryName] || countrySummary[feature.id];
-  
-  let fillColor = colors.Default;
-  if (summary) {
-    fillColor = getStatusColor(summary.overallStance);
+
+  if (!summary) {
+    return {
+      fillColor: colors.Default,
+      weight: 0.6,
+      opacity: 0.4,
+      color: '#1e293b',
+      fillOpacity: 0.35
+    };
   }
 
+  if (currentMapMode === 'density') {
+    const totalWithEu = summary.count + (summary.isEUMember ? 4 : 0);
+    return {
+      fillColor: getDensityColor(totalWithEu),
+      weight: 0.8,
+      opacity: 0.7,
+      color: 'rgba(255,255,255,0.18)',
+      fillOpacity: 0.68
+    };
+  }
+
+  // If global status filter is active, dim countries that don't have that status
+  if (currentGlobalStatusFilter !== 'all') {
+    let hasMatch = false;
+    if (currentGlobalStatusFilter === 'in-effect' && (summary.inEffect > 0 || summary.isEUMember)) hasMatch = true;
+    else if (currentGlobalStatusFilter === 'passed' && summary.passed > 0) hasMatch = true;
+    else if (currentGlobalStatusFilter === 'proposed' && summary.proposed > 0) hasMatch = true;
+    else if (currentGlobalStatusFilter === 'policy' && summary.policy > 0) hasMatch = true;
+    else if (currentGlobalStatusFilter === 'banned' && summary.banned > 0) hasMatch = true;
+
+    if (!hasMatch) {
+      return {
+        fillColor: 'rgba(255,255,255,0.02)',
+        weight: 0.5,
+        opacity: 0.3,
+        color: '#1e293b',
+        fillOpacity: 0.15
+      };
+    }
+  }
+
+  const fillColor = getStatusColor(summary.overallStance);
   return {
-    fillColor: fillColor,
-    weight: 0,
-    opacity: 0,
-    color: 'transparent',
-    fillOpacity: 0.5
+    fillColor,
+    weight: 0.7,
+    opacity: 0.6,
+    color: 'rgba(255,255,255,0.12)',
+    fillOpacity: 0.52
   };
 }
 
-// Check if a regulation passes current global filters (Sector & Year)
+// Check if a regulation passes current global filters (Sector, Year, Global Status, Risk Tag)
 function passesGlobalFilters(reg) {
-  // Sector filter
   if (currentSectorFilter !== 'all') {
     if ((reg.area || 'General') !== currentSectorFilter) return false;
   }
-  
-  // Year filter
+
+  if (currentGlobalStatusFilter !== 'all') {
+    if (getStatusClass(reg.status) !== currentGlobalStatusFilter) return false;
+  }
+
+  if (currentRiskFilter !== 'all') {
+    const tags = reg.riskTags || [];
+    if (!tags.includes(currentRiskFilter)) return false;
+  }
+
   if (currentYearFilter !== 'all') {
     if (!reg.date || reg.date === 'Unknown Date') return false;
     const year = new Date(reg.date).getFullYear();
     if (isNaN(year)) return false;
-    
     if (currentYearFilter === 'pre-2022') {
       if (year > 2021) return false;
-    } else {
-      if (year !== parseInt(currentYearFilter, 10)) return false;
+    } else if (year !== parseInt(currentYearFilter, 10)) {
+      return false;
     }
   }
 
   return true;
 }
 
+// Update Header Live HUD & Legend Counts
+function updateHeaderHUD() {
+  const activeRegs = regulationsData.filter(passesGlobalFilters);
+  const countriesSet = new Set(activeRegs.map(r => r.country).filter(c => c && c !== 'Global'));
+  const enactedCount = activeRegs.filter(r => {
+    const sc = getStatusClass(r.status);
+    return sc === 'in-effect' || sc === 'passed';
+  }).length;
+  const defenseCount = activeRegs.filter(r => r.area === 'Government and Military').length;
+
+  const hudPol = document.getElementById('hud-stat-policies');
+  const hudCnt = document.getElementById('hud-stat-countries');
+  const hudEnact = document.getElementById('hud-stat-enacted');
+  const hudDef = document.getElementById('hud-stat-defense');
+
+  if (hudPol) hudPol.textContent = activeRegs.length;
+  if (hudCnt) hudCnt.textContent = countriesSet.size || Object.values(countrySummary).filter(c => !c.isAlias && c.country !== 'Global').length;
+  if (hudEnact) hudEnact.textContent = enactedCount;
+  if (hudDef) hudDef.textContent = defenseCount;
+
+  // Legend counts
+  let inEff = 0, pass = 0, prop = 0, pol = 0;
+  regulationsData.forEach(r => {
+    const sc = getStatusClass(r.status);
+    if (sc === 'in-effect') inEff++;
+    else if (sc === 'passed') pass++;
+    else if (sc === 'proposed') prop++;
+    else if (sc === 'policy') pol++;
+  });
+  const elInEff = document.getElementById('leg-count-ineffect');
+  const elPass = document.getElementById('leg-count-passed');
+  const elProp = document.getElementById('leg-count-proposed');
+  const elPol = document.getElementById('leg-count-policy');
+  if (elInEff) elInEff.textContent = `(${inEff})`;
+  if (elPass) elPass.textContent = `(${pass})`;
+  if (elProp) elProp.textContent = `(${prop})`;
+  if (elPol) elPol.textContent = `(${pol})`;
+}
+
 // Render pulsing markers for specific coordinates based on active filters
 function renderMarkers() {
   markersLayer.clearLayers();
-  
+
   regulationsData.forEach(reg => {
     if (reg.lat && reg.lon) {
       if (!passesGlobalFilters(reg)) return;
@@ -277,305 +365,404 @@ function renderMarkers() {
       const statusClass = getStatusClass(reg.status);
       const icon = L.divIcon({
         className: `pulse-marker ${statusClass}`,
-        iconSize: [16, 16],
-        iconAnchor: [8, 8],
-        tooltipAnchor: [12, 0]
+        iconSize: [14, 14],
+        iconAnchor: [7, 7],
+        tooltipAnchor: [10, 0]
       });
-      
-      const marker = L.marker([reg.lat, reg.lon], { icon }).bindTooltip(`${reg.country || 'Global'}: ${reg.title}`);
+
+      const subLabel = reg.subJurisdiction && reg.subJurisdiction !== 'Federal / US' ? ` (${reg.subJurisdiction})` : '';
+      const marker = L.marker([reg.lat, reg.lon], { icon }).bindTooltip(
+        `<div style="font-weight:700; color:#38bdf8;">${escapeHtml(reg.country || 'Global')}${escapeHtml(subLabel)}</div>
+         <div style="font-weight:600; color:#fff; max-width:260px; white-space:normal;">${escapeHtml(reg.title)}</div>
+         <div style="font-size:0.7rem; color:#94a3b8; margin-top:2px;">${escapeHtml(reg.status)} &bull; ${escapeHtml(reg.legalForce || reg.area)}</div>`,
+        { className: 'country-hover-tooltip' }
+      );
       marker.on('click', () => {
-        showPanelForRegion(reg.country || 'Unknown', reg, true);
+        showPanelForRegion(reg.country || 'Global', reg, true);
       });
       markersLayer.addLayer(marker);
     }
   });
+
+  if (geojsonLayer) {
+    geojsonLayer.setStyle(getFeatureStyle);
+  }
+  updateHeaderHUD();
 }
 
 // Interaction Listeners for Polygons
 function onEachFeature(feature, layer) {
   const countryName = feature.properties.name;
-  if (countryName) {
-    countryLayersMap[countryName.toLowerCase()] = layer;
-  }
-  if (feature.id) {
-    countryLayersMap[String(feature.id).toLowerCase()] = layer;
+  const canonical = resolveCanonicalCountry(countryName);
+  if (countryName) countryLayersMap[countryName.toLowerCase()] = layer;
+  if (canonical) countryLayersMap[canonical.toLowerCase()] = layer;
+  if (feature.id) countryLayersMap[String(feature.id).toLowerCase()] = layer;
+
+  const summary = countrySummary[canonical] || countrySummary[countryName];
+  if (summary) {
+    const euNote = summary.isEUMember ? `<div style="font-size:0.68rem; color:#60a5fa; margin-top:2px;">🇪🇺 + EU Supranational Laws Apply</div>` : '';
+    layer.bindTooltip(
+      `<div style="font-weight:800; font-size:0.86rem; color:#fff;">${escapeHtml(canonical)}</div>
+       <div style="font-size:0.72rem; color:#38bdf8; margin-bottom:4px;">${escapeHtml(summary.overallStance)} &bull; Maturity: ${summary.maturityScore}/100</div>
+       <div style="font-size:0.72rem; color:#cbd5e1;">Tracked: <strong>${summary.count}</strong> (Enacted: ${summary.inEffect + summary.passed}, Proposed: ${summary.proposed})</div>
+       ${euNote}`,
+      { sticky: true, className: 'country-hover-tooltip' }
+    );
   }
 
   layer.on({
-    mouseover: highlightFeature,
-    mouseout: resetHighlight,
+    mouseover: (e) => {
+      e.target.setStyle({
+        weight: 2,
+        color: '#38bdf8',
+        opacity: 1,
+        fillOpacity: 0.78
+      });
+    },
+    mouseout: (e) => {
+      geojsonLayer.resetStyle(e.target);
+    },
     click: () => {
-      showPanelForRegion(countryName, null, true);
+      showPanelForRegion(canonical, null, true);
     }
   });
-}
-
-function highlightFeature(e) {
-  const layer = e.target;
-  layer.setStyle({
-    weight: 2,
-    color: '#ffffff',
-    opacity: 1,
-    fillOpacity: 0.8
-  });
-}
-
-function resetHighlight(e) {
-  geojsonLayer.resetStyle(e.target);
 }
 
 // Camera Fly-To & Country Centering
 function focusOnRegion(regionName, specificReg = null) {
   if (specificReg && specificReg.lat && specificReg.lon) {
-    map.flyTo([specificReg.lat, specificReg.lon], 6, { duration: 1.2, easeLinearity: 0.25 });
+    map.flyTo([specificReg.lat, specificReg.lon], 6, { duration: 1.1, easeLinearity: 0.25 });
     return;
   }
-  
-  const norm = (regionName || '').toLowerCase();
-  const layer = countryLayersMap[norm];
+
+  const canonical = resolveCanonicalCountry(regionName);
+  if (canonical === 'European Union') {
+    map.flyTo([50.8503, 10.3517], 4, { duration: 1.1 });
+    return;
+  }
+  if (canonical === 'Global') {
+    map.flyTo([25, 10], 2.5, { duration: 1.1 });
+    return;
+  }
+  if (canonical === 'African Union') {
+    map.flyTo([2.0, 20.0], 3.5, { duration: 1.1 });
+    return;
+  }
+  if (canonical === 'United States') {
+    map.flyTo([38.5, -96.5], 4, { duration: 1.1 });
+    return;
+  }
+
+  const norm = canonical.toLowerCase();
+  const layer = countryLayersMap[norm] || countryLayersMap[(regionName || '').toLowerCase()];
   if (layer && layer.getBounds) {
     try {
       const bounds = layer.getBounds();
       if (bounds.isValid()) {
-        map.flyToBounds(bounds, { padding: [60, 60], maxZoom: 6, duration: 1.2 });
-        highlightFeature({ target: layer });
+        map.flyToBounds(bounds, { padding: [70, 70], maxZoom: 5.5, duration: 1.1 });
       }
-    } catch (e) {
-      console.warn('Could not calculate bounds for region:', regionName);
+    } catch {
+      // ignore bounds error
     }
   }
 }
 
-// Show Panel for Region or Specific Regulation
-function showPanelForRegion(regionName, specificReg = null, shouldFly = false) {
-  selectedRegion = regionName;
+// Show Panel for Jurisdiction or Specific Regulation
+function showPanelForRegion(rawRegionName, specificReg = null, shouldFly = false, presetSubJur = 'all') {
+  const canonicalRegion = resolveCanonicalCountry(rawRegionName);
+  selectedRegion = canonicalRegion;
   currentSpecificReg = specificReg;
-  
+  currentSubJurisdiction = presetSubJur || 'all';
+  currentPanelSearch = '';
+  if (panelSearchInputEl) panelSearchInputEl.value = '';
+
+  // Highlight active multilateral dock pill if applicable
+  dockPills.forEach(p => p.classList.toggle('active', p.dataset.hub === canonicalRegion));
+
+  const summary = countrySummary[canonicalRegion];
+
   // Populate Header
-  panelTitleEl.textContent = specificReg ? specificReg.title : regionName;
-  
-  const summary = countrySummary[regionName];
+  panelTitleEl.textContent = specificReg ? specificReg.title : canonicalRegion;
+  if (panelRegionTagEl) {
+    panelRegionTagEl.textContent = summary ? summary.region : (specificReg ? specificReg.region : 'International');
+  }
+  if (panelMaturityBadgeEl) {
+    if (summary && summary.maturityScore) {
+      panelMaturityBadgeEl.textContent = `Maturity Index: ${summary.maturityScore}/100`;
+      panelMaturityBadgeEl.style.display = 'inline-block';
+    } else {
+      panelMaturityBadgeEl.style.display = 'none';
+    }
+  }
+
   if (summary && !specificReg) {
     overallStatusEl.textContent = summary.overallStance;
     overallStatusEl.style.backgroundColor = getStatusColor(summary.overallStance);
     overallStatusEl.style.color = '#fff';
-    overallStatusEl.style.display = 'inline-block';
+    if (panelTopSectorEl) {
+      panelTopSectorEl.textContent = `Primary Focus: ${summary.topSector || 'General'}`;
+      panelTopSectorEl.style.display = 'inline-block';
+    }
   } else if (specificReg) {
     overallStatusEl.textContent = specificReg.status;
     overallStatusEl.style.backgroundColor = getStatusColor(specificReg.status);
     overallStatusEl.style.color = '#fff';
-    overallStatusEl.style.display = 'inline-block';
+    if (panelTopSectorEl) {
+      panelTopSectorEl.textContent = specificReg.legalForce || specificReg.area || 'Policy';
+      panelTopSectorEl.style.display = 'inline-block';
+    }
   } else {
-    overallStatusEl.textContent = 'Unregulated / Unknown';
+    overallStatusEl.textContent = 'Unregulated / No Tracked Bills';
     overallStatusEl.style.backgroundColor = colors.Unregulated;
     overallStatusEl.style.color = '#fff';
-    overallStatusEl.style.display = 'inline-block';
+    if (panelTopSectorEl) panelTopSectorEl.style.display = 'none';
   }
 
-  // Show Panel
+  // Show/Hide EU Member State Supranational Toggle Banner
+  if (euMemberBannerEl) {
+    if (summary && summary.isEUMember && canonicalRegion !== 'European Union') {
+      euMemberBannerEl.classList.remove('hidden');
+    } else {
+      euMemberBannerEl.classList.add('hidden');
+    }
+  }
+
+  // Populate Sub-Jurisdiction Dropdown (e.g. US States, Canadian Provinces, Multilateral Bodies)
+  if (subjurisdictionWrapEl && subjurisdictionSelectEl) {
+    const subJurCounts = summary && summary.subJurisdictions ? summary.subJurisdictions : {};
+    const subKeys = Object.keys(subJurCounts).sort((a, b) => subJurCounts[b] - subJurCounts[a]);
+    if (subKeys.length > 1 && !specificReg) {
+      subjurisdictionWrapEl.classList.remove('hidden');
+      subjurisdictionSelectEl.innerHTML = `<option value="all">All ${escapeHtml(canonicalRegion)} Jurisdictions (${summary.count})</option>` +
+        subKeys.map(k => `<option value="${escapeHtml(k)}" ${k === currentSubJurisdiction ? 'selected' : ''}>${escapeHtml(k)} (${subJurCounts[k]})</option>`).join('');
+    } else {
+      subjurisdictionWrapEl.classList.add('hidden');
+    }
+  }
+
   infoPanel.classList.remove('hidden');
-  
-  // Render list
   renderRegulationsList();
 
-  // Camera Fly-To
   if (shouldFly) {
-    focusOnRegion(regionName, specificReg);
+    focusOnRegion(canonicalRegion, specificReg);
   }
-
-  // Sync URL query params
   updateUrlParams();
 }
 
 // Get filtered regulations for current active region
 function getFilteredRegulations() {
   if (!selectedRegion) return [];
-  
-  let list = [];
-  
-  if (currentSpecificReg) {
-    list = [currentSpecificReg];
-  } else {
-    const normRegion = selectedRegion.toLowerCase();
-    const aliases = [normRegion];
-    if (normRegion === 'united kingdom' || normRegion === 'uk') aliases.push('united kingdom', 'uk', 'great britain');
-    if (normRegion === 'united states' || normRegion === 'usa' || normRegion === 'us') aliases.push('united states', 'usa', 'us', 'california', 'new york', 'texas', 'virginia', 'colorado', 'washington');
-    if (normRegion === 'united arab emirates' || normRegion === 'uae') aliases.push('united arab emirates', 'uae');
-    if (normRegion === 'south korea' || normRegion === 'korea') aliases.push('south korea', 'korea');
-    if (normRegion === 'european union' || normRegion === 'eu') aliases.push('european union', 'eu');
-    if (normRegion === 'turkey' || normRegion === 'türkiye') aliases.push('turkey', 'türkiye');
-    
-    list = regulationsData.filter(r => {
-      const c = (r.country || '').toLowerCase();
-      const t = (r.title || '').toLowerCase();
-      return aliases.some(a => c === a || c.includes(a) || t.startsWith(a + ' ') || t.includes(' - ' + a));
-    });
-  }
-  
-  // Apply Global filters (Sector & Year)
-  list = list.filter(passesGlobalFilters);
 
-  // Apply Status tab filter
+  const canonical = resolveCanonicalCountry(selectedRegion);
+  const summary = countrySummary[canonical];
+
+  // Base set of regulations for this jurisdiction
+  let baseList = regulationsData.filter(r => r.country === canonical);
+
+  // If EU Member State and includeEuLaws is checked, include European Union supranational laws!
+  if (summary && summary.isEUMember && canonical !== 'European Union' && includeEuLaws) {
+    const euLaws = regulationsData.filter(r => r.country === 'European Union');
+    baseList = [...baseList, ...euLaws];
+  }
+
+  // Sub-Jurisdiction filter
+  if (currentSubJurisdiction !== 'all') {
+    baseList = baseList.filter(r => r.subJurisdiction === currentSubJurisdiction);
+  }
+
+  // Apply Global filters (Sector, Year, Global Status, Risk Tag)
+  let list = baseList.filter(passesGlobalFilters);
+
+  // Update 4-Box Mini-KPIs in Panel Header based on baseList/list
+  const totalInScope = list.length;
+  const enactedInScope = list.filter(r => {
+    const sc = getStatusClass(r.status);
+    return sc === 'in-effect' || sc === 'passed';
+  }).length;
+  const proposedInScope = list.filter(r => getStatusClass(r.status) === 'proposed').length;
+  const rateInScope = totalInScope > 0 ? Math.round((enactedInScope / totalInScope) * 100) : 0;
+
+  if (statTotalEl) statTotalEl.textContent = totalInScope;
+  if (statEnactedPanelEl) statEnactedPanelEl.textContent = enactedInScope;
+  if (statProposedPanelEl) statProposedPanelEl.textContent = proposedInScope;
+  if (statRatePanelEl) statRatePanelEl.textContent = `${rateInScope}%`;
+
+  // Apply Panel Status Tab Filter
   if (currentFilter !== 'all') {
     list = list.filter(r => getStatusClass(r.status) === currentFilter);
   }
-  
+
+  // Apply In-Panel Search Query
+  if (currentPanelSearch.trim().length > 0) {
+    const q = currentPanelSearch.trim().toLowerCase();
+    list = list.filter(r =>
+      (r.title || '').toLowerCase().includes(q) ||
+      (r.description || '').toLowerCase().includes(q) ||
+      (r.subJurisdiction || '').toLowerCase().includes(q) ||
+      (r.area || '').toLowerCase().includes(q) ||
+      (r.legalForce || '').toLowerCase().includes(q)
+    );
+  }
+
+  // Sort: highlighted specificReg first, then In Effect -> Passed -> Proposed -> Policy, then newest date
+  const statusRank = { 'in-effect': 1, 'passed': 2, 'banned': 3, 'proposed': 4, 'policy': 5 };
+  list.sort((a, b) => {
+    if (currentSpecificReg) {
+      if (a.id === currentSpecificReg.id) return -1;
+      if (b.id === currentSpecificReg.id) return 1;
+    }
+    const rA = statusRank[getStatusClass(a.status)] || 9;
+    const rB = statusRank[getStatusClass(b.status)] || 9;
+    if (rA !== rB) return rA - rB;
+    return String(b.date || '').localeCompare(String(a.date || ''));
+  });
+
   return list;
 }
 
 function renderRegulationsList() {
   if (!selectedRegion) return;
-  
   const filtered = getFilteredRegulations();
-  
-  // Update stats in header
-  statTotalEl.textContent = filtered.length;
-  
+
   if (filtered.length === 0) {
     regulationsListEl.innerHTML = `
       <div class="empty-state">
         <i class="fas fa-file-signature"></i>
-        <p>No matching regulations found for this region with the active filters.</p>
+        <p>No matching regulations found in ${escapeHtml(selectedRegion)} with the current filters.</p>
       </div>`;
     return;
   }
-  
-  // If a specific marker was clicked, bring it to the top
-  if (currentSpecificReg) {
-    filtered.sort((a, b) => a.id === currentSpecificReg.id ? -1 : b.id === currentSpecificReg.id ? 1 : 0);
-  }
-  
-  // Build HTML
-  regulationsListEl.innerHTML = filtered.map(reg => {
-    return formatRegulationCard(reg, currentSpecificReg && reg.id === currentSpecificReg.id);
-  }).join('');
+
+  regulationsListEl.innerHTML = filtered
+    .map(reg => formatRegulationCard(reg, currentSpecificReg && reg.id === currentSpecificReg.id))
+    .join('');
 }
 
-// Generate formatted Citation string
 function generateCitation(reg) {
-  const jurisdiction = reg.country || 'International';
+  const jurisdiction = reg.subJurisdiction && reg.subJurisdiction !== 'Federal / US'
+    ? `${reg.subJurisdiction}, ${reg.country}`
+    : (reg.country || 'International');
   const year = reg.date && reg.date !== 'Unknown Date' ? new Date(reg.date).getFullYear() : '2026';
   const directUrl = reg.sourceUrl || `https://aviperera.com/ai-policy-tracker/?id=${reg.id}`;
-  return `${jurisdiction}. (${year}). ${reg.title}. In Global AI Policy Tracker. Avi Perera. Retrieved from ${directUrl}`;
+  return `${jurisdiction}. (${year}). ${reg.title} [${reg.legalForce || reg.status}]. In Avi Perera (Ed.), Global AI Policy Tracker. Retrieved from ${directUrl}`;
 }
 
-// Format Single Regulation Card HTML
 function formatRegulationCard(reg, isHighlighted = false) {
   const statusClass = getStatusClass(reg.status);
-  const dateStr = reg.date && reg.date !== 'Unknown Date' ? new Date(reg.date).toLocaleDateString() : '';
-  const cleanDesc = reg.description || `Official regulatory policy, legal framework, and governance requirements for ${reg.title} in ${reg.country}.`;
-  
-  // Truncate display URL
+  const dateStr = reg.date && reg.date !== 'Unknown Date' ? reg.date : '';
+  const cleanDesc = reg.description || '';
+
   let displaySource = reg.sourceName || 'Official Source';
-  if (displaySource.length > 38) {
-    displaySource = displaySource.substring(0, 35) + '...';
-  }
+  if (displaySource.length > 36) displaySource = displaySource.substring(0, 33) + '...';
 
-  const sourceHtml = `
-    <div class="reg-source-box">
-      <span class="source-label"><i class="fas fa-link"></i> Source:</span>
-      <a href="${escapeHtml(reg.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="source-link" title="${escapeHtml(reg.sourceUrl)}">
-        <span>${escapeHtml(displaySource)}</span> <i class="fas fa-external-link-alt"></i>
-      </a>
-    </div>
-  `;
+  const subJurBadge = reg.subJurisdiction
+    ? `<span class="reg-subjur-badge"><i class="fas fa-map-pin"></i> ${escapeHtml(reg.subJurisdiction)}</span>`
+    : (reg.country === 'European Union' ? `<span class="reg-subjur-badge">🇪🇺 EU Supranational</span>` : '');
 
-  const isLong = cleanDesc.length > 180;
-  const areaBadge = reg.area && reg.area !== 'General' ? `<span class="reg-area">${escapeHtml(reg.area)}</span>` : '';
+  const forceBadge = reg.legalForce
+    ? `<span class="reg-force-badge">${escapeHtml(reg.legalForce)}</span>`
+    : '';
+
+  const areaBadge = reg.area && reg.area !== 'General'
+    ? `<span class="reg-area">${escapeHtml(reg.area)}</span>`
+    : '';
+
+  const riskTagsHtml = (reg.riskTags || [])
+    .map(t => `<span class="reg-risk-tag">#${escapeHtml(t)}</span>`)
+    .join('');
+
+  const isLong = cleanDesc.length > 190;
 
   return `
-    <div class="reg-card" data-reg-id="${escapeHtml(reg.id)}" ${isHighlighted ? 'style="border-color: #3b82f6;"' : ''}>
+    <div class="reg-card" data-reg-id="${escapeHtml(reg.id)}" ${isHighlighted ? 'style="border-color: #38bdf8; box-shadow: 0 0 18px rgba(56,189,248,0.22);"' : ''}>
       <div class="reg-header">
-        <div>
+        <div class="reg-badges-wrap">
           <span class="reg-status ${statusClass}">${escapeHtml(reg.status)}</span>
+          ${subJurBadge}
+          ${forceBadge}
           ${areaBadge}
         </div>
-        <span class="reg-date">${dateStr}</span>
+        <span class="reg-date">${escapeHtml(dateStr)}</span>
       </div>
       <h3 class="reg-title">${escapeHtml(reg.title)}</h3>
       <div class="reg-desc">
         <div class="reg-desc-content ${isLong ? 'is-collapsed' : ''}">${escapeHtml(cleanDesc)}</div>
         ${isLong ? `<button class="expand-desc-btn" type="button">Read full summary <i class="fas fa-chevron-down"></i></button>` : ''}
       </div>
-      ${sourceHtml}
-      
+      ${riskTagsHtml ? `<div class="reg-risk-tags">${riskTagsHtml}</div>` : ''}
+      <div class="reg-source-box">
+        <span class="source-label"><i class="fas fa-university"></i> Primary Source:</span>
+        <a href="${escapeHtml(reg.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="source-link" title="${escapeHtml(reg.sourceUrl)}">
+          <span>${escapeHtml(displaySource)}</span> <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
       <div class="card-actions-bar">
-        <button class="card-action-btn copy-citation-btn" data-id="${escapeHtml(reg.id)}" title="Copy academic & legal citation to clipboard">
-          <i class="fas fa-quote-right"></i> Copy Citation
+        <button class="card-action-btn copy-citation-btn" data-id="${escapeHtml(reg.id)}" title="Copy academic & legal citation">
+          <i class="fas fa-quote-right"></i> Cite (APA/Legal)
         </button>
-        <button class="card-action-btn share-card-btn" data-id="${escapeHtml(reg.id)}" title="Share link to this specific law">
-          <i class="fas fa-share-alt"></i> Share
+        <button class="card-action-btn share-card-btn" data-id="${escapeHtml(reg.id)}" title="Share direct link to this instrument">
+          <i class="fas fa-share-alt"></i> Share Link
         </button>
       </div>
     </div>
   `;
 }
 
-// Delegation for Card Buttons (Expand, Citation, Share)
+// Delegation for Card Buttons
 if (regulationsListEl) {
   regulationsListEl.addEventListener('click', async (e) => {
-    // 1. Expand / Collapse
     const expandBtn = e.target.closest('.expand-desc-btn');
     if (expandBtn) {
       e.stopPropagation();
       const content = expandBtn.previousElementSibling;
       if (content && content.classList.contains('reg-desc-content')) {
         const isCollapsed = content.classList.toggle('is-collapsed');
-        expandBtn.innerHTML = isCollapsed ? 'Read full summary <i class="fas fa-chevron-down"></i>' : 'Show less <i class="fas fa-chevron-up"></i>';
+        expandBtn.innerHTML = isCollapsed
+          ? 'Read full summary <i class="fas fa-chevron-down"></i>'
+          : 'Show less <i class="fas fa-chevron-up"></i>';
       }
       return;
     }
 
-    // 2. Copy Citation
     const citeBtn = e.target.closest('.copy-citation-btn');
     if (citeBtn) {
       e.stopPropagation();
-      const regId = citeBtn.dataset.id;
-      const reg = regulationsData.find(r => r.id === regId);
+      const reg = regulationsData.find(r => r.id === citeBtn.dataset.id);
       if (reg) {
-        const citation = generateCitation(reg);
-        const success = await copyToClipboard(citation);
-        if (success) {
+        const ok = await copyToClipboard(generateCitation(reg));
+        if (ok) {
           citeBtn.classList.add('copied');
-          citeBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-          showToast('Citation copied to clipboard!', 'fa-quote-left');
+          citeBtn.innerHTML = '<i class="fas fa-check"></i> Cited!';
+          showToast('Academic citation copied to clipboard!', 'fa-quote-left');
           setTimeout(() => {
             citeBtn.classList.remove('copied');
-            citeBtn.innerHTML = '<i class="fas fa-quote-right"></i> Copy Citation';
+            citeBtn.innerHTML = '<i class="fas fa-quote-right"></i> Cite (APA/Legal)';
           }, 2000);
-        } else {
-          showToast('Failed to copy citation.', 'fa-exclamation-triangle');
         }
       }
       return;
     }
 
-    // 3. Share Specific Card Link
     const shareBtn = e.target.closest('.share-card-btn');
     if (shareBtn) {
       e.stopPropagation();
-      const regId = shareBtn.dataset.id;
-      const shareUrl = getShareableUrl({ id: regId });
-      const success = await copyToClipboard(shareUrl);
-      if (success) {
+      const shareUrl = getShareableUrl({ id: shareBtn.dataset.id });
+      const ok = await copyToClipboard(shareUrl);
+      if (ok) {
         shareBtn.classList.add('copied');
-        shareBtn.innerHTML = '<i class="fas fa-check"></i> Copied Link!';
+        shareBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
         showToast('Direct legislation link copied!', 'fa-share-alt');
         setTimeout(() => {
           shareBtn.classList.remove('copied');
-          shareBtn.innerHTML = '<i class="fas fa-share-alt"></i> Share';
+          shareBtn.innerHTML = '<i class="fas fa-share-alt"></i> Share Link';
         }, 2000);
-      } else {
-        showToast('Failed to copy link.', 'fa-exclamation-triangle');
       }
-      return;
     }
   });
 }
 
-// Deep Search Logic
+// Deep Search Logic (Countries, US States, & Specific Laws)
 let searchDebounceTimeout = null;
-
 function performDeepSearch(query) {
   if (!query || query.trim().length < 2) {
     searchDropdown.classList.add('hidden');
@@ -586,65 +773,88 @@ function performDeepSearch(query) {
 
   clearSearchBtn.classList.remove('hidden');
   const q = query.trim().toLowerCase();
-  
-  // 1. Match Countries
-  const matchedCountries = Object.keys(countrySummary).filter(c => c.toLowerCase().includes(q));
 
-  // 2. Match Regulations (titles, descriptions, jurisdictions, areas)
+  // 1. Match Canonical Countries
+  const canonicalCountries = Object.values(countrySummary)
+    .filter(c => !c.isAlias && c.country.toLowerCase().includes(q))
+    .sort((a, b) => b.count - a.count);
+
+  // 2. Match US States / Sub-Jurisdictions
+  const usSummary = countrySummary['United States'];
+  const matchedStates = [];
+  if (usSummary && usSummary.subJurisdictions) {
+    for (const [st, cnt] of Object.entries(usSummary.subJurisdictions)) {
+      if (st.toLowerCase().includes(q)) {
+        matchedStates.push({ state: st, count: cnt });
+      }
+    }
+  }
+
+  // 3. Match Specific Regulations
   const matchedRegs = regulationsData.filter(r => {
-    const title = (r.title || '').toLowerCase();
-    const desc = (r.description || '').toLowerCase();
-    const country = (r.country || '').toLowerCase();
-    const area = (r.area || '').toLowerCase();
-    return title.includes(q) || desc.includes(q) || country.includes(q) || area.includes(q);
+    return (r.title || '').toLowerCase().includes(q) ||
+      (r.description || '').toLowerCase().includes(q) ||
+      (r.country || '').toLowerCase().includes(q) ||
+      (r.subJurisdiction || '').toLowerCase().includes(q) ||
+      (r.area || '').toLowerCase().includes(q);
   }).slice(0, 10);
 
-  if (matchedCountries.length === 0 && matchedRegs.length === 0) {
-    searchDropdown.innerHTML = `<div class="search-empty"><i class="fas fa-search" style="margin-bottom: 6px; font-size: 1.2rem; display: block; opacity: 0.5;"></i> No matching policies or jurisdictions found for "<strong>${escapeHtml(query)}</strong>"</div>`;
+  if (canonicalCountries.length === 0 && matchedStates.length === 0 && matchedRegs.length === 0) {
+    searchDropdown.innerHTML = `<div class="search-empty"><i class="fas fa-search"></i> No matching policies or jurisdictions for "<strong>${escapeHtml(query)}</strong>"</div>`;
     searchDropdown.classList.remove('hidden');
     return;
   }
 
   let html = '';
 
-  if (matchedCountries.length > 0) {
-    html += `<div class="search-group-title"><i class="fas fa-flag"></i> Jurisdictions (${matchedCountries.length})</div>`;
-    matchedCountries.slice(0, 4).forEach(c => {
-      const summary = countrySummary[c];
-      const stance = summary ? summary.overallStance : 'Unregulated';
-      const sClass = getStatusClass(stance);
+  if (canonicalCountries.length > 0) {
+    html += `<div class="search-group-title"><i class="fas fa-flag"></i> Sovereign Jurisdictions (${canonicalCountries.length})</div>`;
+    canonicalCountries.slice(0, 5).forEach(c => {
+      const sClass = getStatusClass(c.overallStance);
       html += `
-        <div class="search-item search-country-item" data-country="${escapeHtml(c)}">
+        <div class="search-item search-country-item" data-country="${escapeHtml(c.country)}">
           <div class="search-item-header">
-            <span class="search-item-title">${highlightQuery(c, q)}</span>
-            <span class="search-badge ${sClass}">${stance}</span>
+            <span class="search-item-title">${highlightQuery(c.country, q)}</span>
+            <span class="search-badge reg-status ${sClass}">${escapeHtml(c.overallStance)}</span>
           </div>
           <div class="search-item-meta">
-            <span><i class="fas fa-landmark"></i> ${summary ? summary.count : 0} Policies Tracked</span>
+            <span><i class="fas fa-landmark"></i> ${c.count} Policies</span>
+            <span>&bull; Maturity: ${c.maturityScore}/100</span>
+            <span>&bull; ${escapeHtml(c.region)}</span>
           </div>
-        </div>
-      `;
+        </div>`;
+    });
+  }
+
+  if (matchedStates.length > 0) {
+    html += `<div class="search-group-title"><i class="fas fa-map-marker-alt"></i> US States &amp; Sub-Jurisdictions (${matchedStates.length})</div>`;
+    matchedStates.slice(0, 4).forEach(st => {
+      html += `
+        <div class="search-item search-state-item" data-country="United States" data-subjur="${escapeHtml(st.state)}">
+          <div class="search-item-header">
+            <span class="search-item-title">🇺🇸 ${highlightQuery(st.state, q)} (United States)</span>
+            <span class="search-badge reg-subjur-badge">${st.count} Laws/Bills</span>
+          </div>
+        </div>`;
     });
   }
 
   if (matchedRegs.length > 0) {
-    html += `<div class="search-group-title"><i class="fas fa-gavel"></i> Specific Legislation & Policies (${matchedRegs.length})</div>`;
+    html += `<div class="search-group-title"><i class="fas fa-gavel"></i> Legislation, Treaties &amp; Policies (${matchedRegs.length})</div>`;
     matchedRegs.forEach(r => {
       const sClass = getStatusClass(r.status);
-      const year = r.date && r.date !== 'Unknown Date' ? new Date(r.date).getFullYear() : '';
+      const loc = r.subJurisdiction ? `${r.country} (${r.subJurisdiction})` : r.country;
       html += `
         <div class="search-item search-reg-item" data-id="${escapeHtml(r.id)}" data-country="${escapeHtml(r.country || 'Global')}">
           <div class="search-item-header">
             <span class="search-item-title">${highlightQuery(r.title, q)}</span>
-            <span class="search-badge ${sClass}">${r.status}</span>
+            <span class="search-badge reg-status ${sClass}">${escapeHtml(r.status)}</span>
           </div>
           <div class="search-item-meta">
-            <span><i class="fas fa-globe"></i> ${r.country || 'Global'}</span>
-            ${year ? `<span>&bull; ${year}</span>` : ''}
-            <span>&bull; ${r.area || 'General'}</span>
+            <span><i class="fas fa-globe"></i> ${escapeHtml(loc)}</span>
+            <span>&bull; ${escapeHtml(r.legalForce || r.area)}</span>
           </div>
-        </div>
-      `;
+        </div>`;
     });
   }
 
@@ -652,16 +862,11 @@ function performDeepSearch(query) {
   searchDropdown.classList.remove('hidden');
 }
 
-// Search Input Listener
 searchInput.addEventListener('input', (e) => {
   clearTimeout(searchDebounceTimeout);
-  const query = e.target.value;
-  searchDebounceTimeout = setTimeout(() => {
-    performDeepSearch(query);
-  }, 180);
+  searchDebounceTimeout = setTimeout(() => performDeepSearch(e.target.value), 150);
 });
 
-// Clear Search Button
 clearSearchBtn.addEventListener('click', () => {
   searchInput.value = '';
   searchDropdown.classList.add('hidden');
@@ -669,156 +874,223 @@ clearSearchBtn.addEventListener('click', () => {
   searchInput.focus();
 });
 
-// Search Dropdown Click Handlers
 searchDropdown.addEventListener('click', (e) => {
   const countryItem = e.target.closest('.search-country-item');
   if (countryItem) {
-    const country = countryItem.dataset.country;
-    showPanelForRegion(country, null, true);
+    showPanelForRegion(countryItem.dataset.country, null, true);
     searchDropdown.classList.add('hidden');
     return;
   }
-
+  const stateItem = e.target.closest('.search-state-item');
+  if (stateItem) {
+    showPanelForRegion('United States', null, true, stateItem.dataset.subjur);
+    searchDropdown.classList.add('hidden');
+    return;
+  }
   const regItem = e.target.closest('.search-reg-item');
   if (regItem) {
-    const id = regItem.dataset.id;
-    const country = regItem.dataset.country;
-    const reg = regulationsData.find(r => r.id === id);
-    if (reg) {
-      showPanelForRegion(country, reg, true);
-    }
+    const reg = regulationsData.find(r => r.id === regItem.dataset.id);
+    if (reg) showPanelForRegion(reg.country, reg, true);
     searchDropdown.classList.add('hidden');
-    return;
   }
 });
 
-// Close dropdown on outside click
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('.search-box')) {
-    searchDropdown.classList.add('hidden');
-  }
+  if (!e.target.closest('.search-box')) searchDropdown.classList.add('hidden');
 });
 
-// Sector Filter Selector
+// Controls Listeners
 if (sectorFilterSelect) {
   sectorFilterSelect.addEventListener('change', (e) => {
     currentSectorFilter = e.target.value;
+    currentRiskFilter = 'all';
     renderMarkers();
     if (selectedRegion) renderRegulationsList();
     updateUrlParams();
-    showToast(currentSectorFilter === 'all' ? 'Showing all sectors' : `Filtered to ${currentSectorFilter}`, 'fa-filter');
+    showToast(currentSectorFilter === 'all' ? 'Showing all sectors' : `Sector: ${currentSectorFilter}`, 'fa-layer-group');
   });
 }
 
-// Timeline Scrubber Buttons
-timelineBtns.forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    timelineBtns.forEach(b => b.classList.remove('active'));
+legendBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    legendBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    currentYearFilter = btn.dataset.year;
-    
-    if (timelineActiveBadge) {
-      timelineActiveBadge.textContent = btn.textContent;
-    }
-    
+    currentGlobalStatusFilter = btn.dataset.statusFilter;
     renderMarkers();
     if (selectedRegion) renderRegulationsList();
-    updateUrlParams();
-    showToast(`Timeline: ${btn.textContent}`, 'fa-calendar-alt');
+    showToast(
+      currentGlobalStatusFilter === 'all'
+        ? 'Showing all regulatory statuses'
+        : `Filtered map to: ${btn.textContent.trim()}`,
+      'fa-filter'
+    );
   });
 });
 
-// Tab Filter Logic (Status)
+mapModeBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    mapModeBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMapMode = btn.dataset.mapMode;
+    if (geojsonLayer) geojsonLayer.setStyle(getFeatureStyle);
+    showToast(
+      currentMapMode === 'density'
+        ? 'Heatmap Mode: Countries colored by legislative volume'
+        : 'Stance Mode: Countries colored by highest enacted status',
+      'fa-map'
+    );
+  });
+});
+
+dockPills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    showPanelForRegion(pill.dataset.hub, null, true);
+  });
+});
+
+timelineBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    timelineBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentYearFilter = btn.dataset.year;
+    if (timelineActiveBadge) timelineActiveBadge.textContent = btn.textContent;
+    renderMarkers();
+    if (selectedRegion) renderRegulationsList();
+    updateUrlParams();
+    showToast(`Timeline filter: ${btn.textContent}`, 'fa-calendar-alt');
+  });
+});
+
 tabBtns.forEach(btn => {
   btn.addEventListener('click', (e) => {
     tabBtns.forEach(b => b.classList.remove('active'));
-    e.target.classList.add('active');
-    currentFilter = e.target.dataset.filter;
+    e.currentTarget.classList.add('active');
+    currentFilter = e.currentTarget.dataset.filter;
     renderRegulationsList();
     updateUrlParams();
   });
 });
 
-// Close Panel Event
+if (includeEuCheckbox) {
+  includeEuCheckbox.addEventListener('change', (e) => {
+    includeEuLaws = e.target.checked;
+    renderRegulationsList();
+  });
+}
+
+if (subjurisdictionSelectEl) {
+  subjurisdictionSelectEl.addEventListener('change', (e) => {
+    currentSubJurisdiction = e.target.value;
+    renderRegulationsList();
+  });
+}
+
+if (panelSearchInputEl) {
+  panelSearchInputEl.addEventListener('input', (e) => {
+    currentPanelSearch = e.target.value;
+    renderRegulationsList();
+  });
+}
+
 closePanelBtn.addEventListener('click', () => {
   infoPanel.classList.add('hidden');
   selectedRegion = null;
   currentSpecificReg = null;
+  dockPills.forEach(p => p.classList.remove('active'));
   updateUrlParams();
 });
 
-// Mobile Bottom Sheet Drag / Touch Toggle
+// Mobile Bottom Sheet Drag
 if (panelDragHandle) {
   let startY = 0;
-  
   panelDragHandle.addEventListener('click', () => {
-    if (infoPanel.style.height === '90vh') {
-      infoPanel.style.height = '40vh';
-    } else {
-      infoPanel.style.height = '90vh';
-    }
+    infoPanel.style.height = infoPanel.style.height === '90vh' ? '45vh' : '90vh';
   });
-
-  panelDragHandle.addEventListener('touchstart', (e) => {
-    startY = e.touches[0].clientY;
-  }, { passive: true });
-
+  panelDragHandle.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
   panelDragHandle.addEventListener('touchmove', (e) => {
     const deltaY = startY - e.touches[0].clientY;
-    if (deltaY > 50) {
-      infoPanel.style.height = '90vh';
-    } else if (deltaY < -50) {
-      infoPanel.style.height = '40vh';
-    }
+    if (deltaY > 50) infoPanel.style.height = '90vh';
+    else if (deltaY < -50) infoPanel.style.height = '45vh';
   }, { passive: true });
 }
 
-// Comprehensive CSV & JSON Export Utilities
+// ── Multi-Format Exporters (Excel .XLS, .CSV, .JSON) ──
+function exportToXLS(data, filename = 'ai-regulations-export.xls') {
+  if (!data || !data.length) {
+    showToast('No data available to export.', 'fa-exclamation-circle');
+    return;
+  }
+  const rowsHtml = data.map(r => `
+    <tr>
+      <td>${escapeHtml(r.country || '')}</td>
+      <td>${escapeHtml(r.subJurisdiction || '')}</td>
+      <td>${escapeHtml(r.region || '')}</td>
+      <td style="font-weight:bold;">${escapeHtml(r.title || '')}</td>
+      <td>${escapeHtml(r.status || '')}</td>
+      <td>${escapeHtml(r.legalForce || '')}</td>
+      <td>${escapeHtml(r.area || '')}</td>
+      <td>${escapeHtml((r.riskTags || []).join(', '))}</td>
+      <td>${escapeHtml(r.date || '')}</td>
+      <td>${escapeHtml(r.description || '')}</td>
+      <td><a href="${escapeHtml(r.sourceUrl || '')}">${escapeHtml(r.sourceName || 'Official Source')}</a></td>
+    </tr>`).join('');
+
+  const workbook = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="UTF-8">
+      <style>
+        table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 10pt; }
+        th { background-color: #0f172a; color: #38bdf8; font-weight: bold; border: 1px solid #334155; padding: 8px; }
+        td { border: 1px solid #cbd5e1; padding: 6px; vertical-align: top; }
+      </style>
+    </head>
+    <body>
+      <table>
+        <thead>
+          <tr>
+            <th>Country / Sovereign</th>
+            <th>State / Sub-Jurisdiction</th>
+            <th>Macro-Region</th>
+            <th>Legislation / Policy Title</th>
+            <th>Status</th>
+            <th>Legal Force</th>
+            <th>Sector</th>
+            <th>Risk Domains</th>
+            <th>Date</th>
+            <th>Summary</th>
+            <th>Official Primary Source</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </body></html>`;
+
+  downloadBlob('\uFEFF' + workbook, filename, 'application/vnd.ms-excel;charset=utf-8;');
+  showToast(`Exported ${data.length} records to Excel (.XLS)!`, 'fa-file-excel');
+}
+
 function exportToCSV(data, filename = 'ai-regulations-export.csv') {
   if (!data || !data.length) {
     showToast('No data available to export.', 'fa-exclamation-circle');
     return;
   }
   const headers = [
-    'ID',
-    'Title',
-    'Jurisdiction / Country',
-    'Status',
-    'Enactment / Update Date',
-    'Focus Sector',
-    'Source Name',
-    'Source URL',
-    'Description Summary',
-    'Latitude',
-    'Longitude'
+    'ID', 'Country', 'Sub-Jurisdiction', 'Macro-Region', 'Title', 'Status',
+    'Legal Force', 'Sector', 'Risk Domains', 'Date', 'Source Name', 'Source URL', 'Summary'
   ];
-
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = data.map(r => [
-    `"${(r.id || '').replace(/"/g, '""')}"`,
-    `"${(r.title || '').replace(/"/g, '""')}"`,
-    `"${(r.country || '').replace(/"/g, '""')}"`,
-    `"${(r.status || '').replace(/"/g, '""')}"`,
-    `"${(r.date || '').replace(/"/g, '""')}"`,
-    `"${(r.area || '').replace(/"/g, '""')}"`,
-    `"${(r.sourceName || '').replace(/"/g, '""')}"`,
-    `"${(r.sourceUrl || '').replace(/"/g, '""')}"`,
-    `"${(r.description || '').replace(/"/g, '""')}"`,
-    r.lat || '',
-    r.lon || ''
-  ].join(','));
+    r.id, r.country, r.subJurisdiction, r.region, r.title, r.status,
+    r.legalForce, r.area, (r.riskTags || []).join(' | '), r.date, r.sourceName, r.sourceUrl, r.description
+  ].map(esc).join(','));
 
-  const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
-  downloadBlob(csvContent, filename, 'text/csv;charset=utf-8;');
+  downloadBlob('\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n'), filename, 'text/csv;charset=utf-8;');
   showToast(`Exported ${data.length} records to CSV!`, 'fa-file-csv');
 }
 
 function exportToJSON(data, filename = 'ai-regulations-export.json') {
-  if (!data || !data.length) {
-    showToast('No data available to export.', 'fa-exclamation-circle');
-    return;
-  }
-  const jsonStr = JSON.stringify(data, null, 2);
-  downloadBlob(jsonStr, filename, 'application/json');
+  if (!data || !data.length) return;
+  downloadBlob(JSON.stringify(data, null, 2), filename, 'application/json;charset=utf-8;');
   showToast(`Exported ${data.length} records to JSON!`, 'fa-file-code');
 }
 
@@ -831,10 +1103,10 @@ function downloadBlob(content, filename, contentType) {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// Region Action Toolbar Handlers
+// Region Export & Share Handlers
 if (shareRegionBtn) {
   shareRegionBtn.addEventListener('click', async () => {
     const shareUrl = getShareableUrl({
@@ -843,49 +1115,36 @@ if (shareRegionBtn) {
       status: currentFilter,
       year: currentYearFilter
     });
-    
-    const success = await copyToClipboard(shareUrl);
-    if (success) {
-      shareRegionBtn.classList.add('copied');
-      shareRegionBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-      showToast('Shareable region link copied!', 'fa-share-alt');
-      setTimeout(() => {
-        shareRegionBtn.classList.remove('copied');
-        shareRegionBtn.innerHTML = '<i class="fas fa-share-alt"></i> Share';
-      }, 2000);
-    } else {
-      showToast('Failed to copy link.', 'fa-exclamation-triangle');
-    }
+    const ok = await copyToClipboard(shareUrl);
+    if (ok) showToast('Shareable jurisdiction link copied!', 'fa-share-alt');
   });
 }
-
+if (exportRegionXlsBtn) {
+  exportRegionXlsBtn.addEventListener('click', () => {
+    const slug = (selectedRegion || 'region').toLowerCase().replace(/[^a-z0-9]/g, '-');
+    exportToXLS(getFilteredRegulations(), `ai-policies-${slug}.xls`);
+  });
+}
 if (exportRegionCsvBtn) {
   exportRegionCsvBtn.addEventListener('click', () => {
-    const list = getFilteredRegulations();
-    const name = selectedRegion ? selectedRegion.toLowerCase().replace(/[^a-z0-9]/g, '-') : 'region';
-    exportToCSV(list, `ai-policies-${name}.csv`);
+    const slug = (selectedRegion || 'region').toLowerCase().replace(/[^a-z0-9]/g, '-');
+    exportToCSV(getFilteredRegulations(), `ai-policies-${slug}.csv`);
   });
 }
-
 if (exportRegionJsonBtn) {
   exportRegionJsonBtn.addEventListener('click', () => {
-    const list = getFilteredRegulations();
-    const name = selectedRegion ? selectedRegion.toLowerCase().replace(/[^a-z0-9]/g, '-') : 'region';
-    exportToJSON(list, `ai-policies-${name}.json`);
+    const slug = (selectedRegion || 'region').toLowerCase().replace(/[^a-z0-9]/g, '-');
+    exportToJSON(getFilteredRegulations(), `ai-policies-${slug}.json`);
   });
 }
-
-// Global Export Buttons (Stats Modal)
+if (exportAllXlsBtn) {
+  exportAllXlsBtn.addEventListener('click', () => exportToXLS(regulationsData, 'avi-perera-global-ai-policy-database.xls'));
+}
 if (exportAllCsvBtn) {
-  exportAllCsvBtn.addEventListener('click', () => {
-    exportToCSV(regulationsData, 'global-ai-regulations-full-database.csv');
-  });
+  exportAllCsvBtn.addEventListener('click', () => exportToCSV(regulationsData, 'avi-perera-global-ai-policy-database.csv'));
 }
-
 if (exportAllJsonBtn) {
-  exportAllJsonBtn.addEventListener('click', () => {
-    exportToJSON(regulationsData, 'global-ai-regulations-full-database.json');
-  });
+  exportAllJsonBtn.addEventListener('click', () => exportToJSON(regulationsData, 'avi-perera-global-ai-policy-database.json'));
 }
 
 // URL Parameter Sync
@@ -896,7 +1155,6 @@ function updateUrlParams() {
   if (currentSectorFilter !== 'all') params.set('sector', currentSectorFilter);
   if (currentFilter !== 'all') params.set('status', currentFilter);
   if (currentYearFilter !== 'all') params.set('year', currentYearFilter);
-  
   const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
   window.history.replaceState({}, '', newUrl);
 }
@@ -913,17 +1171,10 @@ function parseUrlParamsOnLoad() {
     currentSectorFilter = sectorParam;
     if (sectorFilterSelect) sectorFilterSelect.value = sectorParam;
   }
-
   if (statusParam) {
     currentFilter = statusParam;
-    tabBtns.forEach(btn => {
-      if (btn.dataset.filter === statusParam) {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      }
-    });
+    tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === statusParam));
   }
-
   if (yearParam) {
     currentYearFilter = yearParam;
     timelineBtns.forEach(btn => {
@@ -934,249 +1185,699 @@ function parseUrlParamsOnLoad() {
       }
     });
   }
-
   if (idParam) {
     const foundReg = regulationsData.find(r => r.id === idParam);
-    if (foundReg) {
-      showPanelForRegion(foundReg.country || 'Unknown', foundReg, true);
-    }
+    if (foundReg) showPanelForRegion(foundReg.country || 'Global', foundReg, true);
   } else if (countryParam) {
     showPanelForRegion(countryParam, null, true);
   }
 }
 
-// Stats Modal Logic
+// ============================================================================
+// EXECUTIVE 5-TAB ANALYTICS, LEADERBOARD, COMPARISON & DATABASE SUITE
+// ============================================================================
+
 function computeAreaStats() {
   areaStats = {};
   regulationsData.forEach(reg => {
     const a = reg.area || 'General';
     if (!areaStats[a]) {
-      areaStats[a] = { area: a, inEffect: 0, passed: 0, proposed: 0, policy: 0, banned: 0, unregulated: 0, total: 0 };
+      areaStats[a] = { area: a, inEffect: 0, passed: 0, proposed: 0, policy: 0, banned: 0, total: 0 };
     }
     const s = getStatusClass(reg.status);
-    if (s === 'in-effect' || s === 'enacted') areaStats[a].inEffect++;
+    if (s === 'in-effect') areaStats[a].inEffect++;
     else if (s === 'passed') areaStats[a].passed++;
     else if (s === 'proposed') areaStats[a].proposed++;
-    else if (s === 'policy') areaStats[a].policy++;
     else if (s === 'banned') areaStats[a].banned++;
-    else areaStats[a].unregulated++;
-    
+    else areaStats[a].policy++;
     areaStats[a].total++;
   });
 }
 
-function renderStatsModal(renderChart = true) {
-  const statsArray = Object.values(areaStats);
-  
-  // Update Premium Stats
-  const totalRegulations = regulationsData.length;
-  const globalTotalEl = document.getElementById('global-total-stat');
-  if (globalTotalEl) globalTotalEl.textContent = totalRegulations;
-  
-  let totalEnacted = 0;
-  let globalTreaties = 0;
-  const regionCounts = {};
-  const internationalPolicies = [];
-  const sectorSpotlights = [];
-  
-  regulationsData.forEach(r => {
-    const s = getStatusClass(r.status);
-    if (s === 'in-effect' || s === 'enacted' || s === 'passed') {
-      totalEnacted++;
-    }
-    
-    const c = r.country || 'Unknown';
-    if (c === 'Global' || c === 'European Union' || c.includes('African Union')) {
-      globalTreaties++;
-      internationalPolicies.push(r);
-    }
-    
-    if (r.area === 'Government and Military' || r.area === 'Generative AI' || r.area === 'Technology and Infrastructure') {
-      sectorSpotlights.push(r);
-    }
-    
-    if (c === 'Unknown' || c === 'Global') return;
-    regionCounts[c] = (regionCounts[c] || 0) + 1;
-  });
-  
-  // Active Policy Sectors
-  const activeSectorsCount = Object.keys(areaStats).length;
-  const activeSectorsEl = document.getElementById('global-active-sectors');
-  if (activeSectorsEl) activeSectorsEl.textContent = activeSectorsCount;
-  
-  // Coverage
-  const coverage = Object.keys(regionCounts).length;
-  const coverageEl = document.getElementById('global-coverage-stat');
-  if (coverageEl) coverageEl.textContent = coverage;
-
-  // Enactment Rate
-  const enactmentRate = totalRegulations > 0 ? Math.round((totalEnacted / totalRegulations) * 100) : 0;
-  const enactmentEl = document.getElementById('global-enactment-rate');
-  if (enactmentEl) enactmentEl.textContent = `${enactmentRate}%`;
-
-  // Treaties Count
-  const treatiesEl = document.getElementById('global-treaties-stat');
-  if (treatiesEl) treatiesEl.textContent = globalTreaties;
-
-  // Most Regulated Sector
-  let topSector = 'General';
-  let topSectorCount = 0;
-  statsArray.forEach(s => {
-    if (s.total > topSectorCount && s.area !== 'Other') {
-      topSectorCount = s.total;
-      topSector = s.area;
-    }
-  });
-  const topSectorEl = document.getElementById('global-top-sector');
-  if (topSectorEl) topSectorEl.innerHTML = `${topSector} <span style="font-size: 0.8rem; color: var(--text-secondary); margin-left: 8px; font-weight: normal;">(${topSectorCount})</span>`;
-
-  // Mini card helper for spotlights
-  const renderMiniCard = (policy) => {
-    const sClass = getStatusClass(policy.status);
-    return `
-      <div class="search-item" style="padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); cursor: pointer;" onclick="document.getElementById('stats-modal').classList.remove('active'); window.__showPolicy('${escapeHtml(policy.country || 'Global')}', '${escapeHtml(policy.id)}');">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px;">
-          <strong style="color: #fff; font-size: 0.85rem; line-height: 1.3;">${escapeHtml(policy.title)}</strong>
-          <span class="status-indicator ${sClass}" style="flex-shrink: 0; padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; text-transform: uppercase; font-weight: 700;">${policy.status}</span>
-        </div>
-        <div style="color: var(--text-muted); font-size: 0.78rem; display: flex; align-items: center; gap: 6px;">
-          <i class="fas ${policy.area === 'Government and Military' ? 'fa-shield-alt' : policy.area === 'Generative AI' ? 'fa-brain' : 'fa-landmark'}"></i> ${escapeHtml(policy.area)} &bull; ${escapeHtml(policy.country || 'Global')}
-        </div>
-      </div>
-    `;
-  };
-
-  // Render International Frameworks
-  const intlFrameworksEl = document.getElementById('international-frameworks-list');
-  if (intlFrameworksEl) {
-    internationalPolicies.sort((a, b) => {
-      const aVal = (getStatusClass(a.status) === 'in-effect' || getStatusClass(a.status) === 'passed') ? 1 : 0;
-      const bVal = (getStatusClass(b.status) === 'in-effect' || getStatusClass(b.status) === 'passed') ? 1 : 0;
-      return bVal - aVal;
-    });
-    intlFrameworksEl.innerHTML = internationalPolicies.slice(0, 10).map(renderMiniCard).join('');
-  }
-
-  // Render Sector Spotlights
-  const sectorSpotlightsEl = document.getElementById('sector-spotlights-list');
-  if (sectorSpotlightsEl) {
-    sectorSpotlights.sort((a, b) => {
-      const aVal = (getStatusClass(a.status) === 'in-effect' || getStatusClass(a.status) === 'passed') ? 1 : 0;
-      const bVal = (getStatusClass(b.status) === 'in-effect' || getStatusClass(b.status) === 'passed') ? 1 : 0;
-      return bVal - aVal;
-    });
-    sectorSpotlightsEl.innerHTML = sectorSpotlights.slice(0, 10).map(renderMiniCard).join('');
-  }
-  
-  // Sort
-  statsArray.sort((a, b) => {
-    const valA = a[currentSortColumn];
-    const valB = b[currentSortColumn];
-    if (typeof valA === 'string') {
-      return valA.localeCompare(valB) * currentSortOrder;
-    }
-    return (valA - valB) * currentSortOrder;
-  });
-  
-  // Render Table
-  const tbody = document.querySelector('#dynamic-stats-table tbody');
-  if (tbody) {
-    let html = '';
-    let totals = { area: 'Total', inEffect: 0, passed: 0, proposed: 0, policy: 0, banned: 0, total: 0 };
-    
-    statsArray.forEach(row => {
-      totals.inEffect += row.inEffect;
-      totals.passed += row.passed;
-      totals.proposed += row.proposed;
-      totals.policy += row.policy;
-      totals.banned += row.banned;
-      totals.total += row.total;
-      
-      html += `
-        <tr>
-          <td>${row.area}</td>
-          <td>${row.inEffect}</td>
-          <td>${row.passed}</td>
-          <td>${row.proposed}</td>
-          <td>${row.policy}</td>
-          <td>${row.banned}</td>
-          <td style="font-weight: 700;">${row.total}</td>
-        </tr>
-      `;
-    });
-    
-    html += `
-      <tr style="background: rgba(255,255,255,0.05); font-weight: 700; color: #fff;">
-        <td>Total</td>
-        <td>${totals.inEffect}</td>
-        <td>${totals.passed}</td>
-        <td>${totals.proposed}</td>
-        <td>${totals.policy}</td>
-        <td>${totals.banned}</td>
-        <td>${totals.total}</td>
-      </tr>
-    `;
-    tbody.innerHTML = html;
-  }
-  
-  // Update Sort Icons
-  document.querySelectorAll('#dynamic-stats-table th[data-sort]').forEach(th => {
-    const icon = th.querySelector('i');
-    if (icon) {
-      icon.className = 'fas fa-sort';
-      if (th.dataset.sort === currentSortColumn) {
-        icon.className = currentSortOrder === 1 ? 'fas fa-sort-up' : 'fas fa-sort-down';
-      }
-    }
-  });
-  
-  if (renderChart) {
-    renderStatsChart(statsArray);
-  }
-}
-
-// Global window bridge for mini-cards
+// Global bridges for modal interactive actions
 window.__showPolicy = (country, regId) => {
+  document.getElementById('stats-modal').classList.remove('active');
   const reg = regulationsData.find(r => r.id === regId);
   showPanelForRegion(country, reg, true);
 };
 
+window.__flyToCountry = (country, subJur = 'all') => {
+  document.getElementById('stats-modal').classList.remove('active');
+  showPanelForRegion(country, null, true, subJur);
+};
+
+window.__filterBySector = (sector) => {
+  document.getElementById('stats-modal').classList.remove('active');
+  currentSectorFilter = sector;
+  currentRiskFilter = 'all';
+  if (sectorFilterSelect) sectorFilterSelect.value = sector;
+  renderMarkers();
+  if (selectedRegion) renderRegulationsList();
+  showToast(`Filtered map to Sector: ${sector}`, 'fa-layer-group');
+};
+
+window.__filterByRiskDomain = (riskTag) => {
+  document.getElementById('stats-modal').classList.remove('active');
+  currentRiskFilter = riskTag;
+  currentSectorFilter = 'all';
+  if (sectorFilterSelect) sectorFilterSelect.value = 'all';
+  renderMarkers();
+  if (selectedRegion) renderRegulationsList();
+  showToast(`Filtered map to Risk Domain: ${riskTag}`, 'fa-bullseye');
+};
+
+function renderStatsModal(renderCharts = true) {
+  const statsArray = Object.values(areaStats);
+  const canonicalSummaries = Object.values(countrySummary).filter(c => !c.isAlias && c.country !== 'Global');
+
+  // 1. Update 8 Executive KPIs
+  const totalRegulations = regulationsData.length;
+  let totalEnacted = 0;
+  let totalProposed = 0;
+  let genAiCount = 0;
+  let militaryCount = 0;
+  let globalTreaties = 0;
+  const internationalPolicies = [];
+  const sectorSpotlights = [];
+
+  regulationsData.forEach(r => {
+    const s = getStatusClass(r.status);
+    if (s === 'in-effect' || s === 'passed') totalEnacted++;
+    if (s === 'proposed') totalProposed++;
+    if (r.area === 'Generative AI' || (r.riskTags || []).includes('Generative AI & Foundation Models')) genAiCount++;
+    if (r.area === 'Government and Military' || (r.riskTags || []).includes('Military AI & Autonomous Weapons')) militaryCount++;
+
+    if (r.country === 'Global' || r.country === 'European Union' || r.country === 'African Union' || r.legalForce === 'International Treaty / Accord') {
+      globalTreaties++;
+      internationalPolicies.push(r);
+    }
+    if (r.area === 'Government and Military' || r.area === 'Generative AI') {
+      sectorSpotlights.push(r);
+    }
+  });
+
+  const setElText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  setElText('global-total-stat', totalRegulations);
+  setElText('global-coverage-stat', canonicalSummaries.length);
+  setElText('global-enacted-count', totalEnacted);
+  setElText('global-enactment-rate', `${Math.round((totalEnacted / (totalRegulations || 1)) * 100)}%`);
+  setElText('global-proposed-count', totalProposed);
+  setElText('global-genai-count', genAiCount);
+  setElText('global-military-count', militaryCount);
+  setElText('global-treaties-stat', globalTreaties);
+  setElText('global-active-sectors', `${statsArray.length} Active Policy Sectors`);
+
+  const usSubCount = countrySummary['United States'] && countrySummary['United States'].subJurisdictions
+    ? Object.keys(countrySummary['United States'].subJurisdictions).length
+    : 45;
+  setElText('global-subjurisdictions-sub', `+ ${usSubCount} US States & Sub-Jurisdictions`);
+
+  let topSector = 'Data & Privacy';
+  let topSectorCount = 0;
+  statsArray.forEach(s => {
+    if (s.total > topSectorCount && s.area !== 'General') {
+      topSectorCount = s.total;
+      topSector = s.area === 'Data, Internet, Privacy, and Advertising' ? 'Data, Privacy & Cyber' : s.area;
+    }
+  });
+  setElText('global-top-sector', `${topSector} (${topSectorCount})`);
+
+  // Spotlights Helper
+  const renderMiniCard = (policy) => {
+    const sClass = getStatusClass(policy.status);
+    const loc = policy.subJurisdiction ? `${policy.country} (${policy.subJurisdiction})` : policy.country;
+    return `
+      <div class="search-item" style="padding: 10px 12px; border-radius: 10px; background: rgba(2,6,23,0.5); border: 1px solid rgba(255,255,255,0.07); cursor: pointer;" onclick="window.__showPolicy('${escapeHtml(policy.country || 'Global')}', '${escapeHtml(policy.id)}');">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px;">
+          <strong style="color: #fff; font-size: 0.83rem; line-height: 1.35;">${escapeHtml(policy.title)}</strong>
+          <span class="reg-status ${sClass}" style="flex-shrink: 0;">${escapeHtml(policy.status)}</span>
+        </div>
+        <div style="color: #94a3b8; font-size: 0.74rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <span><i class="fas fa-globe"></i> ${escapeHtml(loc)}</span>
+          <span>&bull; ${escapeHtml(policy.legalForce || policy.area)}</span>
+          <span>&bull; ${escapeHtml(policy.date || '')}</span>
+        </div>
+      </div>`;
+  };
+
+  const intlEl = document.getElementById('international-frameworks-list');
+  if (intlEl) {
+    internationalPolicies.sort((a, b) => (getStatusClass(a.status) === 'in-effect' ? -1 : 1));
+    intlEl.innerHTML = internationalPolicies.slice(0, 12).map(renderMiniCard).join('');
+  }
+
+  const spotEl = document.getElementById('sector-spotlights-list');
+  if (spotEl) {
+    sectorSpotlights.sort((a, b) => (getStatusClass(a.status) === 'in-effect' ? -1 : 1));
+    spotEl.innerHTML = sectorSpotlights.slice(0, 12).map(renderMiniCard).join('');
+  }
+
+  // Render Tab 2: Country Leaderboard & US States Grid
+  renderCountryLeaderboard();
+  renderUSStatesLeaderboard();
+
+  // Render Tab 3: Risk Domains & Sector Breakdown Table
+  renderRiskDomainsGrid();
+  renderSectorTable(statsArray);
+
+  // Render Tab 4: Jurisdiction Comparator
+  initComparatorSelectors();
+  renderComparisonView();
+
+  // Render Tab 5: Master Database Explorer
+  renderMasterDatabaseTable();
+
+  if (renderCharts) {
+    renderOverviewCharts();
+    renderStatsChart(statsArray);
+  }
+}
+
+// Render 3 Executive Charts in Tab 1
+async function renderOverviewCharts() {
+  const Chart = await getChartJS();
+
+  // 1. Velocity by Year Chart
+  const velCtx = document.getElementById('timeline-velocity-chart');
+  if (velCtx) {
+    if (velocityChartInstance) velocityChartInstance.destroy();
+    const yearBuckets = { '≤2021': { enacted: 0, proposed: 0, policy: 0 }, '2022': { enacted: 0, proposed: 0, policy: 0 }, '2023': { enacted: 0, proposed: 0, policy: 0 }, '2024': { enacted: 0, proposed: 0, policy: 0 }, '2025': { enacted: 0, proposed: 0, policy: 0 }, '2026': { enacted: 0, proposed: 0, policy: 0 } };
+    regulationsData.forEach(r => {
+      const y = r.date ? new Date(r.date).getFullYear() : 2025;
+      const key = y <= 2021 ? '≤2021' : (yearBuckets[String(y)] ? String(y) : '2026');
+      const sc = getStatusClass(r.status);
+      if (sc === 'in-effect' || sc === 'passed' || sc === 'banned') yearBuckets[key].enacted++;
+      else if (sc === 'proposed') yearBuckets[key].proposed++;
+      else yearBuckets[key].policy++;
+    });
+    const labels = Object.keys(yearBuckets);
+    velocityChartInstance = new Chart(velCtx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Enacted / Passed', data: labels.map(l => yearBuckets[l].enacted), backgroundColor: '#10b981', borderRadius: 4 },
+          { label: 'Proposed Bills', data: labels.map(l => yearBuckets[l].proposed), backgroundColor: '#eab308', borderRadius: 4 },
+          { label: 'Strategies & Policies', data: labels.map(l => yearBuckets[l].policy), backgroundColor: '#a855f7', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8' } },
+          y: { stacked: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8' } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0', boxWidth: 12, font: { size: 11 } } } }
+      }
+    });
+  }
+
+  // 2. Legal Status Doughnut Chart
+  const statusCtx = document.getElementById('status-doughnut-chart');
+  if (statusCtx) {
+    if (statusDoughnutInstance) statusDoughnutInstance.destroy();
+    let inEff = 0, pass = 0, prop = 0, pol = 0, ban = 0;
+    regulationsData.forEach(r => {
+      const sc = getStatusClass(r.status);
+      if (sc === 'in-effect') inEff++;
+      else if (sc === 'passed') pass++;
+      else if (sc === 'proposed') prop++;
+      else if (sc === 'banned') ban++;
+      else pol++;
+    });
+    statusDoughnutInstance = new Chart(statusCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['In Effect', 'Passed', 'Proposed Bills', 'Strategy / Policy', 'Banned'],
+        datasets: [{
+          data: [inEff, pass, prop, pol, ban],
+          backgroundColor: ['#10b981', '#3b82f6', '#eab308', '#a855f7', '#ef4444'],
+          borderColor: '#070d19',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '64%',
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#e2e8f0', boxWidth: 11, font: { size: 11 } } }
+        }
+      }
+    });
+  }
+
+  // 3. Regional Distribution Bar Chart
+  const regCtx = document.getElementById('regional-bar-chart');
+  if (regCtx) {
+    if (regionalBarInstance) regionalBarInstance.destroy();
+    const regCounts = {};
+    regulationsData.forEach(r => {
+      const reg = r.region || 'International & Multilateral';
+      if (!regCounts[reg]) regCounts[reg] = { enacted: 0, other: 0 };
+      const sc = getStatusClass(r.status);
+      if (sc === 'in-effect' || sc === 'passed') regCounts[reg].enacted++;
+      else regCounts[reg].other++;
+    });
+    const rLabels = Object.keys(regCounts).sort((a, b) => (regCounts[b].enacted + regCounts[b].other) - (regCounts[a].enacted + regCounts[a].other));
+    const shortLabels = rLabels.map(l => l.replace(' & Caribbean', '').replace(' & North Africa', '').replace(' & Multilateral', ''));
+    regionalBarInstance = new Chart(regCtx, {
+      type: 'bar',
+      data: {
+        labels: shortLabels,
+        datasets: [
+          { label: 'Enacted / Passed', data: rLabels.map(l => regCounts[l].enacted), backgroundColor: '#38bdf8', borderRadius: 4 },
+          { label: 'Proposed & Policy', data: rLabels.map(l => regCounts[l].other), backgroundColor: 'rgba(148, 163, 184, 0.35)', borderRadius: 4 }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8' } },
+          y: { stacked: true, grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0', boxWidth: 11, font: { size: 11 } } } }
+      }
+    });
+  }
+}
+
+// Tab 2: Country Leaderboard Table
+function renderCountryLeaderboard() {
+  const tbody = document.getElementById('country-leaderboard-tbody');
+  if (!tbody) return;
+
+  const searchQ = (document.getElementById('leaderboard-search')?.value || '').trim().toLowerCase();
+  const regionFilter = document.getElementById('leaderboard-region-filter')?.value || 'all';
+
+  let list = Object.values(countrySummary).filter(c => !c.isAlias);
+  if (regionFilter !== 'all') {
+    list = list.filter(c => c.region === regionFilter);
+  }
+  if (searchQ) {
+    list = list.filter(c => c.country.toLowerCase().includes(searchQ) || (c.region || '').toLowerCase().includes(searchQ));
+  }
+
+  list.sort((a, b) => {
+    const vA = a[lbSortColumn];
+    const vB = b[lbSortColumn];
+    if (typeof vA === 'string') return vA.localeCompare(vB) * lbSortOrder;
+    return ((vA || 0) - (vB || 0)) * lbSortOrder;
+  });
+
+  tbody.innerHTML = list.map((c, idx) => {
+    const euBadge = c.isEUMember ? `<span style="font-size:0.65rem; color:#60a5fa; margin-left:5px;" title="EU AI Act & Supranational Laws Apply">🇪🇺 EU</span>` : '';
+    return `
+      <tr>
+        <td style="font-family:'JetBrains Mono',monospace; color:#64748b; font-weight:700;">#${idx + 1}</td>
+        <td style="font-weight:700; color:#fff;">${escapeHtml(c.country)}${euBadge}</td>
+        <td style="color:#94a3b8; font-size:0.76rem;">${escapeHtml(c.region)}</td>
+        <td>
+          <div class="maturity-bar-wrap">
+            <div class="maturity-bar-bg"><div class="maturity-bar-fill" style="width:${c.maturityScore}%;"></div></div>
+            <span class="maturity-score-num">${c.maturityScore}</span>
+          </div>
+        </td>
+        <td style="color:#34d399; font-weight:600;">${c.inEffect}</td>
+        <td style="color:#60a5fa; font-weight:600;">${c.passed}</td>
+        <td style="color:#fde047;">${c.proposed}</td>
+        <td style="color:#d8b4fe;">${c.policy}</td>
+        <td style="font-weight:800; color:#fff;">${c.count}</td>
+        <td style="font-family:'JetBrains Mono',monospace; color:#38bdf8;">${c.enactmentRate}%</td>
+        <td>
+          <button class="table-action-btn" onclick="window.__flyToCountry('${escapeHtml(c.country)}')">
+            Explore Map &rarr;
+          </button>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+function renderUSStatesLeaderboard() {
+  const grid = document.getElementById('us-states-grid');
+  if (!grid) return;
+  const usSummary = countrySummary['United States'];
+  if (!usSummary || !usSummary.subJurisdictions) return;
+
+  const entries = Object.entries(usSummary.subJurisdictions)
+    .sort((a, b) => b[1] - a[1]);
+
+  grid.innerHTML = entries.map(([st, cnt]) => `
+    <div class="us-state-card" onclick="window.__flyToCountry('United States', '${escapeHtml(st)}')">
+      <div>
+        <div style="font-weight:700; color:#fff; font-size:0.86rem;">${escapeHtml(st)}</div>
+        <div style="font-size:0.7rem; color:#94a3b8;">Click to inspect bills &amp; laws</div>
+      </div>
+      <span class="risk-domain-count">${cnt}</span>
+    </div>
+  `).join('');
+}
+
+// Tab 3: Risk Domains & Sector Table
+function renderRiskDomainsGrid() {
+  const grid = document.getElementById('risk-domains-grid');
+  if (!grid) return;
+
+  const domainMap = {};
+  regulationsData.forEach(r => {
+    const sc = getStatusClass(r.status);
+    const isEnacted = sc === 'in-effect' || sc === 'passed';
+    (r.riskTags || []).forEach(tag => {
+      if (!domainMap[tag]) domainMap[tag] = { tag, count: 0, enacted: 0 };
+      domainMap[tag].count++;
+      if (isEnacted) domainMap[tag].enacted++;
+    });
+  });
+
+  const sorted = Object.values(domainMap).sort((a, b) => b.count - a.count);
+  grid.innerHTML = sorted.map(d => {
+    const rate = Math.round((d.enacted / (d.count || 1)) * 100);
+    return `
+      <div class="risk-domain-card" onclick="window.__filterByRiskDomain('${escapeHtml(d.tag)}')">
+        <div class="risk-domain-top">
+          <span class="risk-domain-title">${escapeHtml(d.tag)}</span>
+          <span class="risk-domain-count">${d.count}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:#94a3b8;">
+          <span>Enacted/Passed: <strong style="color:#10b981;">${d.enacted}</strong> (${rate}%)</span>
+          <span style="color:#38bdf8; font-weight:600;">Filter Map &rarr;</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderSectorTable(statsArray) {
+  statsArray.sort((a, b) => {
+    const valA = a[currentSortColumn];
+    const valB = b[currentSortColumn];
+    if (typeof valA === 'string') return valA.localeCompare(valB) * currentSortOrder;
+    return (valA - valB) * currentSortOrder;
+  });
+
+  const tbody = document.querySelector('#dynamic-stats-table tbody');
+  if (!tbody) return;
+
+  let html = '';
+  let totals = { inEffect: 0, passed: 0, proposed: 0, policy: 0, banned: 0, total: 0 };
+
+  statsArray.forEach(row => {
+    totals.inEffect += row.inEffect;
+    totals.passed += row.passed;
+    totals.proposed += row.proposed;
+    totals.policy += row.policy;
+    totals.banned += row.banned;
+    totals.total += row.total;
+    const rate = row.total > 0 ? Math.round(((row.inEffect + row.passed) / row.total) * 100) : 0;
+
+    html += `
+      <tr>
+        <td style="font-weight:700; color:#fff;">${escapeHtml(row.area)}</td>
+        <td>${row.inEffect}</td>
+        <td>${row.passed}</td>
+        <td>${row.proposed}</td>
+        <td>${row.policy}</td>
+        <td>${row.banned}</td>
+        <td style="font-weight:700; color:#fff;">${row.total}</td>
+        <td style="font-family:'JetBrains Mono',monospace; color:#38bdf8;">${rate}%</td>
+        <td><button class="table-action-btn" onclick="window.__filterBySector('${escapeHtml(row.area)}')">Filter Map</button></td>
+      </tr>`;
+  });
+
+  const totalRate = totals.total > 0 ? Math.round(((totals.inEffect + totals.passed) / totals.total) * 100) : 0;
+  html += `
+    <tr style="background: rgba(255,255,255,0.06); font-weight: 800; color: #fff;">
+      <td>Global Total</td>
+      <td>${totals.inEffect}</td>
+      <td>${totals.passed}</td>
+      <td>${totals.proposed}</td>
+      <td>${totals.policy}</td>
+      <td>${totals.banned}</td>
+      <td>${totals.total}</td>
+      <td style="color:#10b981;">${totalRate}%</td>
+      <td><button class="table-action-btn" onclick="window.__filterBySector('all')">Reset All</button></td>
+    </tr>`;
+  tbody.innerHTML = html;
+}
+
 async function renderStatsChart(statsArray) {
   const ctx = document.getElementById('stats-chart');
   if (!ctx) return;
-  
-  const { default: Chart } = await import('chart.js/auto');
-  
-  if (statsChartInstance) {
-    statsChartInstance.destroy();
-  }
-  
-  const labels = statsArray.map(s => s.area);
-  
+  const Chart = await getChartJS();
+  if (statsChartInstance) statsChartInstance.destroy();
+
+  const labels = statsArray.map(s => s.area === 'Data, Internet, Privacy, and Advertising' ? 'Data, Privacy & Cyber' : s.area);
   statsChartInstance = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: labels,
+      labels,
       datasets: [
-        { label: 'In Effect', data: statsArray.map(s => s.inEffect), backgroundColor: colors.InEffect },
-        { label: 'Passed', data: statsArray.map(s => s.passed), backgroundColor: colors.Passed },
-        { label: 'Proposed', data: statsArray.map(s => s.proposed), backgroundColor: colors.Proposed },
-        { label: 'Policy', data: statsArray.map(s => s.policy), backgroundColor: colors.Policy },
-        { label: 'Banned', data: statsArray.map(s => s.banned), backgroundColor: colors.Banned }
+        { label: 'In Effect', data: statsArray.map(s => s.inEffect), backgroundColor: colors.InEffect, borderRadius: 3 },
+        { label: 'Passed', data: statsArray.map(s => s.passed), backgroundColor: colors.Passed, borderRadius: 3 },
+        { label: 'Proposed', data: statsArray.map(s => s.proposed), backgroundColor: colors.Proposed, borderRadius: 3 },
+        { label: 'Policy', data: statsArray.map(s => s.policy), backgroundColor: colors.Policy, borderRadius: 3 },
+        { label: 'Banned', data: statsArray.map(s => s.banned), backgroundColor: colors.Banned, borderRadius: 3 }
       ]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       scales: {
-        x: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
+        x: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#cbd5e1' } },
         y: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } }
       },
-      plugins: {
-        legend: { labels: { color: '#fff' } }
-      }
+      plugins: { legend: { labels: { color: '#fff' } } }
     }
   });
+}
+
+// Tab 4: 3-Way Jurisdiction Comparator
+const GOVERNANCE_MODELS = {
+  'United States': 'Federal Executive Orders + Sectoral Agency Rules (NIST, FTC, DoD) + High-Velocity 50-State Statutory Patchwork (CA, CO, NY, UT, TX).',
+  'European Union': 'Comprehensive Horizontal Risk-Based Hard Law (EU AI Act, GDPR, Revised Product Liability Directive) with extraterritorial reach and tiered fines.',
+  'China': 'Vertical Iterative Administrative Regulations (CAC Algorithmic Recommendation, Deep Synthesis & GenAI Measures + Mandatory GB 45438-2025 Content Labelling).',
+  'United Kingdom': 'Pro-Innovation Context-Specific Sectoral Regulator Model + Frontier AI Safety Institute (AISI) testing & Bletchley Summit leadership.',
+  'South Korea': 'Binding Omnibus Statutory Model (AI Basic Act passed Dec 2024, effective Jan 2026) combining high-impact AI safety rules with industrial promotion.',
+  'Singapore': 'Agile Technical Governance & Testing Standards (Model AI Governance Framework, Agentic AI Guidelines, AI Verify Foundation testing toolkit).',
+  'Canada': 'Twin-Track Federal Public Sector Algorithmic Impact Assessments (AIA) + Proposed AIDA & Provincial Workplace/Privacy Statutes (Ontario, Quebec).',
+  'Japan': 'Agile Co-Regulation & AI Promotion Act (2025) paired with G7 Hiroshima International Code of Conduct for Foundation Models.',
+  'Brazil': 'Rights-Based & Risk-Tiered Statutory Model (Bill 2338/2023 Senate-approved framework) modeled on EU risk tiers plus copyright remuneration.',
+  'India': 'Digital Public Infrastructure (DPI) & DPDP Act 2023 statutory data governance combined with IndiaAI Mission sovereign compute investments.'
+};
+
+let comparatorInitialized = false;
+function initComparatorSelectors() {
+  if (comparatorInitialized) return;
+  const selA = document.getElementById('compare-select-a');
+  const selB = document.getElementById('compare-select-b');
+  const selC = document.getElementById('compare-select-c');
+  if (!selA || !selB || !selC) return;
+
+  const countries = Object.values(countrySummary)
+    .filter(c => !c.isAlias)
+    .sort((a, b) => b.count - a.count)
+    .map(c => c.country);
+
+  const buildOpts = (defaultVal) =>
+    countries.map(c => `<option value="${escapeHtml(c)}" ${c === defaultVal ? 'selected' : ''}>${escapeHtml(c)} (${countrySummary[c].count})</option>`).join('');
+
+  selA.innerHTML = buildOpts('United States');
+  selB.innerHTML = buildOpts('European Union');
+  selC.innerHTML = buildOpts('China');
+
+  [selA, selB, selC].forEach(s => s.addEventListener('change', () => renderComparisonView()));
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const parts = btn.dataset.preset.split(',');
+      if (parts.length === 3) {
+        selA.value = parts[0];
+        selB.value = parts[1];
+        selC.value = parts[2];
+        renderComparisonView();
+      }
+    });
+  });
+
+  comparatorInitialized = true;
+}
+
+async function renderComparisonView() {
+  const selA = document.getElementById('compare-select-a')?.value || 'United States';
+  const selB = document.getElementById('compare-select-b')?.value || 'European Union';
+  const selC = document.getElementById('compare-select-c')?.value || 'China';
+  const container = document.getElementById('compare-cards-container');
+  if (!container) return;
+
+  const chosen = [selA, selB, selC];
+  container.innerHTML = chosen.map(cName => {
+    const sum = countrySummary[cName] || { count: 0, inEffect: 0, passed: 0, proposed: 0, policy: 0, maturityScore: 20, enactmentRate: 0, topSector: 'General', region: 'Global' };
+    const topLaws = regulationsData
+      .filter(r => r.country === cName)
+      .sort((a, b) => (getStatusClass(a.status) === 'in-effect' ? -1 : 1))
+      .slice(0, 4);
+
+    const modelDesc = GOVERNANCE_MODELS[cName] || `Sovereign regulatory and policy governance framework across ${sum.region}, with primary emphasis on ${sum.topSector}.`;
+
+    return `
+      <div class="compare-col-card">
+        <div class="compare-col-header">
+          <div class="compare-col-title">
+            <span>${escapeHtml(cName)}</span>
+            <span class="panel-maturity-badge">${sum.maturityScore}/100</span>
+          </div>
+          <div style="font-size:0.74rem; color:#38bdf8; margin-top:3px;">${escapeHtml(sum.region)} &bull; ${escapeHtml(sum.overallStance || 'Policy')}</div>
+        </div>
+        <p style="font-size:0.78rem; color:#cbd5e1; line-height:1.45;">${escapeHtml(modelDesc)}</p>
+        <div class="compare-metrics-list">
+          <div class="compare-metric-box">
+            <div class="compare-metric-val">${sum.count}</div>
+            <div class="compare-metric-lbl">Total Tracked</div>
+          </div>
+          <div class="compare-metric-box">
+            <div class="compare-metric-val" style="color:#10b981;">${sum.inEffect + sum.passed}</div>
+            <div class="compare-metric-lbl">Enacted / Passed</div>
+          </div>
+          <div class="compare-metric-box">
+            <div class="compare-metric-val" style="color:#eab308;">${sum.proposed}</div>
+            <div class="compare-metric-lbl">Proposed Bills</div>
+          </div>
+          <div class="compare-metric-box">
+            <div class="compare-metric-val" style="color:#38bdf8;">${sum.enactmentRate}%</div>
+            <div class="compare-metric-lbl">Enactment Rate</div>
+          </div>
+        </div>
+        <div style="margin-top:4px;">
+          <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:#94a3b8; margin-bottom:6px;">Flagship Instruments:</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${topLaws.map(l => `
+              <div style="font-size:0.76rem; background:rgba(2,6,23,0.45); padding:6px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.05); cursor:pointer;" onclick="window.__showPolicy('${escapeHtml(cName)}', '${escapeHtml(l.id)}')">
+                <div style="color:#f8fafc; font-weight:600; line-height:1.3;">${escapeHtml(l.title)}</div>
+                <div style="color:#38bdf8; font-size:0.68rem;">${escapeHtml(l.status)} &bull; ${escapeHtml(l.date || '')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <button class="table-action-btn" style="margin-top:auto; width:100%; padding:7px;" onclick="window.__flyToCountry('${escapeHtml(cName)}')">
+          Open ${escapeHtml(cName)} Dossier on Map &rarr;
+        </button>
+      </div>`;
+  }).join('');
+
+  // Render Grouped Sector Comparison Chart
+  const cmpCtx = document.getElementById('compare-sector-chart');
+  if (cmpCtx) {
+    const Chart = await getChartJS();
+    if (compareChartInstance) compareChartInstance.destroy();
+    const sectors = ['General', 'Data, Internet, Privacy, and Advertising', 'Generative AI', 'Government and Military', 'Employment', 'Health', 'Financial and Insurance'];
+    const shortSectors = ['Omnibus/General', 'Data & Privacy', 'Generative AI', 'Defense & Gov', 'Employment', 'Health', 'Finance'];
+    const palette = ['#38bdf8', '#10b981', '#c084fc'];
+
+    compareChartInstance = new Chart(cmpCtx, {
+      type: 'bar',
+      data: {
+        labels: shortSectors,
+        datasets: chosen.map((cName, idx) => {
+          const sCounts = countrySummary[cName]?.sectorCounts || {};
+          return {
+            label: cName,
+            data: sectors.map(sec => sCounts[sec] || 0),
+            backgroundColor: palette[idx],
+            borderRadius: 4
+          };
+        })
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#e2e8f0' } },
+          y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#94a3b8' } }
+        },
+        plugins: { legend: { labels: { color: '#fff' } } }
+      }
+    });
+  }
+}
+
+// Tab 5: Master Database Explorer
+function renderMasterDatabaseTable() {
+  const tbody = document.getElementById('db-master-tbody');
+  const countEl = document.getElementById('db-results-count');
+  if (!tbody) return;
+
+  const q = (document.getElementById('db-search-input')?.value || '').trim().toLowerCase();
+  const statusF = document.getElementById('db-status-filter')?.value || 'all';
+  const forceF = document.getElementById('db-force-filter')?.value || 'all';
+
+  let filtered = regulationsData.filter(r => {
+    if (statusF !== 'all' && getStatusClass(r.status) !== statusF) return false;
+    if (forceF !== 'all' && r.legalForce !== forceF) return false;
+    if (q) {
+      return (r.title || '').toLowerCase().includes(q) ||
+        (r.country || '').toLowerCase().includes(q) ||
+        (r.subJurisdiction || '').toLowerCase().includes(q) ||
+        (r.description || '').toLowerCase().includes(q) ||
+        (r.area || '').toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  if (countEl) countEl.textContent = `${filtered.length} records`;
+
+  tbody.innerHTML = filtered.slice(0, 250).map(r => {
+    const sClass = getStatusClass(r.status);
+    const sub = r.subJurisdiction ? `<div style="font-size:0.7rem; color:#38bdf8;">${escapeHtml(r.subJurisdiction)}</div>` : '';
+    return `
+      <tr>
+        <td style="font-weight:700; color:#fff;">${escapeHtml(r.country)}${sub}</td>
+        <td style="text-align:left; max-width:360px;">
+          <div style="font-weight:700; color:#f8fafc;">${escapeHtml(r.title)}</div>
+          <div style="font-size:0.73rem; color:#94a3b8; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(r.description)}</div>
+        </td>
+        <td><span class="reg-status ${sClass}">${escapeHtml(r.status)}</span></td>
+        <td style="font-size:0.75rem; color:#cbd5e1;">${escapeHtml(r.legalForce || '')}</td>
+        <td style="font-size:0.75rem; color:#d8b4fe;">${escapeHtml(r.area)}</td>
+        <td style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; white-space:nowrap;">${escapeHtml(r.date || '')}</td>
+        <td style="white-space:nowrap;">
+          <a href="${escapeHtml(r.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="table-action-btn" style="text-decoration:none; margin-right:4px;">Source ↗</a>
+          <button class="table-action-btn" onclick="window.__showPolicy('${escapeHtml(r.country)}', '${escapeHtml(r.id)}')">Map</button>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+// Initialize App
+async function init() {
+  try {
+    const [regRes, sumRes, geoRes] = await Promise.all([
+      fetch('./data/unified-regulations.json'),
+      fetch('./data/country-summary.json'),
+      fetch('./data/countries.geo.json')
+    ]);
+
+    regulationsData = await regRes.json();
+    countrySummary = await sumRes.json();
+    const geoData = await geoRes.json();
+
+    geojsonLayer = L.geoJSON(geoData, {
+      style: getFeatureStyle,
+      onEachFeature
+    }).addTo(map);
+
+    renderMarkers();
+    computeAreaStats();
+    renderStatsModal(false);
+    parseUrlParamsOnLoad();
+  } catch (err) {
+    console.error('Failed to load map data:', err);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1194,21 +1895,60 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === modalOverlay) modalOverlay.classList.remove('active');
     });
   }
-  
-  // Table sorting
+
+  // Suite Navigation Tabs
+  const suiteTabs = document.querySelectorAll('.analytics-tab-btn');
+  const suitePanes = document.querySelectorAll('.analytics-tab-pane');
+  suiteTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      suiteTabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      suitePanes.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const targetPane = document.getElementById(`tab-pane-${tab.dataset.analyticsTab}`);
+      if (targetPane) targetPane.classList.add('active');
+
+      if (tab.dataset.analyticsTab === 'overview') renderOverviewCharts();
+      if (tab.dataset.analyticsTab === 'sectors') renderStatsChart(Object.values(areaStats));
+      if (tab.dataset.analyticsTab === 'compare') renderComparisonView();
+    });
+  });
+
+  // Leaderboard search & sort
+  const lbSearch = document.getElementById('leaderboard-search');
+  const lbRegion = document.getElementById('leaderboard-region-filter');
+  if (lbSearch) lbSearch.addEventListener('input', renderCountryLeaderboard);
+  if (lbRegion) lbRegion.addEventListener('change', renderCountryLeaderboard);
+
+  document.querySelectorAll('#country-leaderboard-table th[data-lb-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.lbSort;
+      if (lbSortColumn === col) lbSortOrder *= -1;
+      else { lbSortColumn = col; lbSortOrder = -1; }
+      renderCountryLeaderboard();
+    });
+  });
+
+  // Sector table sorting
   document.querySelectorAll('#dynamic-stats-table th[data-sort]').forEach(th => {
     th.addEventListener('click', () => {
       const col = th.dataset.sort;
-      if (currentSortColumn === col) {
-        currentSortOrder *= -1;
-      } else {
-        currentSortColumn = col;
-        currentSortOrder = -1;
-      }
-      renderStatsModal(modalOverlay.classList.contains('active'));
+      if (currentSortColumn === col) currentSortOrder *= -1;
+      else { currentSortColumn = col; currentSortOrder = -1; }
+      renderSectorTable(Object.values(areaStats));
     });
+  });
+
+  // Database explorer filters
+  ['db-search-input', 'db-status-filter', 'db-force-filter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener(id === 'db-search-input' ? 'input' : 'change', renderMasterDatabaseTable);
+    }
   });
 });
 
-// Run
 init();
