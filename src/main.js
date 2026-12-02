@@ -470,7 +470,7 @@ function renderMarkers() {
 
   const buckets = new Map();
   const nodesData = [];
-  const baseRadius = mapWidth <= 640 ? 3.8 : 4.6;
+  const baseRadius = mapWidth <= 640 ? 2.6 : 4.2;
   const nodeScale = 1 / Math.pow(currentZoomK, 0.62);
 
   regulationsData.forEach(reg => {

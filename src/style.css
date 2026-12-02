@@ -1353,18 +1353,7 @@ main {
 }
 
 .glass-footer {
-  position: absolute;
-  bottom: 20px;
-  left: 16px;
-  z-index: 950;
-  padding: 9px 16px;
-  border-radius: 30px;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  display: none;
 }
 .glass-footer a {
   color: #38bdf8;
