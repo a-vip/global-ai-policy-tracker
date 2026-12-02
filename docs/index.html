@@ -2,6 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(window.location.search).get('theme');
+          var t = p || localStorage.getItem('avi-theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Global AI Policy Tracker | International AI Legislation & Governance Intelligence | Avi Perera</title>
@@ -11,8 +22,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script type="module" crossorigin src="/global-ai-policy-tracker/assets/index-BmM3hOsz.js"></script>
-    <link rel="stylesheet" crossorigin href="/global-ai-policy-tracker/assets/index-CQos1lXh.css">
+    <script type="module" crossorigin src="/global-ai-policy-tracker/assets/index-Cof-jMLO.js"></script>
+    <link rel="stylesheet" crossorigin href="/global-ai-policy-tracker/assets/index-BwWN8WSP.css">
   </head>
   <body>
     <div id="app-container">

@@ -49,6 +49,12 @@ const panelDragHandle = document.getElementById('panel-drag-handle');
 let mapWidth = mapContainerEl ? (mapContainerEl.clientWidth || 1200) : 1200;
 let mapHeight = mapContainerEl ? (mapContainerEl.clientHeight || 720) : 720;
 let currentZoomK = 1;
+let hasUserInteracted = false;
+let mobileInitialApplied = false;
+
+function isLightMode() {
+  return document.documentElement.getAttribute('data-theme') === 'light';
+}
 
 const eeSvg = select('#map')
   .append('svg')
@@ -62,17 +68,86 @@ const eeDefs = eeSvg.append('defs');
 const oceanGrad = eeDefs.append('radialGradient')
   .attr('id', 'ee-ocean-grad')
   .attr('cx', '50%').attr('cy', '46%').attr('r', '62%');
-oceanGrad.append('stop').attr('offset', '0%').attr('stop-color', '#0a162d');
-oceanGrad.append('stop').attr('offset', '100%').attr('stop-color', '#030815');
+const oceanStop0 = oceanGrad.append('stop').attr('offset', '0%').attr('stop-color', '#0a162d');
+const oceanStop1 = oceanGrad.append('stop').attr('offset', '100%').attr('stop-color', '#030815');
 
 const eeViewport = eeSvg.append('g').attr('class', 'ee-viewport');
-const eeSpherePath = eeViewport.append('path').attr('class', 'ee-sphere').datum({ type: 'Sphere' });
-const eeGraticulePath = eeViewport.append('path').attr('class', 'ee-graticule').datum(geoGraticule10());
+const eeSpherePath = eeViewport.append('path').attr('class', 'ee-sphere').attr('vector-effect', 'non-scaling-stroke').datum({ type: 'Sphere' });
+const eeGraticulePath = eeViewport.append('path').attr('class', 'ee-graticule').attr('vector-effect', 'non-scaling-stroke').datum(geoGraticule10());
 const eeCountriesGroup = eeViewport.append('g').attr('class', 'ee-countries');
 const eeNodesGroup = eeViewport.append('g').attr('class', 'ee-nodes');
 
 const eeProjection = geoEqualEarth();
 const eePathGen = geoPath(eeProjection);
+
+function getNodeRadiusForZoom(k = currentZoomK) {
+  const base = mapWidth <= 768 ? 3.2 : 4.2;
+  return base / Math.pow(Math.max(0.9, k), 0.72);
+}
+
+function syncNodeRadiusCss(k = currentZoomK) {
+  const r = getNodeRadiusForZoom(k);
+  const node = eeNodesGroup.node();
+  if (node) {
+    node.style.setProperty('--ee-node-r', `${r.toFixed(2)}px`);
+  }
+  return r;
+}
+
+function applyTrackerTheme(theme) {
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try {
+    localStorage.setItem('avi-theme', next);
+  } catch {
+    // ignore storage restriction inside cross-origin iframe
+  }
+  if (next === 'light') {
+    oceanStop0.attr('stop-color', '#e0f2fe');
+    oceanStop1.attr('stop-color', '#cbd5e1');
+  } else {
+    oceanStop0.attr('stop-color', '#0a162d');
+    oceanStop1.attr('stop-color', '#030815');
+  }
+  if (countriesSelection) {
+    updateCountryStyles();
+  }
+}
+
+window.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'avi-theme') {
+    applyTrackerTheme(event.data.theme);
+  }
+});
+window.addEventListener('storage', (event) => {
+  if (event.key === 'avi-theme' && event.newValue) {
+    applyTrackerTheme(event.newValue);
+  }
+});
+applyTrackerTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+
+function applyMobileInitialFraming(animate = false) {
+  if (mapWidth > 768) {
+    if (animate) {
+      eeSvg.transition().duration(480).call(eeZoom.transform, zoomIdentity);
+    } else {
+      eeSvg.call(eeZoom.transform, zoomIdentity);
+    }
+    return;
+  }
+  // Comfortable mobile framing on Europe/Africa/Middle East/Asia while allowing pinch-out to full world
+  const focusPt = eeProjection([14, 22]);
+  if (!focusPt) return;
+  const scale = 1.95;
+  const tx = mapWidth * 0.5 - focusPt[0] * scale;
+  const ty = mapHeight * 0.48 - focusPt[1] * scale;
+  const t = zoomIdentity.translate(tx, ty).scale(scale);
+  if (animate) {
+    eeSvg.transition().duration(480).call(eeZoom.transform, t);
+  } else {
+    eeSvg.call(eeZoom.transform, t);
+  }
+}
 
 function updateProjectionFit() {
   if (!mapContainerEl) return;
@@ -81,9 +156,9 @@ function updateProjectionFit() {
   eeSvg.attr('viewBox', `0 0 ${mapWidth} ${mapHeight}`);
 
   const isMob = mapWidth <= 768;
-  const padTop = isMob ? 56 : 84;
-  const padBottom = isMob ? 116 : 96;
-  const padSide = isMob ? 8 : 22;
+  const padTop = isMob ? 62 : 98;
+  const padBottom = isMob ? 120 : 112;
+  const padSide = isMob ? 6 : 16;
 
   eeProjection.fitExtent(
     [[padSide, padTop], [mapWidth - padSide, mapHeight - padBottom]],
@@ -94,20 +169,41 @@ function updateProjectionFit() {
   if (countriesSelection) {
     countriesSelection.attr('d', eePathGen);
   }
+  eeZoom.translateExtent([
+    [-mapWidth * 0.45, -mapHeight * 0.4],
+    [mapWidth * 1.45, mapHeight * 1.4]
+  ]);
+
+  if (isMob && !mobileInitialApplied && !hasUserInteracted) {
+    mobileInitialApplied = true;
+    applyMobileInitialFraming(false);
+  }
+  syncNodeRadiusCss(currentZoomK);
+
   if (regulationsData.length) {
     renderMarkers();
   }
 }
 
 const eeZoom = zoom()
-  .scaleExtent([1, 10])
+  .scaleExtent([0.9, 12])
+  .translateExtent([
+    [-mapWidth * 0.45, -mapHeight * 0.4],
+    [mapWidth * 1.45, mapHeight * 1.4]
+  ])
+  .on('start', (event) => {
+    if (event.sourceEvent) {
+      hasUserInteracted = true;
+    }
+  })
   .on('zoom', (event) => {
     currentZoomK = event.transform.k;
     eeViewport.attr('transform', event.transform.toString());
-    const invStroke = 0.72 / Math.pow(currentZoomK, 0.55);
-    eeCountriesGroup.selectAll('.ee-country').style('stroke-width', `${invStroke}px`);
-    const nodeScale = 1 / Math.pow(currentZoomK, 0.62);
-    eeNodesGroup.selectAll('.ee-node-scale').attr('transform', `scale(${nodeScale})`);
+    syncNodeRadiusCss(currentZoomK);
+  })
+  .on('end', () => {
+    const r = syncNodeRadiusCss(currentZoomK);
+    eeNodesGroup.selectAll('.ee-node').attr('r', r.toFixed(2));
   });
 
 eeSvg.call(eeZoom);
@@ -340,16 +436,17 @@ function getDensityColor(count) {
   return '#0ea5e9';
 }
 
-// Styling Equal Earth countries: default 'clean' mode has NO colored country fill
+// Styling Equal Earth countries: default 'clean' mode keeps continent outlines ultra-crisp
 function getCountryFill(feature) {
+  const light = isLightMode();
   if (currentMapMode === 'clean') {
-    return '#0d1628';
+    return light ? '#ffffff' : '#111c33';
   }
   const countryName = feature.properties.name;
   const canonical = resolveCanonicalCountry(countryName);
   const summary = countrySummary[canonical] || countrySummary[countryName] || countrySummary[feature.id];
 
-  if (!summary) return '#090f1d';
+  if (!summary) return light ? '#e2e8f0' : '#090f1d';
 
   if (currentMapMode === 'density') {
     const totalWithEu = summary.count + (summary.isEUMember ? 4 : 0);
@@ -363,22 +460,28 @@ function getCountryFill(feature) {
     else if (currentGlobalStatusFilter === 'proposed' && summary.proposed > 0) hasMatch = true;
     else if (currentGlobalStatusFilter === 'policy' && summary.policy > 0) hasMatch = true;
     else if (currentGlobalStatusFilter === 'banned' && summary.banned > 0) hasMatch = true;
-    if (!hasMatch) return '#090f1d';
+    if (!hasMatch) return light ? '#e2e8f0' : '#090f1d';
   }
   return getStatusColor(summary.overallStance);
 }
 
 function updateCountryStyles() {
   if (!countriesSelection) return;
+  const light = isLightMode();
   countriesSelection
     .attr('fill', d => getCountryFill(d))
     .attr('fill-opacity', d => {
-      if (currentMapMode === 'clean') return 0.92;
+      if (currentMapMode === 'clean') return 0.96;
       const canonical = resolveCanonicalCountry(d.properties.name);
       const summary = countrySummary[canonical] || countrySummary[d.properties.name] || countrySummary[d.id];
-      return summary ? 0.45 : 0.72;
+      return summary ? (light ? 0.62 : 0.45) : (light ? 0.85 : 0.72);
     })
-    .attr('stroke', () => (currentMapMode === 'clean' ? 'rgba(148, 163, 184, 0.28)' : 'rgba(255, 255, 255, 0.16)'));
+    .attr('stroke', () => {
+      if (light) {
+        return currentMapMode === 'clean' ? 'rgba(71, 85, 105, 0.45)' : 'rgba(51, 65, 85, 0.35)';
+      }
+      return currentMapMode === 'clean' ? 'rgba(148, 163, 184, 0.32)' : 'rgba(255, 255, 255, 0.16)';
+    });
 }
 
 // Check if a regulation passes current global filters (Sector, Year, Global Status, Risk Tag)
@@ -464,14 +567,13 @@ function hideMapTooltip() {
   if (mapTooltipEl) mapTooltipEl.classList.add('hidden');
 }
 
-// Render high-contrast animated SVG beacon nodes on the Equal Earth projection
+// Render crisp static single-circle SVG nodes on Equal Earth projection (zero continuous keyframes = 60fps zoom/pan)
 function renderMarkers() {
   eeNodesGroup.selectAll('*').remove();
 
   const buckets = new Map();
   const nodesData = [];
-  const baseRadius = mapWidth <= 640 ? 2.6 : 4.2;
-  const nodeScale = 1 / Math.pow(currentZoomK, 0.62);
+  const r = syncNodeRadiusCss(currentZoomK);
 
   regulationsData.forEach(reg => {
     const lon = Number(reg.lon);
@@ -491,7 +593,7 @@ function renderMarkers() {
     let y = pt[1];
     if (idx > 0) {
       const angle = idx * 2.399963;
-      const dist = 4.2 * Math.sqrt(idx);
+      const dist = 3.8 * Math.sqrt(idx);
       x += Math.cos(angle) * dist;
       y += Math.sin(angle) * dist;
     }
@@ -500,48 +602,30 @@ function renderMarkers() {
       reg,
       x,
       y,
-      color: getStatusColor(reg.status),
-      delay: ((idx * 0.37) % 2.4).toFixed(2)
+      color: getStatusColor(reg.status)
     });
   });
 
-  const groups = eeNodesGroup
-    .selectAll('.ee-node-group')
+  const nodes = eeNodesGroup
+    .selectAll('.ee-node')
     .data(nodesData, d => d.reg.id || `${d.reg.title}-${d.x.toFixed(1)}`)
     .enter()
-    .append('g')
-    .attr('class', 'ee-node-group')
-    .attr('transform', d => `translate(${d.x.toFixed(2)}, ${d.y.toFixed(2)})`);
-
-  const scales = groups
-    .append('g')
-    .attr('class', 'ee-node-scale')
-    .attr('transform', `scale(${nodeScale})`);
-
-  scales.append('circle')
-    .attr('class', 'ee-node-halo')
-    .attr('r', baseRadius * 2.15)
+    .append('circle')
+    .attr('class', d => `ee-node${currentSpecificReg && d.reg.id === currentSpecificReg.id ? ' is-selected' : ''}`)
+    .attr('vector-effect', 'non-scaling-stroke')
+    .attr('cx', d => d.x.toFixed(2))
+    .attr('cy', d => d.y.toFixed(2))
+    .attr('r', r.toFixed(2))
     .attr('fill', d => d.color);
 
-  scales.append('circle')
-    .attr('class', 'ee-node-pulse')
-    .attr('r', baseRadius * 1.55)
-    .attr('stroke', d => d.color)
-    .style('animation-delay', d => `${d.delay}s`);
-
-  scales.append('circle')
-    .attr('class', 'ee-node-core')
-    .attr('r', baseRadius)
-    .attr('fill', d => d.color);
-
-  groups
+  nodes
     .on('mouseenter', (event, d) => {
-      const r = d.reg;
-      const subLabel = r.subJurisdiction && r.subJurisdiction !== 'Federal / US' ? ` (${r.subJurisdiction})` : '';
+      const rItem = d.reg;
+      const subLabel = rItem.subJurisdiction && rItem.subJurisdiction !== 'Federal / US' ? ` (${rItem.subJurisdiction})` : '';
       showMapTooltip(
-        `<div style="font-weight:700; color:#38bdf8;">${escapeHtml(r.country || 'Global')}${escapeHtml(subLabel)}</div>
-         <div style="font-weight:600; color:#fff; margin-top:2px;">${escapeHtml(r.title)}</div>
-         <div style="font-size:0.7rem; color:#94a3b8; margin-top:3px;">${escapeHtml(r.status)} &bull; ${escapeHtml(r.legalForce || r.area || '')}</div>`,
+        `<div class="tt-country">${escapeHtml(rItem.country || 'Global')}${escapeHtml(subLabel)}</div>
+         <div class="tt-title">${escapeHtml(rItem.title)}</div>
+         <div class="tt-meta">${escapeHtml(rItem.status)} &bull; ${escapeHtml(rItem.legalForce || rItem.area || '')}</div>`,
         event
       );
     })
@@ -555,7 +639,9 @@ function renderMarkers() {
     .on('mouseleave', hideMapTooltip)
     .on('click', (event, d) => {
       event.stopPropagation();
+      hasUserInteracted = true;
       hideMapTooltip();
+      eeNodesGroup.selectAll('.ee-node').classed('is-selected', n => n.reg.id === d.reg.id);
       showPanelForRegion(d.reg.country || 'Global', d.reg, true);
     });
 
@@ -1140,9 +1226,18 @@ mapModeBtns.forEach(btn => {
 const zoomInBtn = document.getElementById('map-zoom-in');
 const zoomOutBtn = document.getElementById('map-zoom-out');
 const zoomResetBtn = document.getElementById('map-zoom-reset');
-if (zoomInBtn) zoomInBtn.addEventListener('click', () => eeSvg.transition().duration(280).call(eeZoom.scaleBy, 1.55));
-if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => eeSvg.transition().duration(280).call(eeZoom.scaleBy, 0.65));
-if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => eeSvg.transition().duration(480).call(eeZoom.transform, zoomIdentity));
+if (zoomInBtn) zoomInBtn.addEventListener('click', () => {
+  hasUserInteracted = true;
+  eeSvg.transition().duration(260).call(eeZoom.scaleBy, 1.55);
+});
+if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => {
+  hasUserInteracted = true;
+  eeSvg.transition().duration(260).call(eeZoom.scaleBy, 0.65);
+});
+if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => {
+  hasUserInteracted = true;
+  eeSvg.transition().duration(440).call(eeZoom.transform, zoomIdentity);
+});
 
 dockPills.forEach(pill => {
   pill.addEventListener('click', () => {
@@ -1198,6 +1293,7 @@ closePanelBtn.addEventListener('click', () => {
   infoPanel.classList.add('hidden');
   selectedRegion = null;
   currentSpecificReg = null;
+  eeNodesGroup.selectAll('.ee-node').classed('is-selected', false);
   dockPills.forEach(p => p.classList.remove('active'));
   updateUrlParams();
 });
@@ -1389,8 +1485,12 @@ function parseUrlParamsOnLoad() {
   }
   if (idParam) {
     const foundReg = regulationsData.find(r => r.id === idParam);
-    if (foundReg) showPanelForRegion(foundReg.country || 'Global', foundReg, true);
+    if (foundReg) {
+      hasUserInteracted = true;
+      showPanelForRegion(foundReg.country || 'Global', foundReg, true);
+    }
   } else if (countryParam) {
+    hasUserInteracted = true;
     showPanelForRegion(countryParam, null, true);
   }
 }
@@ -2076,8 +2176,9 @@ async function init() {
       .enter()
       .append('path')
       .attr('class', 'ee-country')
+      .attr('vector-effect', 'non-scaling-stroke')
       .attr('d', eePathGen)
-      .style('stroke-width', '0.72px')
+      .style('stroke-width', '0.75px')
       .each(function(d) {
         const name = d.properties && d.properties.name;
         const canonical = resolveCanonicalCountry(name);
@@ -2088,22 +2189,23 @@ async function init() {
       .on('mouseenter', function(event, d) {
         const canonical = resolveCanonicalCountry(d.properties.name);
         const summary = countrySummary[canonical] || countrySummary[d.properties.name];
+        const light = isLightMode();
         select(this)
-          .attr('fill', 'rgba(56, 189, 248, 0.16)')
-          .attr('stroke', '#38bdf8');
+          .attr('fill', light ? 'rgba(2, 132, 199, 0.18)' : 'rgba(56, 189, 248, 0.16)')
+          .attr('stroke', light ? '#0284c7' : '#38bdf8');
         if (summary) {
-          const euNote = summary.isEUMember ? `<div style="font-size:0.68rem; color:#60a5fa; margin-top:2px;">🇪🇺 + EU Supranational Laws Apply</div>` : '';
+          const euNote = summary.isEUMember ? `<div class="tt-eu">🇪🇺 + EU Supranational Laws Apply</div>` : '';
           showMapTooltip(
-            `<div style="font-weight:800; font-size:0.86rem; color:#fff;">${escapeHtml(canonical)}</div>
-             <div style="font-size:0.72rem; color:#38bdf8; margin-bottom:4px;">${escapeHtml(summary.overallStance)} &bull; Maturity: ${summary.maturityScore}/100</div>
-             <div style="font-size:0.72rem; color:#cbd5e1;">Tracked: <strong>${summary.count}</strong> (Enacted: ${summary.inEffect + summary.passed}, Proposed: ${summary.proposed})</div>
+            `<div class="tt-title">${escapeHtml(canonical)}</div>
+             <div class="tt-country">${escapeHtml(summary.overallStance)} &bull; Maturity: ${summary.maturityScore}/100</div>
+             <div class="tt-meta">Tracked: <strong>${summary.count}</strong> (Enacted: ${summary.inEffect + summary.passed}, Proposed: ${summary.proposed})</div>
              ${euNote}`,
             event
           );
         } else {
           showMapTooltip(
-            `<div style="font-weight:700; color:#e2e8f0;">${escapeHtml(canonical)}</div>
-             <div style="font-size:0.72rem; color:#94a3b8;">Click to inspect tracked status</div>`,
+            `<div class="tt-title">${escapeHtml(canonical)}</div>
+             <div class="tt-meta">Click to inspect tracked status</div>`,
             event
           );
         }
