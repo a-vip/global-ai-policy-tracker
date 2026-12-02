@@ -1,4 +1,8 @@
 import './style.css';
+import { geoEqualEarth, geoPath, geoGraticule10 } from 'd3-geo';
+import { select } from 'd3-selection';
+import { zoom, zoomIdentity } from 'd3-zoom';
+import 'd3-transition';
 
 // DOM Elements
 const infoPanel = document.getElementById('info-panel');
@@ -29,6 +33,8 @@ const timelineActiveBadge = document.getElementById('timeline-active-badge');
 const legendBtns = document.querySelectorAll('#interactive-legend .legend-item');
 const mapModeBtns = document.querySelectorAll('.map-mode-btn');
 const dockPills = document.querySelectorAll('.dock-pill');
+const mapContainerEl = document.getElementById('map');
+const mapTooltipEl = document.getElementById('map-tooltip');
 
 const shareRegionBtn = document.getElementById('share-region-btn');
 const exportRegionXlsBtn = document.getElementById('export-region-xls-btn');
@@ -36,53 +42,157 @@ const exportRegionCsvBtn = document.getElementById('export-region-csv-btn');
 const exportRegionJsonBtn = document.getElementById('export-region-json-btn');
 const exportAllXlsBtn = document.getElementById('export-all-xls-btn');
 const exportAllCsvBtn = document.getElementById('export-all-csv-btn');
-const exportAllJsonBtn = document.getElementById('export-all-json-btn');
+const exportAllJsonBtn = document.getElementById('export-all-csv-btn') ? document.getElementById('export-all-json-btn') : null;
 const panelDragHandle = document.getElementById('panel-drag-handle');
 
-// Map Initialization
-const map = L.map('map', {
-  center: [22, 10],
-  zoom: 2.5,
-  minZoom: 2,
-  maxBounds: [
-    [-85, -180],
-    [85, 180]
-  ],
-  maxBoundsViscosity: 1.0,
-  zoomControl: false,
-  attributionControl: false
-});
+// Equal Earth Map Engine State (D3 Geo + D3 Zoom)
+let mapWidth = mapContainerEl ? (mapContainerEl.clientWidth || 1200) : 1200;
+let mapHeight = mapContainerEl ? (mapContainerEl.clientHeight || 720) : 720;
+let currentZoomK = 1;
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_2lpu_1_f2c6edda75611222b49c9464', {
-  subdomains: 'abcd',
-  maxZoom: 19
-}).addTo(map);
+const eeSvg = select('#map')
+  .append('svg')
+  .attr('class', 'ee-map-svg')
+  .attr('width', '100%')
+  .attr('height', '100%')
+  .attr('viewBox', `0 0 ${mapWidth} ${mapHeight}`)
+  .attr('preserveAspectRatio', 'xMidYMid meet');
 
-L.control.zoom({ position: 'bottomleft' }).addTo(map);
+const eeDefs = eeSvg.append('defs');
+const oceanGrad = eeDefs.append('radialGradient')
+  .attr('id', 'ee-ocean-grad')
+  .attr('cx', '50%').attr('cy', '46%').attr('r', '62%');
+oceanGrad.append('stop').attr('offset', '0%').attr('stop-color', '#0a162d');
+oceanGrad.append('stop').attr('offset', '100%').attr('stop-color', '#030815');
+
+const eeViewport = eeSvg.append('g').attr('class', 'ee-viewport');
+const eeSpherePath = eeViewport.append('path').attr('class', 'ee-sphere').datum({ type: 'Sphere' });
+const eeGraticulePath = eeViewport.append('path').attr('class', 'ee-graticule').datum(geoGraticule10());
+const eeCountriesGroup = eeViewport.append('g').attr('class', 'ee-countries');
+const eeNodesGroup = eeViewport.append('g').attr('class', 'ee-nodes');
+
+const eeProjection = geoEqualEarth();
+const eePathGen = geoPath(eeProjection);
+
+function updateProjectionFit() {
+  if (!mapContainerEl) return;
+  mapWidth = Math.max(320, mapContainerEl.clientWidth || window.innerWidth);
+  mapHeight = Math.max(360, mapContainerEl.clientHeight || window.innerHeight);
+  eeSvg.attr('viewBox', `0 0 ${mapWidth} ${mapHeight}`);
+
+  const isMob = mapWidth <= 768;
+  const padTop = isMob ? 56 : 84;
+  const padBottom = isMob ? 116 : 96;
+  const padSide = isMob ? 8 : 22;
+
+  eeProjection.fitExtent(
+    [[padSide, padTop], [mapWidth - padSide, mapHeight - padBottom]],
+    { type: 'Sphere' }
+  );
+  eeSpherePath.attr('d', eePathGen);
+  eeGraticulePath.attr('d', eePathGen);
+  if (countriesSelection) {
+    countriesSelection.attr('d', eePathGen);
+  }
+  if (regulationsData.length) {
+    renderMarkers();
+  }
+}
+
+const eeZoom = zoom()
+  .scaleExtent([1, 10])
+  .on('zoom', (event) => {
+    currentZoomK = event.transform.k;
+    eeViewport.attr('transform', event.transform.toString());
+    const invStroke = 0.72 / Math.pow(currentZoomK, 0.55);
+    eeCountriesGroup.selectAll('.ee-country').style('stroke-width', `${invStroke}px`);
+    const nodeScale = 1 / Math.pow(currentZoomK, 0.62);
+    eeNodesGroup.selectAll('.ee-node-scale').attr('transform', `scale(${nodeScale})`);
+  });
+
+eeSvg.call(eeZoom);
 
 const colors = {
-  Banned: '#ef4444',
-  Proposed: '#eab308',
-  Policy: '#a855f7',
-  Passed: '#3b82f6',
+  Banned: '#f43f5e',
+  Proposed: '#facc15',
+  Policy: '#c084fc',
+  Passed: '#38bdf8',
   InEffect: '#10b981',
   Unregulated: '#475569',
-  Default: 'rgba(255,255,255,0.04)'
+  Default: 'rgba(15, 23, 42, 0.85)'
+};
+
+const MULTILATERAL_HUB_DEFS = {
+  'European Union': {
+    title: 'European Union (Supranational)',
+    region: 'Europe & Supranational',
+    coords: [9.0, 50.2],
+    zoom: 3.4,
+    match: (r) => r.country === 'European Union'
+  },
+  'United Nations': {
+    title: 'United Nations (UNGA, CCW GGE & UNIDIR)',
+    region: 'Multilateral / Geneva & New York',
+    coords: [6.14, 46.2],
+    zoom: 2.8,
+    match: (r) => /\b(united nations|unga|unidir|ccw|global digital compact|a_78_l\.49|a\/78\/l\.49)\b/i.test(`${r.title} ${r.subJurisdiction} ${r.description}`)
+  },
+  'Council of Europe': {
+    title: 'Council of Europe (CETS 225 & Conv. 108)',
+    region: 'Multilateral / Strasbourg',
+    coords: [7.75, 48.58],
+    zoom: 3.6,
+    match: (r) => /council of europe|framework convention|convention 108/i.test(`${r.title} ${r.subJurisdiction} ${r.description}`)
+  },
+  'African Union': {
+    title: 'African Union Continental Strategy',
+    region: 'Africa & AUDA-NEPAD',
+    coords: [22.0, 2.0],
+    zoom: 2.6,
+    match: (r) => r.country === 'African Union'
+  },
+  'OECD': {
+    title: 'OECD & GPAI Principles',
+    region: 'Intergovernmental / Paris',
+    coords: [2.35, 48.85],
+    zoom: 3.2,
+    match: (r) => /\b(oecd|gpai)\b/i.test(`${r.title} ${r.subJurisdiction} ${r.description} ${r.area}`)
+  },
+  'G7': {
+    title: 'G7 Hiroshima AI Process & Code of Conduct',
+    region: 'G7 Multilateral Framework',
+    coords: [132.45, 34.38],
+    zoom: 3.1,
+    match: (r) => /\b(g7|hiroshima)\b/i.test(`${r.title} ${r.subJurisdiction} ${r.description}`)
+  },
+  'Global Summits': {
+    title: 'Global AI Summits & Historic Treaties',
+    region: 'International Summits & Treaties',
+    coords: [12.0, 28.0],
+    zoom: 1.9,
+    match: (r) => r.country === 'Global' || /\b(bletchley|seoul|reaim|martens|geneva conventions|losing humanity)\b/i.test(`${r.title} ${r.subJurisdiction}`)
+  },
+  'United States': {
+    title: 'United States (Federal & 50 States)',
+    region: 'North America',
+    coords: [-96.5, 38.5],
+    zoom: 2.8,
+    match: (r) => r.country === 'United States'
+  }
 };
 
 // Global App State
 let regulationsData = [];
 let countrySummary = {};
-let geojsonLayer = null;
-let countryLayersMap = {};
-let markersLayer = L.layerGroup().addTo(map);
+let countriesSelection = null;
+let countryFeatureMap = {};
 
 let currentFilter = 'all';            // Panel status tab
 let currentGlobalStatusFilter = 'all'; // Map legend status filter
 let currentSectorFilter = 'all';      // Sector dropdown
 let currentYearFilter = 'all';        // Timeline year scrubber
 let currentRiskFilter = 'all';        // Substantive risk domain filter
-let currentMapMode = 'stance';        // 'stance' | 'density'
+let currentMapMode = 'clean';         // 'clean' (default Equal Earth, zero fill) | 'stance' | 'density'
 
 let selectedRegion = null;
 let currentSpecificReg = null;
@@ -230,33 +340,22 @@ function getDensityColor(count) {
   return '#0ea5e9';
 }
 
-// Styling features based on policy status or density mode
-function getFeatureStyle(feature) {
-  const countryName = feature.properties.name;
-  const summary = countrySummary[countryName] || countrySummary[feature.id];
-
-  if (!summary) {
-    return {
-      fillColor: colors.Default,
-      weight: 0.6,
-      opacity: 0.4,
-      color: '#1e293b',
-      fillOpacity: 0.35
-    };
+// Styling Equal Earth countries: default 'clean' mode has NO colored country fill
+function getCountryFill(feature) {
+  if (currentMapMode === 'clean') {
+    return '#0d1628';
   }
+  const countryName = feature.properties.name;
+  const canonical = resolveCanonicalCountry(countryName);
+  const summary = countrySummary[canonical] || countrySummary[countryName] || countrySummary[feature.id];
+
+  if (!summary) return '#090f1d';
 
   if (currentMapMode === 'density') {
     const totalWithEu = summary.count + (summary.isEUMember ? 4 : 0);
-    return {
-      fillColor: getDensityColor(totalWithEu),
-      weight: 0.8,
-      opacity: 0.7,
-      color: 'rgba(255,255,255,0.18)',
-      fillOpacity: 0.68
-    };
+    return getDensityColor(totalWithEu);
   }
 
-  // If global status filter is active, dim countries that don't have that status
   if (currentGlobalStatusFilter !== 'all') {
     let hasMatch = false;
     if (currentGlobalStatusFilter === 'in-effect' && (summary.inEffect > 0 || summary.isEUMember)) hasMatch = true;
@@ -264,26 +363,22 @@ function getFeatureStyle(feature) {
     else if (currentGlobalStatusFilter === 'proposed' && summary.proposed > 0) hasMatch = true;
     else if (currentGlobalStatusFilter === 'policy' && summary.policy > 0) hasMatch = true;
     else if (currentGlobalStatusFilter === 'banned' && summary.banned > 0) hasMatch = true;
-
-    if (!hasMatch) {
-      return {
-        fillColor: 'rgba(255,255,255,0.02)',
-        weight: 0.5,
-        opacity: 0.3,
-        color: '#1e293b',
-        fillOpacity: 0.15
-      };
-    }
+    if (!hasMatch) return '#090f1d';
   }
+  return getStatusColor(summary.overallStance);
+}
 
-  const fillColor = getStatusColor(summary.overallStance);
-  return {
-    fillColor,
-    weight: 0.7,
-    opacity: 0.6,
-    color: 'rgba(255,255,255,0.12)',
-    fillOpacity: 0.52
-  };
+function updateCountryStyles() {
+  if (!countriesSelection) return;
+  countriesSelection
+    .attr('fill', d => getCountryFill(d))
+    .attr('fill-opacity', d => {
+      if (currentMapMode === 'clean') return 0.92;
+      const canonical = resolveCanonicalCountry(d.properties.name);
+      const summary = countrySummary[canonical] || countrySummary[d.properties.name] || countrySummary[d.id];
+      return summary ? 0.45 : 0.72;
+    })
+    .attr('stroke', () => (currentMapMode === 'clean' ? 'rgba(148, 163, 184, 0.28)' : 'rgba(255, 255, 255, 0.16)'));
 }
 
 // Check if a regulation passes current global filters (Sector, Year, Global Status, Risk Tag)
@@ -354,122 +449,181 @@ function updateHeaderHUD() {
   if (elPol) elPol.textContent = `(${pol})`;
 }
 
-// Render pulsing markers for specific coordinates based on active filters
+function showMapTooltip(html, event) {
+  if (!mapTooltipEl || !mapContainerEl) return;
+  mapTooltipEl.innerHTML = html;
+  mapTooltipEl.classList.remove('hidden');
+  const rect = mapContainerEl.getBoundingClientRect();
+  const x = Math.min(rect.width - 285, Math.max(12, event.clientX - rect.left + 14));
+  const y = Math.min(rect.height - 95, Math.max(12, event.clientY - rect.top - 16));
+  mapTooltipEl.style.left = `${x}px`;
+  mapTooltipEl.style.top = `${y}px`;
+}
+
+function hideMapTooltip() {
+  if (mapTooltipEl) mapTooltipEl.classList.add('hidden');
+}
+
+// Render high-contrast animated SVG beacon nodes on the Equal Earth projection
 function renderMarkers() {
-  markersLayer.clearLayers();
+  eeNodesGroup.selectAll('*').remove();
+
+  const buckets = new Map();
+  const nodesData = [];
+  const baseRadius = mapWidth <= 640 ? 3.8 : 4.6;
+  const nodeScale = 1 / Math.pow(currentZoomK, 0.62);
 
   regulationsData.forEach(reg => {
-    if (reg.lat && reg.lon) {
-      if (!passesGlobalFilters(reg)) return;
+    const lon = Number(reg.lon);
+    const lat = Number(reg.lat);
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) return;
+    if (!passesGlobalFilters(reg)) return;
 
-      const statusClass = getStatusClass(reg.status);
-      const icon = L.divIcon({
-        className: `pulse-marker ${statusClass}`,
-        iconSize: [14, 14],
-        iconAnchor: [7, 7],
-        tooltipAnchor: [10, 0]
-      });
+    const pt = eeProjection([lon, lat]);
+    if (!pt || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) return;
 
-      const subLabel = reg.subJurisdiction && reg.subJurisdiction !== 'Federal / US' ? ` (${reg.subJurisdiction})` : '';
-      const marker = L.marker([reg.lat, reg.lon], { icon }).bindTooltip(
-        `<div style="font-weight:700; color:#38bdf8;">${escapeHtml(reg.country || 'Global')}${escapeHtml(subLabel)}</div>
-         <div style="font-weight:600; color:#fff; max-width:260px; white-space:normal;">${escapeHtml(reg.title)}</div>
-         <div style="font-size:0.7rem; color:#94a3b8; margin-top:2px;">${escapeHtml(reg.status)} &bull; ${escapeHtml(reg.legalForce || reg.area)}</div>`,
-        { className: 'country-hover-tooltip' }
-      );
-      marker.on('click', () => {
-        showPanelForRegion(reg.country || 'Global', reg, true);
-      });
-      markersLayer.addLayer(marker);
+    // Deterministic golden-angle micro-spiral dispersion so overlapping nodes remain selectable
+    const key = `${lon.toFixed(2)},${lat.toFixed(2)}`;
+    const idx = buckets.get(key) || 0;
+    buckets.set(key, idx + 1);
+
+    let x = pt[0];
+    let y = pt[1];
+    if (idx > 0) {
+      const angle = idx * 2.399963;
+      const dist = 4.2 * Math.sqrt(idx);
+      x += Math.cos(angle) * dist;
+      y += Math.sin(angle) * dist;
     }
+
+    nodesData.push({
+      reg,
+      x,
+      y,
+      color: getStatusColor(reg.status),
+      delay: ((idx * 0.37) % 2.4).toFixed(2)
+    });
   });
 
-  if (geojsonLayer) {
-    geojsonLayer.setStyle(getFeatureStyle);
-  }
+  const groups = eeNodesGroup
+    .selectAll('.ee-node-group')
+    .data(nodesData, d => d.reg.id || `${d.reg.title}-${d.x.toFixed(1)}`)
+    .enter()
+    .append('g')
+    .attr('class', 'ee-node-group')
+    .attr('transform', d => `translate(${d.x.toFixed(2)}, ${d.y.toFixed(2)})`);
+
+  const scales = groups
+    .append('g')
+    .attr('class', 'ee-node-scale')
+    .attr('transform', `scale(${nodeScale})`);
+
+  scales.append('circle')
+    .attr('class', 'ee-node-halo')
+    .attr('r', baseRadius * 2.15)
+    .attr('fill', d => d.color);
+
+  scales.append('circle')
+    .attr('class', 'ee-node-pulse')
+    .attr('r', baseRadius * 1.55)
+    .attr('stroke', d => d.color)
+    .style('animation-delay', d => `${d.delay}s`);
+
+  scales.append('circle')
+    .attr('class', 'ee-node-core')
+    .attr('r', baseRadius)
+    .attr('fill', d => d.color);
+
+  groups
+    .on('mouseenter', (event, d) => {
+      const r = d.reg;
+      const subLabel = r.subJurisdiction && r.subJurisdiction !== 'Federal / US' ? ` (${r.subJurisdiction})` : '';
+      showMapTooltip(
+        `<div style="font-weight:700; color:#38bdf8;">${escapeHtml(r.country || 'Global')}${escapeHtml(subLabel)}</div>
+         <div style="font-weight:600; color:#fff; margin-top:2px;">${escapeHtml(r.title)}</div>
+         <div style="font-size:0.7rem; color:#94a3b8; margin-top:3px;">${escapeHtml(r.status)} &bull; ${escapeHtml(r.legalForce || r.area || '')}</div>`,
+        event
+      );
+    })
+    .on('mousemove', (event) => {
+      if (mapTooltipEl && !mapTooltipEl.classList.contains('hidden')) {
+        const rect = mapContainerEl.getBoundingClientRect();
+        mapTooltipEl.style.left = `${Math.min(rect.width - 285, Math.max(12, event.clientX - rect.left + 14))}px`;
+        mapTooltipEl.style.top = `${Math.min(rect.height - 95, Math.max(12, event.clientY - rect.top - 16))}px`;
+      }
+    })
+    .on('mouseleave', hideMapTooltip)
+    .on('click', (event, d) => {
+      event.stopPropagation();
+      hideMapTooltip();
+      showPanelForRegion(d.reg.country || 'Global', d.reg, true);
+    });
+
+  updateCountryStyles();
   updateHeaderHUD();
 }
 
-// Interaction Listeners for Polygons
-function onEachFeature(feature, layer) {
-  const countryName = feature.properties.name;
-  const canonical = resolveCanonicalCountry(countryName);
-  if (countryName) countryLayersMap[countryName.toLowerCase()] = layer;
-  if (canonical) countryLayersMap[canonical.toLowerCase()] = layer;
-  if (feature.id) countryLayersMap[String(feature.id).toLowerCase()] = layer;
-
-  const summary = countrySummary[canonical] || countrySummary[countryName];
-  if (summary) {
-    const euNote = summary.isEUMember ? `<div style="font-size:0.68rem; color:#60a5fa; margin-top:2px;">🇪🇺 + EU Supranational Laws Apply</div>` : '';
-    layer.bindTooltip(
-      `<div style="font-weight:800; font-size:0.86rem; color:#fff;">${escapeHtml(canonical)}</div>
-       <div style="font-size:0.72rem; color:#38bdf8; margin-bottom:4px;">${escapeHtml(summary.overallStance)} &bull; Maturity: ${summary.maturityScore}/100</div>
-       <div style="font-size:0.72rem; color:#cbd5e1;">Tracked: <strong>${summary.count}</strong> (Enacted: ${summary.inEffect + summary.passed}, Proposed: ${summary.proposed})</div>
-       ${euNote}`,
-      { sticky: true, className: 'country-hover-tooltip' }
-    );
-  }
-
-  layer.on({
-    mouseover: (e) => {
-      e.target.setStyle({
-        weight: 2,
-        color: '#38bdf8',
-        opacity: 1,
-        fillOpacity: 0.78
-      });
-    },
-    mouseout: (e) => {
-      geojsonLayer.resetStyle(e.target);
-    },
-    click: () => {
-      showPanelForRegion(canonical, null, true);
-    }
-  });
+function flyToCoords(lon, lat, scale = 3.2) {
+  const pt = eeProjection([lon, lat]);
+  if (!pt) return;
+  const tx = mapWidth * (selectedRegion ? 0.36 : 0.5) - pt[0] * scale;
+  const ty = mapHeight * 0.5 - pt[1] * scale;
+  eeSvg.transition().duration(750).call(
+    eeZoom.transform,
+    zoomIdentity.translate(tx, ty).scale(scale)
+  );
 }
 
-// Camera Fly-To & Country Centering
+// Camera Fly-To & Country Centering on Equal Earth
 function focusOnRegion(regionName, specificReg = null) {
-  if (specificReg && specificReg.lat && specificReg.lon) {
-    map.flyTo([specificReg.lat, specificReg.lon], 6, { duration: 1.1, easeLinearity: 0.25 });
+  if (specificReg && Number.isFinite(Number(specificReg.lat)) && Number.isFinite(Number(specificReg.lon))) {
+    flyToCoords(Number(specificReg.lon), Number(specificReg.lat), 4.5);
+    return;
+  }
+
+  if (MULTILATERAL_HUB_DEFS[regionName]) {
+    const def = MULTILATERAL_HUB_DEFS[regionName];
+    flyToCoords(def.coords[0], def.coords[1], def.zoom);
     return;
   }
 
   const canonical = resolveCanonicalCountry(regionName);
-  if (canonical === 'European Union') {
-    map.flyTo([50.8503, 10.3517], 4, { duration: 1.1 });
+  if (MULTILATERAL_HUB_DEFS[canonical]) {
+    const def = MULTILATERAL_HUB_DEFS[canonical];
+    flyToCoords(def.coords[0], def.coords[1], def.zoom);
     return;
   }
   if (canonical === 'Global') {
-    map.flyTo([25, 10], 2.5, { duration: 1.1 });
-    return;
-  }
-  if (canonical === 'African Union') {
-    map.flyTo([2.0, 20.0], 3.5, { duration: 1.1 });
-    return;
-  }
-  if (canonical === 'United States') {
-    map.flyTo([38.5, -96.5], 4, { duration: 1.1 });
+    eeSvg.transition().duration(700).call(eeZoom.transform, zoomIdentity);
     return;
   }
 
   const norm = canonical.toLowerCase();
-  const layer = countryLayersMap[norm] || countryLayersMap[(regionName || '').toLowerCase()];
-  if (layer && layer.getBounds) {
+  const feature = countryFeatureMap[norm] || countryFeatureMap[(regionName || '').toLowerCase()];
+  if (feature) {
     try {
-      const bounds = layer.getBounds();
-      if (bounds.isValid()) {
-        map.flyToBounds(bounds, { padding: [70, 70], maxZoom: 5.5, duration: 1.1 });
-      }
+      const b = eePathGen.bounds(feature);
+      const dx = Math.max(18, b[1][0] - b[0][0]);
+      const dy = Math.max(18, b[1][1] - b[0][1]);
+      const x = (b[0][0] + b[1][0]) / 2;
+      const y = (b[0][1] + b[1][1]) / 2;
+      const scale = Math.max(1.2, Math.min(5.5, 0.52 / Math.max(dx / mapWidth, dy / mapHeight)));
+      const tx = mapWidth * 0.36 - scale * x;
+      const ty = mapHeight * 0.5 - scale * y;
+      eeSvg.transition().duration(750).call(
+        eeZoom.transform,
+        zoomIdentity.translate(tx, ty).scale(scale)
+      );
     } catch {
       // ignore bounds error
     }
   }
 }
 
-// Show Panel for Jurisdiction or Specific Regulation
+// Show Panel for Jurisdiction, Multilateral Hub, or Specific Regulation
 function showPanelForRegion(rawRegionName, specificReg = null, shouldFly = false, presetSubJur = 'all') {
-  const canonicalRegion = resolveCanonicalCountry(rawRegionName);
+  const hubDef = MULTILATERAL_HUB_DEFS[rawRegionName] || null;
+  const canonicalRegion = hubDef ? rawRegionName : resolveCanonicalCountry(rawRegionName);
   selectedRegion = canonicalRegion;
   currentSpecificReg = specificReg;
   currentSubJurisdiction = presetSubJur || 'all';
@@ -477,25 +631,36 @@ function showPanelForRegion(rawRegionName, specificReg = null, shouldFly = false
   if (panelSearchInputEl) panelSearchInputEl.value = '';
 
   // Highlight active multilateral dock pill if applicable
-  dockPills.forEach(p => p.classList.toggle('active', p.dataset.hub === canonicalRegion));
+  dockPills.forEach(p => p.classList.toggle('active', p.dataset.hub === canonicalRegion || p.dataset.hub === rawRegionName));
 
-  const summary = countrySummary[canonicalRegion];
+  const summary = !hubDef ? countrySummary[canonicalRegion] : countrySummary[canonicalRegion];
 
   // Populate Header
-  panelTitleEl.textContent = specificReg ? specificReg.title : canonicalRegion;
+  panelTitleEl.textContent = specificReg ? specificReg.title : (hubDef ? hubDef.title : canonicalRegion);
   if (panelRegionTagEl) {
-    panelRegionTagEl.textContent = summary ? summary.region : (specificReg ? specificReg.region : 'International');
+    panelRegionTagEl.textContent = hubDef ? hubDef.region : (summary ? summary.region : (specificReg ? specificReg.region : 'International'));
   }
   if (panelMaturityBadgeEl) {
-    if (summary && summary.maturityScore) {
+    if (summary && summary.maturityScore && !hubDef) {
       panelMaturityBadgeEl.textContent = `Maturity Index: ${summary.maturityScore}/100`;
+      panelMaturityBadgeEl.style.display = 'inline-block';
+    } else if (hubDef) {
+      panelMaturityBadgeEl.textContent = 'Multilateral / Treaty Hub';
       panelMaturityBadgeEl.style.display = 'inline-block';
     } else {
       panelMaturityBadgeEl.style.display = 'none';
     }
   }
 
-  if (summary && !specificReg) {
+  if (hubDef && !specificReg) {
+    overallStatusEl.textContent = 'Multilateral Framework';
+    overallStatusEl.style.backgroundColor = '#6366f1';
+    overallStatusEl.style.color = '#fff';
+    if (panelTopSectorEl) {
+      panelTopSectorEl.textContent = 'Treaties, Resolutions & Principles';
+      panelTopSectorEl.style.display = 'inline-block';
+    }
+  } else if (summary && !specificReg) {
     overallStatusEl.textContent = summary.overallStance;
     overallStatusEl.style.backgroundColor = getStatusColor(summary.overallStance);
     overallStatusEl.style.color = '#fff';
@@ -520,18 +685,18 @@ function showPanelForRegion(rawRegionName, specificReg = null, shouldFly = false
 
   // Show/Hide EU Member State Supranational Toggle Banner
   if (euMemberBannerEl) {
-    if (summary && summary.isEUMember && canonicalRegion !== 'European Union') {
+    if (!hubDef && summary && summary.isEUMember && canonicalRegion !== 'European Union') {
       euMemberBannerEl.classList.remove('hidden');
     } else {
       euMemberBannerEl.classList.add('hidden');
     }
   }
 
-  // Populate Sub-Jurisdiction Dropdown (e.g. US States, Canadian Provinces, Multilateral Bodies)
+  // Populate Sub-Jurisdiction Dropdown
   if (subjurisdictionWrapEl && subjurisdictionSelectEl) {
     const subJurCounts = summary && summary.subJurisdictions ? summary.subJurisdictions : {};
     const subKeys = Object.keys(subJurCounts).sort((a, b) => subJurCounts[b] - subJurCounts[a]);
-    if (subKeys.length > 1 && !specificReg) {
+    if (!hubDef && subKeys.length > 1 && !specificReg) {
       subjurisdictionWrapEl.classList.remove('hidden');
       subjurisdictionSelectEl.innerHTML = `<option value="all">All ${escapeHtml(canonicalRegion)} Jurisdictions (${summary.count})</option>` +
         subKeys.map(k => `<option value="${escapeHtml(k)}" ${k === currentSubJurisdiction ? 'selected' : ''}>${escapeHtml(k)} (${subJurCounts[k]})</option>`).join('');
@@ -549,9 +714,38 @@ function showPanelForRegion(rawRegionName, specificReg = null, shouldFly = false
   updateUrlParams();
 }
 
-// Get filtered regulations for current active region
+// Get filtered regulations for current active region or multilateral hub
 function getFilteredRegulations() {
   if (!selectedRegion) return [];
+
+  const hubDef = MULTILATERAL_HUB_DEFS[selectedRegion];
+  if (hubDef) {
+    let baseList = regulationsData.filter(hubDef.match);
+    let list = baseList.filter(passesGlobalFilters);
+    const totalInScope = list.length;
+    const enactedInScope = list.filter(r => {
+      const sc = getStatusClass(r.status);
+      return sc === 'in-effect' || sc === 'passed';
+    }).length;
+    const proposedInScope = list.filter(r => getStatusClass(r.status) === 'proposed').length;
+    const rateInScope = totalInScope > 0 ? Math.round((enactedInScope / totalInScope) * 100) : 0;
+    if (statTotalEl) statTotalEl.textContent = totalInScope;
+    if (statEnactedPanelEl) statEnactedPanelEl.textContent = enactedInScope;
+    if (statProposedPanelEl) statProposedPanelEl.textContent = proposedInScope;
+    if (statRatePanelEl) statRatePanelEl.textContent = `${rateInScope}%`;
+    if (currentFilter !== 'all') {
+      list = list.filter(r => getStatusClass(r.status) === currentFilter);
+    }
+    if (currentPanelSearch.trim().length > 0) {
+      const q = currentPanelSearch.trim().toLowerCase();
+      list = list.filter(r =>
+        (r.title || '').toLowerCase().includes(q) ||
+        (r.description || '').toLowerCase().includes(q) ||
+        (r.subJurisdiction || '').toLowerCase().includes(q)
+      );
+    }
+    return list;
+  }
 
   const canonical = resolveCanonicalCountry(selectedRegion);
   const summary = countrySummary[canonical];
@@ -932,15 +1126,23 @@ mapModeBtns.forEach(btn => {
     mapModeBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentMapMode = btn.dataset.mapMode;
-    if (geojsonLayer) geojsonLayer.setStyle(getFeatureStyle);
-    showToast(
-      currentMapMode === 'density'
-        ? 'Heatmap Mode: Countries colored by legislative volume'
-        : 'Stance Mode: Countries colored by highest enacted status',
-      'fa-map'
-    );
+    updateCountryStyles();
+    const labels = {
+      clean: 'Nodes View: Equal Earth globe with interactive policy beacons',
+      stance: 'Stance Mode: Countries shaded by highest enacted status',
+      density: 'Heatmap Mode: Countries shaded by legislative volume'
+    };
+    showToast(labels[currentMapMode] || labels.clean, 'fa-map');
   });
 });
+
+// Zoom Controls Wiring
+const zoomInBtn = document.getElementById('map-zoom-in');
+const zoomOutBtn = document.getElementById('map-zoom-out');
+const zoomResetBtn = document.getElementById('map-zoom-reset');
+if (zoomInBtn) zoomInBtn.addEventListener('click', () => eeSvg.transition().duration(280).call(eeZoom.scaleBy, 1.55));
+if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => eeSvg.transition().duration(280).call(eeZoom.scaleBy, 0.65));
+if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => eeSvg.transition().duration(480).call(eeZoom.transform, zoomIdentity));
 
 dockPills.forEach(pill => {
   pill.addEventListener('click', () => {
@@ -1866,16 +2068,72 @@ async function init() {
     countrySummary = await sumRes.json();
     const geoData = await geoRes.json();
 
-    geojsonLayer = L.geoJSON(geoData, {
-      style: getFeatureStyle,
-      onEachFeature
-    }).addTo(map);
+    updateProjectionFit();
+
+    countriesSelection = eeCountriesGroup
+      .selectAll('.ee-country')
+      .data(geoData.features)
+      .enter()
+      .append('path')
+      .attr('class', 'ee-country')
+      .attr('d', eePathGen)
+      .style('stroke-width', '0.72px')
+      .each(function(d) {
+        const name = d.properties && d.properties.name;
+        const canonical = resolveCanonicalCountry(name);
+        if (name) countryFeatureMap[name.toLowerCase()] = d;
+        if (canonical) countryFeatureMap[canonical.toLowerCase()] = d;
+        if (d.id) countryFeatureMap[String(d.id).toLowerCase()] = d;
+      })
+      .on('mouseenter', function(event, d) {
+        const canonical = resolveCanonicalCountry(d.properties.name);
+        const summary = countrySummary[canonical] || countrySummary[d.properties.name];
+        select(this)
+          .attr('fill', 'rgba(56, 189, 248, 0.16)')
+          .attr('stroke', '#38bdf8');
+        if (summary) {
+          const euNote = summary.isEUMember ? `<div style="font-size:0.68rem; color:#60a5fa; margin-top:2px;">🇪🇺 + EU Supranational Laws Apply</div>` : '';
+          showMapTooltip(
+            `<div style="font-weight:800; font-size:0.86rem; color:#fff;">${escapeHtml(canonical)}</div>
+             <div style="font-size:0.72rem; color:#38bdf8; margin-bottom:4px;">${escapeHtml(summary.overallStance)} &bull; Maturity: ${summary.maturityScore}/100</div>
+             <div style="font-size:0.72rem; color:#cbd5e1;">Tracked: <strong>${summary.count}</strong> (Enacted: ${summary.inEffect + summary.passed}, Proposed: ${summary.proposed})</div>
+             ${euNote}`,
+            event
+          );
+        } else {
+          showMapTooltip(
+            `<div style="font-weight:700; color:#e2e8f0;">${escapeHtml(canonical)}</div>
+             <div style="font-size:0.72rem; color:#94a3b8;">Click to inspect tracked status</div>`,
+            event
+          );
+        }
+      })
+      .on('mousemove', (event) => {
+        if (mapTooltipEl && !mapTooltipEl.classList.contains('hidden')) {
+          const rect = mapContainerEl.getBoundingClientRect();
+          mapTooltipEl.style.left = `${Math.min(rect.width - 285, Math.max(12, event.clientX - rect.left + 14))}px`;
+          mapTooltipEl.style.top = `${Math.min(rect.height - 95, Math.max(12, event.clientY - rect.top - 16))}px`;
+        }
+      })
+      .on('mouseleave', () => {
+        hideMapTooltip();
+        updateCountryStyles();
+      })
+      .on('click', (event, d) => {
+        hideMapTooltip();
+        const canonical = resolveCanonicalCountry(d.properties.name);
+        showPanelForRegion(canonical, null, true);
+      });
+
+    if (typeof ResizeObserver !== 'undefined' && mapContainerEl) {
+      const ro = new ResizeObserver(() => updateProjectionFit());
+      ro.observe(mapContainerEl);
+    }
 
     renderMarkers();
     computeAreaStats();
     renderStatsModal(false);
     parseUrlParamsOnLoad();
-    setTimeout(() => map.invalidateSize(), 150);
   } catch (err) {
     console.error('Failed to load map data:', err);
   }

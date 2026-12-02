@@ -5,16 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Global AI Policy Tracker | International AI Legislation & Governance Intelligence | Avi Perera</title>
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script type="module" crossorigin src="/global-ai-policy-tracker/assets/index-BMQj-Cql.js"></script>
-    <link rel="stylesheet" crossorigin href="/global-ai-policy-tracker/assets/index-thz90I7t.css">
+    <script type="module" crossorigin src="/global-ai-policy-tracker/assets/index-gmknHyZP.js"></script>
+    <link rel="stylesheet" crossorigin href="/global-ai-policy-tracker/assets/index-sqLUuxvd.css">
   </head>
   <body>
     <div id="app-container">
@@ -75,7 +73,10 @@
 
             <!-- Map Mode Toggle -->
             <div class="map-mode-toggle" role="group" aria-label="Map Visualization Mode">
-              <button class="map-mode-btn active" data-map-mode="stance" title="Color countries by highest enacted regulatory status">
+              <button class="map-mode-btn active" data-map-mode="clean" title="Clean Equal Earth globe highlighting interactive policy nodes (no country color fill)">
+                <i class="fas fa-circle-nodes"></i> Nodes
+              </button>
+              <button class="map-mode-btn" data-map-mode="stance" title="Color countries by highest enacted regulatory status">
                 <i class="fas fa-shield-alt"></i> Stance
               </button>
               <button class="map-mode-btn" data-map-mode="density" title="Color countries by volume of tracked AI legislation">
@@ -116,21 +117,43 @@
       </header>
 
       <main>
-        <div id="map"></div>
+        <div id="map" role="region" aria-label="Equal Earth AI Policy World Map"></div>
 
-        <!-- Floating Supranational & Multilateral Quick-Access Dock -->
+        <!-- Floating Hover Tooltip -->
+        <div id="map-tooltip" class="ee-tooltip hidden" role="tooltip"></div>
+
+        <!-- Custom Zoom Controls (Desktop Bottom-Left / Mobile Bottom-Right clear of Dock) -->
+        <div class="ee-zoom-controls" role="group" aria-label="Map Zoom Controls">
+          <button type="button" id="map-zoom-in" title="Zoom In" aria-label="Zoom In"><i class="fas fa-plus"></i></button>
+          <button type="button" id="map-zoom-out" title="Zoom Out" aria-label="Zoom Out"><i class="fas fa-minus"></i></button>
+          <button type="button" id="map-zoom-reset" title="Reset Global Equal Earth View" aria-label="Reset View"><i class="fas fa-compress-arrows-alt"></i></button>
+        </div>
+
+        <!-- Floating Supranational & Multilateral Quick-Access Dock (8 Hubs) -->
         <div class="supranational-dock" id="supranational-dock">
           <span class="dock-label"><i class="fas fa-globe"></i> Multilateral Hubs:</span>
           <button class="dock-pill" data-hub="European Union" title="View European Union Supranational Laws (EU AI Act, GDPR, Cyber Resilience Act)">
             🇪🇺 European Union
           </button>
-          <button class="dock-pill" data-hub="Global" title="View UN Resolutions, CoE Treaty, OECD, G7 & Global Frameworks">
-            🇺🇳 UN &amp; Treaties
+          <button class="dock-pill" data-hub="United Nations" title="View UNGA Resolutions, UN CCW GGE on LAWS &amp; UNIDIR Initiatives">
+            🇺🇳 United Nations
           </button>
-          <button class="dock-pill" data-hub="African Union" title="View African Union Continental AI Strategy & Resolutions">
+          <button class="dock-pill" data-hub="Council of Europe" title="View Council of Europe AI Framework Convention (CETS 225) &amp; Convention 108">
+            🏛️ Council of Europe
+          </button>
+          <button class="dock-pill" data-hub="African Union" title="View African Union Continental AI Strategy &amp; AUDA-NEPAD Roadmap">
             🌍 African Union
           </button>
-          <button class="dock-pill" data-hub="United States" title="View United States Federal & 50-State AI Legislation">
+          <button class="dock-pill" data-hub="OECD" title="View OECD AI Principles &amp; Intergovernmental Benchmarks">
+            🌐 OECD
+          </button>
+          <button class="dock-pill" data-hub="G7" title="View G7 Hiroshima AI Process &amp; International Code of Conduct">
+            🇯🇵 G7 Hiroshima
+          </button>
+          <button class="dock-pill" data-hub="Global Summits" title="View Bletchley, Seoul, REAIM &amp; Historic IHL Frameworks">
+            🤝 Global Summits
+          </button>
+          <button class="dock-pill" data-hub="United States" title="View United States Federal &amp; 50-State AI Legislation">
             🇺🇸 US Federal &amp; States
           </button>
         </div>
@@ -572,7 +595,5 @@
       </div>
     </div>
 
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   </body>
 </html>
