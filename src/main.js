@@ -95,7 +95,7 @@ function syncNodeRadiusCss(k = currentZoomK) {
 }
 
 function applyTrackerTheme(theme) {
-  const next = theme === 'light' ? 'light' : 'dark';
+  const next = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', next);
   try {
     localStorage.setItem('avi-theme', next);
@@ -124,7 +124,7 @@ window.addEventListener('storage', (event) => {
     applyTrackerTheme(event.newValue);
   }
 });
-applyTrackerTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+applyTrackerTheme(document.documentElement.getAttribute('data-theme') || 'light');
 
 function applyMobileInitialFraming(animate = false) {
   if (mapWidth > 768) {
