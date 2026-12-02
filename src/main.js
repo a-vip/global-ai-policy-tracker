@@ -1875,12 +1875,31 @@ async function init() {
     computeAreaStats();
     renderStatsModal(false);
     parseUrlParamsOnLoad();
+    setTimeout(() => map.invalidateSize(), 150);
   } catch (err) {
     console.error('Failed to load map data:', err);
   }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const appContainer = document.getElementById('app-container');
+  const mobileHudToggle = document.getElementById('mobile-hud-toggle');
+  const mobileHudLabel = document.getElementById('mobile-hud-toggle-label');
+  if (appContainer && mobileHudToggle) {
+    const setHudCollapsed = (collapsed) => {
+      appContainer.classList.toggle('hud-collapsed', collapsed);
+      mobileHudToggle.setAttribute('aria-expanded', String(!collapsed));
+      if (mobileHudLabel) mobileHudLabel.textContent = collapsed ? 'Filters' : 'Hide';
+    };
+    if (window.innerWidth <= 768) {
+      setHudCollapsed(true);
+    }
+    mobileHudToggle.addEventListener('click', () => {
+      const isCollapsed = appContainer.classList.contains('hud-collapsed');
+      setHudCollapsed(!isCollapsed);
+    });
+  }
+
   const statsBtn = document.getElementById('stats-btn');
   const modalOverlay = document.getElementById('stats-modal');
   const closeBtn = document.getElementById('close-modal');
